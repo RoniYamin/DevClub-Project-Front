@@ -1,4 +1,11 @@
 
+const EventCard = () => {
 
+    return(
+        <>
+           
+        </>
+    )
+}
 
-// create a event card
+export default EventCard

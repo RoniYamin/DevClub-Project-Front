@@ -5,15 +5,17 @@ import './App.css'
 
 
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import MainNavigation from "./components/MainNavigation/MainNavigation"
-import MainPage from "./pages/MainPage"
+import MainPage from "./pages/MainPage.jsx"
+import ResponsiveAppBar from './components/MainNavigation/MainNavigation.jsx';
+import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
 
 function App() {
   return (
     <>
       <Router>
-        <header> 
-          <MainNavigation/>
+        <header > 
+            <MainNavigation />
+             
         </header>
         <main>
           <Routes>

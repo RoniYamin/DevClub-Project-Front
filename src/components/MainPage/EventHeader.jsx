@@ -1,3 +1,12 @@
 
 
-//creat event header
+const EventHeader = () => {
+
+    return(
+        <>
+           
+        </>
+    )
+}
+
+export default EventHeader

@@ -6,8 +6,8 @@ import './App.css'
 
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import MainPage from "./pages/MainPage.jsx"
-import ResponsiveAppBar from './components/MainNavigation/MainNavigation.jsx';
 import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
+import EventContainer from './components/MainPage/EventContainer.jsx';
 
 function App() {
   return (

@@ -25,7 +25,7 @@ const EventCards = () => {
 
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
-      {/* Cards Container */}
+      
       <Box
         sx={{
           display: 'flex',
@@ -40,7 +40,6 @@ const EventCards = () => {
         ))}
       </Box>
 
-      {/* Pagination Buttons */}
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
         <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
           Previous

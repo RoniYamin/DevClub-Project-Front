@@ -14,8 +14,6 @@ const SupplierCard = ({
   description,
   history = [],
 }) => {
-  const [expandedAbout, setExpandedAbout] = React.useState(false);
-  const [expandedHistory, setExpandedHistory] = React.useState(false);
 
   const handleAboutToggle = () => setExpandedAbout(!expandedAbout);
   const handleHistoryToggle = () => setExpandedHistory(!expandedHistory);
@@ -43,42 +41,13 @@ const SupplierCard = ({
         image={image}
       />
       <CardContent>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+          {description}
+        </Typography>
         <Box display="flex" justifyContent="center">
           <Rating value={parseFloat(rank)} precision={0.1} readOnly />
         </Box>
       </CardContent>
-
-      <CardActions>
-        <Button size="small" onClick={handleHistoryToggle}>
-          {expandedHistory ? 'Hide History' : 'History'}
-        </Button>
-        <Button size="small" onClick={handleAboutToggle}>
-          {expandedAbout ? 'Hide About Me' : 'About Me'}
-        </Button>
-      </CardActions>
-
-      <Collapse in={expandedHistory} timeout="auto" unmountOnExit>
-        <CardContent>
-          <Typography variant="subtitle2">History</Typography>
-          {history.length > 0 ? (
-            history.map((item, index) => (
-              <Typography key={index} variant="body2" sx={{ ml: 1 }}>
-                - {item}
-              </Typography>
-            ))
-          ) : (
-            <Typography variant="body2" sx={{ ml: 1 }}>
-              No history available.
-            </Typography>
-          )}
-        </CardContent>
-      </Collapse>
-
-      <Collapse in={expandedAbout} timeout="auto" unmountOnExit>
-        <CardContent>
-          <Typography variant="body2">{description}</Typography>
-        </CardContent>
-      </Collapse>
     </Card>
   );
 };

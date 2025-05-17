@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import EventCard from './EventCard.jsx';
 import dummyEvents from './DummyDataEvent.jsx';
+import EventContainer from './common.styles.jsx';
 
 const CARDS_PER_PAGE = 3;
 
@@ -26,19 +27,11 @@ const EventCards = () => {
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
       
-      <Box
-        sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 3,
-          justifyContent: 'center',
-          px: { xs: 2, md: 4 },
-        }}
-      >
+      <EventContainer>
         {paginatedEvents.map((event, index) => (
           <EventCard key={index} {...event} />
         ))}
-      </Box>
+      </EventContainer>
 
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
         <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>

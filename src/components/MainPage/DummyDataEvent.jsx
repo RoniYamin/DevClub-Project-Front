@@ -1,5 +1,59 @@
+const dummyEvents = [
+  {
+    title: "Jungle Party",
+    date: "2025-08-12",
+    host: "Sarah",
+    description: "Join us for a beautiful tour in the safari.",
+    location: "Tel Aviv",
+    time: "18:00",
+    image: "https://static.vecteezy.com/system/resources/thumbnails/036/324/708/small/ai-generated-picture-of-a-tiger-walking-in-the-forest-photo.jpg",
+    visibility: "Private",
+    participants: [{ id: 1 }, { id: 2 }],
+  },
+  {
+    title: "Beach Cleanup",
+    date: "2025-09-05",
+    host: "Daniel",
+    description: "Help us clean up the beach and protect marine life.",
+    location: "Herzliya",
+    time: "10:00",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    visibility: "Public",
+    participants: [{ id: 1 }],
+  },
+  {
+    title: "Mountain Hike",
+    date: "2025-10-20",
+    host: "Lea",
+    description: "An adventurous hike in the Galilee mountains.",
+    location: "Galilee",
+    time: "08:00",
+    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+    visibility: "Public",
+    participants: [{ id: 1 }, { id: 2 }, { id: 3 }],
+  },
+  {
+    title: "Coding Bootcamp",
+    date: "2025-11-15",
+    host: "Alex",
+    description: "A one-day intensive web development workshop.",
+    location: "Haifa",
+    time: "09:30",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    visibility: "Private",
+    participants: [],
+  },
+  {
+    title: "Art & Music Festival",
+    date: "2025-12-03",
+    host: "Noa",
+    description: "Live music, art exhibitions, and food trucks!",
+    location: "Jerusalem",
+    time: "16:00",
+    image: "https://images.unsplash.com/photo-1508606572321-901ea443707f",
+    visibility: "Public",
+    participants: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }],
+  },
+];
 
-
-
-
-//create dummy data for event
+export default dummyEvents;

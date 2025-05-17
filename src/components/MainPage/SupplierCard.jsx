@@ -1,3 +1,12 @@
 
 
-// create a card for supplier
+const SupplierCard = () => {
+
+    return(
+        <>
+           
+        </>
+    )
+}
+
+export default SupplierCard

@@ -1,3 +1,12 @@
 
 
-//creat supplier header
+const SupplierHeader = () => {
+
+    return(
+        <>
+           
+        </>
+    )
+}
+
+export default SupplierHeader

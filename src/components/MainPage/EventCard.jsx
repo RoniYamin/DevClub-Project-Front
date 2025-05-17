@@ -40,7 +40,10 @@ const EventCard = ({
   const handleExpandClick = () => setExpanded(!expanded);
 
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card sx={{  maxWidth: 345,
+      width: 345, 
+      display: 'flex',
+      flexDirection: 'column' }}>
       <CardHeader
         avatar={
         <Avatar sx={{ bgcolor: red[500] }} aria-label="host">
@@ -62,7 +65,7 @@ const EventCard = ({
         image={image}
         alt="Event image"
       />
-      <CardContent>
+      <CardContent  sx={{height: 80}}>
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
           {description}
         </Typography>

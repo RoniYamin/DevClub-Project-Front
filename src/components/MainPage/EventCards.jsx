@@ -1,17 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import EventCard from './EventCard.jsx';
-import dummyEvents from './DummyDataEvent.jsx';
 import EventContainer from './common.styles.jsx';
+import axios from 'axios';
 
 const CARDS_PER_PAGE = 3;
 
 const EventCards = () => {
+  const [events, setEvents] = useState([]);
   const [page, setPage] = useState(0);
 
-  const totalPages = Math.ceil(dummyEvents.length / CARDS_PER_PAGE);
-  const paginatedEvents = dummyEvents.slice(
+    async function fetchEvents() {
+      try {
+        const response = await axios.get('http://localhost:3000/api/event');
+        setEvents(response.data); 
+      } catch (error) {
+        console.error('Failed to fetch events:', error);
+      }
+    }
+
+    fetchEvents();
+
+  const totalPages = Math.ceil(events.length / CARDS_PER_PAGE);
+  const paginatedEvents = events.slice(
     page * CARDS_PER_PAGE,
     page * CARDS_PER_PAGE + CARDS_PER_PAGE
   );
@@ -26,7 +38,6 @@ const EventCards = () => {
 
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
-      
       <EventContainer>
         {paginatedEvents.map((event, index) => (
           <EventCard key={index} {...event} />

@@ -1,7 +1,10 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import MainPage from "./pages/MainPage.jsx";
 import AllEventsPage from './pages/AllEventsPage.jsx';
+import AllSuppliersPage from './pages/AllSuppliersPage.jsx';
+
 import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
+
 
 function App() {
   return (
@@ -13,6 +16,7 @@ function App() {
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/all-events" element={<AllEventsPage />} />
+           <Route path="/all-suppliers" element={<AllSuppliersPage />} />
           <Route path="*" element={<Navigate to="/" />} /> 
         </Routes>     
       </main>

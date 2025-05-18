@@ -3,12 +3,19 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  
 }
 /* Shrink dots on small screens */
 .slick-dots li button:before {
   font-size: 10px; /* default is 20px */
   color: #888; /* optional: softer color */
 }
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 
 /* Active dot styling */
 .slick-dots li.slick-active button:before {

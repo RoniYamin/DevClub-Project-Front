@@ -7,9 +7,9 @@ const EventHeader = () => {
   return (
     <Stack
       spacing={100}
-      direction="row" // Horizontal layout
-      justifyContent="space-between" // Spread items across the available space (left and right)
-      sx={{ padding: { xs: '16px', md: '24px' } }} // Adjust padding based on screen size
+      direction="row"
+      justifyContent="space-between" 
+      sx={{ padding: { xs: '16px', md: '24px' } }} 
     >
       <Typography
         variant="h6"

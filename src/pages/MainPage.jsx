@@ -1,13 +1,14 @@
 
 import EventContainer from "../components/MainPage/EventContainer"
 import SupplierContainer from "../components/MainPage/SupplierContainer"
-
+import Box from '@mui/material/Box';
 
 const MainPage = () => {
 
     return(
         <>
-            <EventContainer/>
+          <Box sx={{ mt: 8, px: 2 }}> <EventContainer/></Box>
+           
             <SupplierContainer/>
         </>
     )

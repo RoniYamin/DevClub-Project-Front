@@ -19,7 +19,7 @@ const SupplierCard = ({
   const handleHistoryToggle = () => setExpandedHistory(!expandedHistory);
 
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card sx={{ maxWidth: 260 , width: 260}}>
       <CardHeader
         avatar={
           <Avatar sx={{ bgcolor: '#1976d2' }}>

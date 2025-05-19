@@ -3,14 +3,27 @@ import DummyDataSupplier from './DummyDataSupplier.jsx';
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-
-const CARDS_PER_PAGE = 3;
+import axios from 'axios';
+const CARDS_PER_PAGE = 4;
 
 const SupplierCards = () => {
   const [page, setPage] = useState(0);
+  const [suppliers, setSuppliers] = useState([]);
 
-  const totalPages = Math.ceil(DummyDataSupplier.length / CARDS_PER_PAGE);
-  const paginatedSuppliers = DummyDataSupplier.slice(
+   async function fetchSuppliers() {
+        try {
+          const response = await axios.get('http://localhost:3000/api/supplier');
+          setSuppliers(response.data.suppliers); 
+        } catch (error) {
+          console.error('Failed to fetch suppliers:', error);
+        }
+      }
+
+    fetchSuppliers();
+
+
+  const totalPages = Math.ceil(suppliers.length / CARDS_PER_PAGE);
+  const paginatedSuppliers = suppliers.slice(
     page * CARDS_PER_PAGE,
     page * CARDS_PER_PAGE + CARDS_PER_PAGE
   );

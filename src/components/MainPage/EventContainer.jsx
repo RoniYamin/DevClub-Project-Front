@@ -1,6 +1,7 @@
 
-//import EventHeader from "./EventHeader"
-import EventCards from "./EventCards"
+import EventHeader from "./EventHeader.jsx"
+import EventCards from "./EventCards.jsx"
+
 
 
 

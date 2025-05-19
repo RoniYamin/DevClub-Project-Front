@@ -3,6 +3,39 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  
+}
+/* Shrink dots on small screens */
+.slick-dots li button:before {
+  font-size: 10px; /* default is 20px */
+  color: #888; /* optional: softer color */
+}
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Active dot styling */
+.slick-dots li.slick-active button:before {
+  color: #000; /* or your theme's primary */
+}
+
+/* Reduce dot spacing */
+.slick-dots {
+  bottom: -15px; /* move closer to the slider if needed */
+}
+
+/* On small screens, make the dots even smaller */
+@media (max-width: 600px) {
+  .slick-dots li button:before {
+    font-size: 8px;
+  }
+
+  .slick-dots {
+    bottom: -10px;
+  }
 }
 
 .logo {
@@ -17,6 +50,8 @@
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
+
+
 
 @keyframes logo-spin {
   from {

@@ -1,6 +1,9 @@
 
-//import SupplierHeader from "./SupplierHeader"
-import SupplierCards from "./SupplierCards"
+
+
+import SupplierHeader from "./SupplierHeader.jsx"
+import SupplierCards from "./SupplierCards.jsx"
+
 
 
 

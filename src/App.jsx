@@ -1,14 +1,26 @@
+
+import { useState } from 'react'
+import './App.css'
+
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import MainPage from "./pages/MainPage.jsx";
+import AddEvent from "./pages/AddEvent"
 import AllEventsPage from './pages/AllEventsPage.jsx';
 import AllSuppliersPage from './pages/AllSuppliersPage.jsx';
+
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
 import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
 import DisplaySupplierPage from './pages/DisplaySupplierPage.jsx';
 
 
+
+
+
 function App() {
   return (
+    <LocalizationProvider dateAdapter={AdapterDayjs}>
     <Router>
       <header> 
         <MainNavigation />
@@ -16,6 +28,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<MainPage />} />
+          <Route path="/event" element={<AddEvent />} />
           <Route path="/all-events" element={<AllEventsPage />} />
            <Route path="/all-suppliers" element={<AllSuppliersPage />} />
            <Route path="/supplier" element={<DisplaySupplierPage />} />
@@ -23,7 +36,9 @@ function App() {
         </Routes>     
       </main>
     </Router>
+     </LocalizationProvider>
   );
+
 }
 
 export default App;

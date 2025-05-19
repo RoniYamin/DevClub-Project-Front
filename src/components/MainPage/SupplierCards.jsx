@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import axios from 'axios';
 const CARDS_PER_PAGE = 4;
 
+
 const SupplierCards = () => {
   const [page, setPage] = useState(0);
   const [suppliers, setSuppliers] = useState([]);

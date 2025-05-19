@@ -5,7 +5,9 @@ import EventCard from './EventCard.jsx';
 import EventContainer from './common.styles.jsx';
 import axios from 'axios';
 
+
 const CARDS_PER_PAGE = 3;
+
 
 const EventCards = () => {
   const [events, setEvents] = useState([]);

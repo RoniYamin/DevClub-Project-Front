@@ -5,7 +5,7 @@ import EventContainer from './common.styles.jsx';
 import axios from 'axios';
 import BasicPagination from './Pagination.jsx';
 
-const CARDS_PER_PAGE = 3;
+const CARDS_PER_PAGE = 12;
 
 const EventCards = () => {
   const [events, setEvents] = useState([]);
@@ -34,10 +34,10 @@ const EventCards = () => {
 
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
-      <EventContainer>
+      <EventContainer sx={{ mt: 0 }}>
         {events.map((event, index) => (
           <EventCard key={index} {...event} />
-        ))}
+       ))}
       </EventContainer>
 
         <BasicPagination

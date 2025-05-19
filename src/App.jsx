@@ -4,6 +4,7 @@ import AllEventsPage from './pages/AllEventsPage.jsx';
 import AllSuppliersPage from './pages/AllSuppliersPage.jsx';
 
 import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
+import DisplaySupplierPage from './pages/DisplaySupplierPage.jsx';
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="/" element={<MainPage />} />
           <Route path="/all-events" element={<AllEventsPage />} />
            <Route path="/all-suppliers" element={<AllSuppliersPage />} />
+           <Route path="/supplier" element={<DisplaySupplierPage />} />
           <Route path="*" element={<Navigate to="/" />} /> 
         </Routes>     
       </main>

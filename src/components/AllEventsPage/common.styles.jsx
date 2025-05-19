@@ -8,7 +8,7 @@ const EventContainer = styled(Box)({
   justifyContent: 'center',
   alignItems: 'flex-start', 
   px: { xs: 2, md: 4 },
-  marginTop: 120
+  marginTop: 200
 });
 
 

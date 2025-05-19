@@ -6,7 +6,7 @@ const AllEventsPage = () => {
 
     return(
         <>
-        <EventContainer></EventContainer>
+          <Box sx={{ mt: 12, px: 8 }}> <EventContainer/></Box>
         </>
     )
 }

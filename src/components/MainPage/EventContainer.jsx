@@ -1,5 +1,5 @@
 
-import EventHeader from "./EventHeader"
+//import EventHeader from "./EventHeader"
 import EventCards from "./EventCards"
 
 

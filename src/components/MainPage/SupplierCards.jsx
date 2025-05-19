@@ -1,5 +1,5 @@
 
-import SupplierCard from "./SupplierCard"
+//import SupplierCard from "./SupplierCard"
 
 
 //import the DummyData, send the props to Suppiler Card

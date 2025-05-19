@@ -1,5 +1,5 @@
 
-import SupplierHeader from "./SupplierHeader"
+//import SupplierHeader from "./SupplierHeader"
 import SupplierCards from "./SupplierCards"
 
 

@@ -18,7 +18,7 @@ const ReviewsCards = () => {
 
   const fetchReviews = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/api/review', {
+      const response = await axios.get('http://localhost:3000/api/review/supplier/682a3f79aca3f1f66a003378', {
         params: {
           page,
           limit: CARDS_PER_PAGE,

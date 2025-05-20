@@ -22,22 +22,22 @@ const EventHeader = () => {
         component="a"
         href="#"
         sx={{
-          fontFamily: 'monospace',
-          fontWeight: 700,
-          letterSpacing: '.3rem',
+          fontFamily: 'inherit',
+          fontWeight: '600',
+          letterSpacing: '.0.001px',
           color: 'black',
           textDecoration: 'none',
-          fontSize: { xs: '1.2rem', sm: '1.5rem' },
+          fontSize: { xs: '2rem', sm: '2.5rem' },
         }}
       >
-        Events
+        Upcoming Events
       </Typography>
 
       <Button
         variant="text"
         sx={{
           width: { xs: '100%', sm: 'auto' },
-          fontSize: { xs: '0.9rem', sm: '1rem' },
+          fontSize: { xs: '1.2rem', sm: '1.5rem' },
           textTransform: 'none',
         }}
       >

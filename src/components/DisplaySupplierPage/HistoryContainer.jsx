@@ -1,11 +1,12 @@
-import EventCards from "../AllEventsPage/EventCards";
 import HistoryHeader from "./HistoryHeader";
+import HistoryCards from "./HistoryCards";
+
 
 const HistoryContainer = () =>
 {
     return (<>
     <HistoryHeader></HistoryHeader>
-    <EventCards></EventCards>
+    <HistoryCards></HistoryCards>
     </>);
 }
 

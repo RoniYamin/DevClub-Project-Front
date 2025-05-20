@@ -18,7 +18,7 @@ const EventCards = () => {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/api/event', {
+      const response = await axios.get('http://localhost:3000/event', {
         params: {
           page,
           limit: CARDS_PER_PAGE,

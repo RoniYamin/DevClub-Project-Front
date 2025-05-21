@@ -1,29 +1,30 @@
+import React, { useState, useEffect } from 'react';
 import SupplierCard from './SupplierCard.jsx';
-import DummyDataSupplier from './DummyDataSupplier.jsx';
-import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import axios from 'axios';
-const CARDS_PER_PAGE = 4;
 
+const CARDS_PER_PAGE = 4;
 
 const SupplierCards = () => {
   const [page, setPage] = useState(0);
   const [suppliers, setSuppliers] = useState([]);
 
-   async function fetchSuppliers() {
-        try {
-          const response = await axios.get('http://localhost:3000/api/supplier');
-          setSuppliers(response.data.suppliers); 
-        } catch (error) {
-          console.error('Failed to fetch suppliers:', error);
-        }
+  useEffect(() => {
+    async function fetchSuppliers() {
+      try {
+        const response = await axios.get('http://localhost:3000/supplier');
+        setSuppliers(response.data?.suppliers || []);
+      } catch (error) {
+        console.error('Failed to fetch suppliers:', error);
+        setSuppliers([]);
       }
+    }
 
     fetchSuppliers();
+  }, []);
 
-
-  const totalPages = Math.ceil(suppliers.length / CARDS_PER_PAGE);
+  const totalPages = Math.ceil((suppliers?.length || 0) / CARDS_PER_PAGE);
   const paginatedSuppliers = suppliers.slice(
     page * CARDS_PER_PAGE,
     page * CARDS_PER_PAGE + CARDS_PER_PAGE
@@ -39,7 +40,7 @@ const SupplierCards = () => {
 
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
-      {/* Cards Container */}
+      
       <Box
         sx={{
           display: 'flex',
@@ -54,7 +55,7 @@ const SupplierCards = () => {
         ))}
       </Box>
 
-      {/* Pagination Buttons */}
+      
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
         <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
           Previous

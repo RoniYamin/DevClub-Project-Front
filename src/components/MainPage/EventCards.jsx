@@ -15,7 +15,7 @@ const EventCards = () => {
 
     async function fetchEvents() {
       try {
-        const response = await axios.get('http://localhost:3000/api/event');
+        const response = await axios.get('http://localhost:3000/event');
         setEvents(response.data.events); 
       } catch (error) {
         console.error('Failed to fetch events:', error);

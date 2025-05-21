@@ -17,7 +17,7 @@ const SupplierCards = () => {
 
   const fetchSuppliers = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/api/supplier', {
+      const response = await axios.get('http://localhost:3000/supplier', {
         params: {
           page,
           limit: CARDS_PER_PAGE,

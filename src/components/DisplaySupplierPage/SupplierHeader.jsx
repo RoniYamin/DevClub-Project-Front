@@ -37,7 +37,7 @@ const SupplierHeader = () => {
 
   const fetchSupplier = async () => {
     try {
-      const response = await axios.get(`http://localhost:3000/api/supplier/${supplierId}`);
+      const response = await axios.get(`http://localhost:3000/supplier/${supplierId}`);
       const data = response.data.supplier;
 
       setSupplier(data);

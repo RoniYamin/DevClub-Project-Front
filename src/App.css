@@ -3,12 +3,12 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-  
+
 }
-/* Shrink dots on small screens */
+
 .slick-dots li button:before {
-  font-size: 10px; /* default is 20px */
-  color: #888; /* optional: softer color */
+  font-size: 10px; 
+  color: #888;
 }
 html, body, #root {
   height: 100%;
@@ -17,17 +17,16 @@ html, body, #root {
 }
 
 
-/* Active dot styling */
+
 .slick-dots li.slick-active button:before {
-  color: #000; /* or your theme's primary */
+  color: #000;
 }
 
-/* Reduce dot spacing */
+
 .slick-dots {
-  bottom: -15px; /* move closer to the slider if needed */
+  bottom: -15px;
 }
 
-/* On small screens, make the dots even smaller */
 @media (max-width: 600px) {
   .slick-dots li button:before {
     font-size: 8px;

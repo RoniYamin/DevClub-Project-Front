@@ -9,7 +9,7 @@ const MainPage = () => {
         <>
           <Box sx={{ mt: 12, px: 8 }}> <EventContainer/></Box>
            
-                    <Box sx={{ px: 8 }}>   <SupplierContainer/>
+                    <Box sx={{ mt: 4, px: 8 }}>   <SupplierContainer/>
 </Box>
         </>
     )

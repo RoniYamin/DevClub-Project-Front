@@ -10,15 +10,7 @@ import {
 const EventCard = ({
   title,
   date,
-  description,
-  location,
-  time,
   invitationPicture,
-  host,
-  participants = [],  
-  visibility,     
-  budget,
-  eventPictures = [],
 }) => {
   const [expanded, setExpanded] = React.useState(false);
   const handleExpandClick = () => setExpanded(!expanded);
@@ -28,10 +20,16 @@ const EventCard = ({
       width: 450, 
       display: 'flex',
       flexDirection: 'column',
-      transition: 'background-color 0.3s ease',
+    transition: 'background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease, box-shadow 0.3s ease.',
+      borderRadius: 5,
+      boxShadow:'none',
     '&:hover': {
       backgroundColor: '#f5f5f5', 
       cursor: 'pointer', 
+boxShadow:' 0.1px 0.1px 20px #bbb',
+
+      // maxWidth: 465,
+      // width: 465, 
     }
       }}>
       
@@ -47,27 +45,21 @@ const EventCard = ({
   subheader={new Date(date).toLocaleDateString('en-GB')}
   titleTypographyProps={{
     sx: {
-      fontFamily: 'inherit',
-      fontWeight: 500,
-      fontSize: '1.5rem'
+      fontFamily: 'sans-serif',
+      fontWeight: 900,
+      fontSize: '1.5rem',
+      color: '#5AA3E0 ',
     }
   }}
   subheaderTypographyProps={{
     sx: {
-      fontFamily: 'inherit',
+      fontFamily: 'Poppins',
       fontWeight: 400,
-      fontSize: '1rem',
-      color: 'black'
+      fontSize: '1.2rem',
+      paddingBottom: '1rem'
     }
   }}
 />
-      <CardContent  sx={{height: 15}}>
-        <Stack direction="row" spacing={1}>
-       
-          {visibility && <Chip label={visibility} color={visibility === 'Public' ? 'success' : 'default'} size="small" />}
-          <Chip label={`${participants.length} joined`} size="small" />
-        </Stack>
-      </CardContent>
     </Card>
   );
 };

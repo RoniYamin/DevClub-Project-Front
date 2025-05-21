@@ -7,11 +7,14 @@ const BasicPagination = ({ page, totalPages, onPageChange }) => {
 console.log(totalPages);
 console.log(page);
   return (
-    <Stack spacing={2} sx={{ mt: 4, alignItems: 'center' }}>
+    <Stack spacing={2} sx={{ mt: 4, alignItems: 'center',fontFamily: 'Poppins' }}>
       <Pagination
         count={totalPages}
         page={page}
         onChange={onPageChange}
+        sx={{  '& .MuiPaginationItem-root': {
+      fontFamily: 'Poppins',
+    }}}
       />
     </Stack>
   );

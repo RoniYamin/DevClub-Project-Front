@@ -20,7 +20,6 @@ const ReviewCard = ({ user = 'User', description = '', rank = 0 }) => {
       }}
     >
       <Stack spacing={1} alignItems="center">
-        {/* Use first letter of user name in Avatar */}
         <Avatar sx={{ bgcolor: '#3f51b5' }}>
           {user?.[0]?.toUpperCase() || 'U'}
         </Avatar>

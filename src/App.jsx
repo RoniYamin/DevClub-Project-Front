@@ -7,6 +7,7 @@ import MainPage from "./pages/MainPage.jsx";
 import AddEvent from "./pages/AddEvent"
 import AllEventsPage from './pages/AllEventsPage.jsx';
 import AllSuppliersPage from './pages/AllSuppliersPage.jsx';
+import AddSupplier from './pages/AddSupplier.jsx';
 
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -32,6 +33,7 @@ function App() {
           <Route path="/all-events" element={<AllEventsPage />} />
            <Route path="/all-suppliers" element={<AllSuppliersPage />} />
            <Route path="/supplier" element={<DisplaySupplierPage />} />
+           <Route path="/addSupplier" element={<AddSupplier />} />
           <Route path="*" element={<Navigate to="/" />} /> 
         </Routes>     
       </main>

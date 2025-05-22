@@ -12,7 +12,7 @@ const SupplierCards = () => {
 
    async function fetchSuppliers() {
         try {
-          const response = await axios.get('http://localhost:3000/api/supplier');
+          const response = await axios.get('http://localhost:3000/supplier');
           setSuppliers(response.data.suppliers); 
         } catch (error) {
           console.error('Failed to fetch suppliers:', error);

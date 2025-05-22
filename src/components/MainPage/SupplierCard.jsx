@@ -18,8 +18,8 @@ const SupplierCard = ({
   
 
   return (
-    <Card sx={{  maxWidth: 450,
-      width: 450, 
+    <Card sx={{  maxWidth: 550,
+      width: 550, 
       display: 'flex',
       flexDirection: 'column',
     transition: 'background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease',
@@ -28,7 +28,8 @@ const SupplierCard = ({
       maxHeight: 450,
     '&:hover': {
       backgroundColor: '#f5f5f5', 
-      cursor: 'pointer'},  }}>
+      cursor: 'pointer', 
+boxShadow:' 0.2px 0.2px 20px #ddd',}  }}>
        <CardMedia
         component="img"
         alt={name}

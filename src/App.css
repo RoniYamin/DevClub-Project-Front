@@ -27,6 +27,7 @@ html, body, #root {
   bottom: -15px;
 }
 
+
 @media (max-width: 600px) {
   .slick-dots li button:before {
     font-size: 8px;

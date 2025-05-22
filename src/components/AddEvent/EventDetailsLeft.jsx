@@ -1,7 +1,7 @@
-import React from 'react';
 import { Box, TextField } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
 import { UploadLabel, PictureWrapper, StyledAvatar } from '../../Style/EventDetailsLeft';
+import {StyledTextField} from '../../Style/AddEvent'
 
 const EventDetailsLeft = (props) => {
   const handlePictureChange = (e) => {
@@ -12,7 +12,7 @@ const EventDetailsLeft = (props) => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <TextField
+      <StyledTextField
         label="Event Title"
         value={props.title}
         onChange={(e) => props.setTitle(e.target.value)}

@@ -1,6 +1,6 @@
 
 import { styled } from '@mui/material/styles';
-import { Box, Card, Typography, Button } from '@mui/material';
+import { Box, Card, Typography, Button, TextField } from '@mui/material';
 
 export const StyledCard = styled(Card)(({ theme }) => ({
   maxWidth: 920,
@@ -10,6 +10,34 @@ export const StyledCard = styled(Card)(({ theme }) => ({
   backgroundColor: '#f5f5f5', 
   border: '1px solid #ccc',
   boxShadow: '0 12px 32px rgba(0,0,0,0.15)',
+}));
+
+
+export const StyledTextField = styled(TextField)(({ theme }) => ({
+  '& .MuiOutlinedInput-root': {
+    borderRadius: 12,
+    '& fieldset': {
+      borderColor: '#5AA3E0',
+    },
+    '&:hover fieldset': {
+      borderColor: '#1565c0', 
+    },
+    '&.Mui-focused fieldset': {
+      borderColor: '#1565c0', 
+    },
+    '&.Mui-error fieldset': {
+      borderColor: '#d32f2f', 
+    },
+  },
+  '& .MuiInputBase-input': {
+    fontFamily: 'Poppins',
+  },
+  '& .MuiInputLabel-root': {
+    fontFamily: 'Poppins',
+  },
+  '& input::placeholder': {
+    fontFamily: 'Poppins',
+  },
 }));
 
 export const FormBox = styled(Box)(({ theme }) => ({
@@ -34,23 +62,25 @@ export const Column = styled('div')(({ right }) => ({
 }));
 
 export const Title = styled(Typography)(({ theme }) => ({
-  color: '#111111', 
-  fontWeight: 700,
-  fontSize: '2rem',
-  textAlign: 'center',
-  marginBottom: theme.spacing(3),
-  letterSpacing: '0.5px',
+                fontFamily: 'inherit',
+                fontWeight: '900',
+                letterSpacing: '.0.001px',
+                color: '#5AA3E0	',
+                textDecoration: 'none',
 }));
 
 export const StyledButton = styled(Button)(({ theme }) => ({
-  backgroundColor: '#1a1a1a',
+  backgroundColor: '#5AA3E0',
   color: '#fff',
-  fontWeight: 600,
+  fontFamily: 'inherit',
+  fontWeight: 900,
+  fontSize: 18,
   padding: theme.spacing(1.2, 3),
   '&:hover': {
-    backgroundColor: '#333',
+    backgroundColor: '#B3D8F5',
+    color: '#1565c0'
   },
-  borderRadius: 8,
+  borderRadius: 12,
   alignSelf: 'center',
 }));
 

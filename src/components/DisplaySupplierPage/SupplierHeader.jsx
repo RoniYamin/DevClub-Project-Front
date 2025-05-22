@@ -16,7 +16,7 @@ const SupplierHeader = () => {
   const [description, setDescription] = useState("The best DJ");
   const [supplier, setSupplier] = useState({});
   const [editMode, setEditMode] = useState(false);
-  const [rank, setRank] = useState(4.7); // Example value
+  const [rank, setRank] = useState(4.7); 
 
   const supplierId = '682a3f79aca3f1f66a003378';
 
@@ -43,7 +43,7 @@ const SupplierHeader = () => {
       setSupplier(data);
       setTitle(data.name);
       setDescription(data.description);
-      setRank(data.rank || 4.7); // fallback in case rank is missing
+      setRank(data.rank || 4.7); 
     } catch (error) {
       console.error('Failed to fetch supplier:', error);
     }

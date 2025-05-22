@@ -3,8 +3,7 @@ import SupplierCard from './SupplierCard.jsx';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import axios from 'axios';
-
-const CARDS_PER_PAGE = 4;
+const CARDS_PER_PAGE = 3;
 
 const SupplierCards = () => {
   const [page, setPage] = useState(0);
@@ -40,7 +39,6 @@ const SupplierCards = () => {
 
   return (
     <Box sx={{ textAlign: 'center', py: 3 }}>
-      
       <Box
         sx={{
           display: 'flex',
@@ -55,7 +53,6 @@ const SupplierCards = () => {
         ))}
       </Box>
 
-      
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
         <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
           Previous

@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-  
+
 }
 
 .slick-dots li button:before {
@@ -24,7 +24,7 @@ html, body, #root {
 
 
 .slick-dots {
-  bottom: -15px; 
+  bottom: -15px;
 }
 
 

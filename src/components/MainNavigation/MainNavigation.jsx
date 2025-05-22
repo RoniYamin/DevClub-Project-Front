@@ -32,8 +32,9 @@ export default function MainNavigation() {
     <>
       <AppBar
           sx={{
-            backgroundColor: 'white', 
-            color: 'black', 
+    backgroundColor: '#B3D8F5',
+                color: 'white', 
+            boxShadow: 'none'
           }}
         >
         <Container maxWidth="xl">
@@ -52,9 +53,10 @@ export default function MainNavigation() {
                 letterSpacing: '.3rem',
                 color: 'black',
                 textDecoration: 'none',
+                wordSpacing: '0.001rem'
               }}
             >
-              Eventure
+              {/* EVENTURE */}
             </Typography>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
@@ -62,9 +64,9 @@ export default function MainNavigation() {
                 size="large"
                 aria-label="open nav menu"
                 onClick={handleOpenNavMenu}
-                color="black"
+                color="white"
               >
-                <MenuIcon />
+                <MenuIcon sx={{color: 'white',}}></MenuIcon>
               </IconButton>
               <Menu
                 id="menu-appbar"
@@ -72,11 +74,13 @@ export default function MainNavigation() {
                 anchorOrigin={{
                   vertical: 'bottom',
                   horizontal: 'left',
+                  color: 'white',
                 }}
                 keepMounted
                 transformOrigin={{
                   vertical: 'top',
                   horizontal: 'left',
+                  color:'white',
                 }}
                 open={Boolean(anchorElNav)}
                 onClose={handleCloseNavMenu}
@@ -107,7 +111,7 @@ export default function MainNavigation() {
                 textDecoration: 'none',
               }}
             >
-              Eventure
+              {/* EVENTURE */}
             </Typography>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
@@ -115,7 +119,7 @@ export default function MainNavigation() {
                 <Button
                   key={page}
                   onClick={handleCloseNavMenu}
-                  sx={{ my: 2, color: 'black', display: 'block' }}
+                  sx={{ my: 2, color: 'white', display: 'block', fontFamily:'sans-serif', fontWeight:'900', textTransform:'none', fontSize: '1.5rem', margin:1.3, "&:hover":{ color:'#1565c0'},}}
                 >
                   {page}
                 </Button>
@@ -125,7 +129,7 @@ export default function MainNavigation() {
             <Box sx={{ flexGrow: 0 }}>
               <Tooltip title="Open settings">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                    <PersonIcon />
+                   <PersonIcon sx={{color:'white'}}></PersonIcon> 
                 </IconButton>
               </Tooltip>
               <Menu
@@ -154,7 +158,6 @@ export default function MainNavigation() {
           </Toolbar>
         </Container>
       </AppBar>
-
      
     </>
   );

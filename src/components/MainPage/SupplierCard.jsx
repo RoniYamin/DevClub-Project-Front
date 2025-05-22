@@ -15,37 +15,37 @@ const SupplierCard = ({
   history = [],
 }) => {
 
-  const handleAboutToggle = () => setExpandedAbout(!expandedAbout);
-  const handleHistoryToggle = () => setExpandedHistory(!expandedHistory);
+  
 
   return (
-    <Card sx={{ maxWidth: 260 , width: 260}}>
-      <CardHeader
-        avatar={
-          <Avatar sx={{ bgcolor: '#1976d2' }}>
-            {name?.charAt(0).toUpperCase()}
-          </Avatar>
-        }
-        action={
-          <IconButton aria-label="settings">
-            <MoreVertIcon />
-          </IconButton>
-        }
-        title={name}
-        subheader={supplierType}
-      />
-      <CardMedia
+    <Card sx={{  maxWidth: 550,
+      width: 550, 
+      display: 'flex',
+      flexDirection: 'column',
+    transition: 'background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease',
+      borderRadius: 5,
+      boxShadow:'none',
+      maxHeight: 450,
+    '&:hover': {
+      backgroundColor: '#f5f5f5', 
+      cursor: 'pointer', 
+boxShadow:' 0.2px 0.2px 20px #ddd',}  }}>
+       <CardMedia
         component="img"
         alt={name}
-        height="140"
+        height="300"
         image={image}
-      />
-      <CardContent>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          {description}
+      /> 
+      <CardContent height={0}>
+      <Typography variant="body2" color="text.secondary" sx={{fontFamily: 'sans-serif',
+      fontWeight: 900,
+      fontSize: '1.5rem',
+      color: '#5AA3E0 ',}}>
+          {supplierType+" "} {name}
+        
         </Typography>
         <Box display="flex" justifyContent="center">
-          <Rating value={parseFloat(rank)} precision={0.1} readOnly />
+          <Rating sx={{color:'#78ebeb'}}value={parseFloat(rank)} precision={0.1} readOnly />
         </Box>
       </CardContent>
     </Card>

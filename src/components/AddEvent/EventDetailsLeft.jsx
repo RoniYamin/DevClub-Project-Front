@@ -2,6 +2,9 @@ import { Box, TextField } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
 import { UploadLabel, PictureWrapper, StyledAvatar } from '../../Style/EventDetailsLeft';
 import {StyledTextField} from '../../Style/AddEvent'
+import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
+
+
 
 const EventDetailsLeft = (props) => {
   const handlePictureChange = (e) => {
@@ -21,19 +24,23 @@ const EventDetailsLeft = (props) => {
         helperText={props.errors?.title}
       />
 
-      <PictureWrapper onClick={() => document.getElementById('upload-input').click()}>
-        {props.picture ? (
-          <StyledAvatar
-            src={props.picture}
-            alt="event"
-            variant="rounded"
-          />
-        ) : (
-          <UploadLabel htmlFor="upload-input">
-            Upload Picture
-          </UploadLabel>
-        )}
-      </PictureWrapper>
+     <PictureWrapper onClick={() => document.getElementById('upload-input').click()}>
+  {props.picture ? (
+    <StyledAvatar
+      src={props.picture}
+      alt="event"
+      variant="rounded"
+    />
+  ) : (
+    <>
+      <UploadLabel htmlFor="upload-input">
+        Upload Invitation Picture  
+          <UploadRoundedIcon sx={{marginLeft: 1}} />
+      </UploadLabel>
+    
+    </>
+  )}
+</PictureWrapper>
 
       <input
         type="file"
@@ -48,6 +55,11 @@ const EventDetailsLeft = (props) => {
         value={props.date}
         onChange={(newValue) => props.setDate(newValue)}
         ampm={false}
+        enableAccessibleFieldDOMStructure={false}
+
+        slots={{
+          textField: StyledTextField,
+        }}
         slotProps={{
           textField: {
             error: Boolean(props.errors?.date),

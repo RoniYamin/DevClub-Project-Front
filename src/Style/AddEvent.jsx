@@ -1,7 +1,6 @@
 
 import { styled } from '@mui/material/styles';
 import { Box, Card, Typography, Button, TextField } from '@mui/material';
-
 export const StyledCard = styled(Card)(({ theme }) => ({
   maxWidth: 920,
   margin: '64px auto',
@@ -74,7 +73,8 @@ export const StyledButton = styled(Button)(({ theme }) => ({
   color: '#fff',
   fontFamily: 'inherit',
   fontWeight: 900,
-  fontSize: 18,
+  fontSize: 25,
+  textTransform: 'none',
   padding: theme.spacing(1.2, 3),
   '&:hover': {
     backgroundColor: '#B3D8F5',

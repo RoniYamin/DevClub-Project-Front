@@ -14,7 +14,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
 import DisplaySupplierPage from './pages/DisplaySupplierPage.jsx';
 import DisplayEventPage from './pages/DisplayEventPage.jsx'
-
+import EventAssistant from './pages/EventAssistant.jsx'
 
 
 
@@ -28,6 +28,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<MainPage />} />
+          <Route path="/eventAssistant" element={<EventAssistant />} />
           <Route path="/createEvent" element={<AddEvent />} />
           <Route path="/all-events" element={<AllEventsPage />} />
            <Route path="/all-suppliers" element={<AllSuppliersPage />} />

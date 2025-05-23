@@ -9,8 +9,9 @@ export const paperStyle = {
 };
 
 export const invitationImageStyle = {
-  maxWidth: "100%",
-  maxHeight: 320,
+  maxWidth: 600,
+  width: 600,
+  maxHeight: 330,
   borderRadius: 3,
   boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
   objectFit: "cover",
@@ -28,15 +29,16 @@ export const saveButtonStyle = {
 };
 
 export const editCancelButtonStyle = {
-  textTransform: "none",
-  fontWeight: 600,
-  px: 3,
-  py: 1,
-  borderRadius: 2,
-  borderWidth: 2,
-  borderColor: "secondary.main",
-  "&:hover": {
-    backgroundColor: "secondary.light",
-    borderColor: "secondary.dark",
+   backgroundColor: '#5AA3E0',
+  color: '#fff',
+  fontFamily: 'inherit',
+  fontWeight: 900,
+  fontSize: 20,
+  textTransform: 'none',
+  '&:hover': {
+    backgroundColor: '#B3D8F5',
+    color: '#1565c0'
   },
+  borderRadius: 12,
+  alignSelf: 'center',
 };

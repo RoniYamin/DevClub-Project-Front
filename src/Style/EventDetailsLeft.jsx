@@ -2,12 +2,11 @@ import { styled } from '@mui/material/styles';
 import { Box, Avatar } from '@mui/material';
 
 export const PictureWrapper = styled(Box)({
-  width: 300,
+  width: 550,
   height: 300,
   marginTop: 16,
   borderRadius: 12,
   overflow: 'hidden',
-  boxShadow: '0 0 12px rgba(0,0,0,0.2)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',

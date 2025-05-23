@@ -76,9 +76,10 @@ const AddEvent = () => {
 };
 
   return (
+    <Box sx={{marginTop: 14.5}}>
   <StyledCard>
   <CardContent>
-    <Title>Add New Event</Title>
+    <Title fontSize={35}>New Event</Title>
 
     <FormBox component="form" noValidate autoComplete="off">
       <Column>
@@ -111,6 +112,7 @@ const AddEvent = () => {
     </Box>
   </CardContent>
 </StyledCard>
+</Box>
 );
 };
 

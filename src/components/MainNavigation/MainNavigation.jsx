@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useNavigate } from 'react-router-dom'; // 👈 ייבוא ניווט
+import { useNavigate } from 'react-router-dom'; 
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -80,17 +80,8 @@ export default function MainNavigation() {
                 <Button
                   key={page}
                   onClick={handleCloseNavMenu}
-                  sx={{
-                    my: 2,
-                    color: 'white',
-                    display: 'block',
-                    fontFamily: 'sans-serif',
-                    fontWeight: '900',
-                    textTransform: 'none',
-                    fontSize: '1.5rem',
-                    margin: 1.3,
-                    "&:hover": { color: '#1565c0' },
-                  }}
+                  sx={{ my: 2, color: 'white', display: 'block', fontFamily:'Poppins', fontWeight:'700', textTransform:'none', fontSize: '1.5rem', margin:1.3, "&:hover":{ color:'#1565c0'},}}
+
                 >
                   {page}
                 </Button>
@@ -113,7 +104,6 @@ export default function MainNavigation() {
               </Button>
             </Box>
 
-            {/* תפריט משתמש */}
             <Box sx={{ flexGrow: 0 }}>
               <Tooltip title="Open settings">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>

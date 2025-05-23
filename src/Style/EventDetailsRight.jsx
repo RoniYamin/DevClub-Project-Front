@@ -25,7 +25,7 @@ export const CustomSwitch = styled(Switch)(({ theme }) => ({
       transform: 'translateX(22px)',
       color: '#fff',
       '& + .MuiSwitch-track': {
-        backgroundColor: '#FFB6C1', // ירוק בוהק
+        backgroundColor: '#B3D8F5', 
         opacity: 1,
       },
     },

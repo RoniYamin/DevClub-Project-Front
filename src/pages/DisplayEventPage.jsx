@@ -84,10 +84,18 @@ const DisplayEventPage = () => {
     if (!event) return <Typography>Loading...</Typography>;
 
     return (
-        <Container maxWidth="md" sx={{ mt: 8, mb: 4 }}>
+        <Container maxWidth="md" sx={{ mt: 14.5, mb: 4 }}>
             <Paper elevation={6} sx={paperStyle}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4}>
-                    <Typography variant="h4" fontWeight={700} color="primary">
+                    <Typography variant="h4" sx={{
+                    fontFamily: 'inherit',
+                    fontWeight: '900',
+                    letterSpacing: '.0.001px',
+                    color: '#5AA3E0',
+                    textDecoration: 'none',
+                    fontSize: { xs: '2rem', sm: '2.5rem' },
+                    
+            }}>
                         Event Details
                     </Typography>
                     <Button
@@ -125,7 +133,7 @@ const DisplayEventPage = () => {
                 <EventDetailsGrid
                     event={event}
                     isEditMode={isEditMode}
-                    onFieldChange={handleChange}
+                    handleChange={handleChange}
                 />
 
                 {isEditMode && (

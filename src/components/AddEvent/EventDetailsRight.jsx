@@ -20,12 +20,12 @@ const EventDetailsRight = (props) => {
 
       <Box display="flex" alignItems="center" justifyContent="center" mt={2}>
         <SwitchContainer>
-          <Typography variant="body1" sx={{ mr: 1 }}>🔒Private</Typography>
+          <Typography variant="body1" sx={{ mr: 1, fontFamily: 'Poppins' , fontWeight: 0.1 , color:'#aaa'}}>Private</Typography>
           <CustomSwitch
             checked={props.isPublic}
             onChange={(e) => props.setIsPublic(e.target.checked)}
           />
-          <Typography variant="body1" sx={{ ml: 1 }}>Public🌐</Typography>
+          <Typography variant="body1" sx={{ ml: 1, fontFamily: 'Poppins',  fontWeight: 0.1,  color:'#aaa' }}>Public</Typography>
         </SwitchContainer>
       </Box>
     </>

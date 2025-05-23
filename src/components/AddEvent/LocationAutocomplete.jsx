@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TextField } from '@mui/material';
 import { loadGoogleMapsApi } from '../../utils/loadGoogleMapsApi.js';
+import {StyledTextField} from '../../Style/AddEvent'
 
 const LocationAutocomplete = (props) => {
   const inputRef = useRef(null);
@@ -30,7 +31,7 @@ const LocationAutocomplete = (props) => {
   }, []);
 
   return (
-    <TextField
+    <StyledTextField
       label="Location"
       inputRef={inputRef}
       value={props.location}

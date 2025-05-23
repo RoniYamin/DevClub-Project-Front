@@ -21,7 +21,7 @@ const MainPageHeader = ({title}) => {
             variant="h6"
             noWrap
             component="a"
-            href="#"
+            href="all-events"
             sx={{
               fontFamily: 'inherit',
               fontWeight: '900',

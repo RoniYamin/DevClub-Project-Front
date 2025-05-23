@@ -22,7 +22,10 @@ const EventCards = () => {
       }
     }
 
+      
+  useEffect(() => {
     fetchEvents();
+  }, []);
 
   const totalPages = Math.ceil(events.length / CARDS_PER_PAGE);
   const paginatedEvents = events.slice(

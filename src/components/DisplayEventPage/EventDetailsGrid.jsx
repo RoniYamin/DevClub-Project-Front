@@ -3,6 +3,7 @@ import { Grid, Typography } from "@mui/material";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import dayjs from "dayjs";
 import EditableField from "./EditableField";
+import { StyledTextField } from "../../Style/AddEvent";
 
 const EventDetailsGrid = ({
   event,
@@ -10,7 +11,7 @@ const EventDetailsGrid = ({
   handleChange,
 }) => {
   return (
-    <Grid container spacing={4}>
+    <Grid container spacing={4} >
       <Grid item xs={12} sm={6}>
         <EditableField
           label="Event Type"
@@ -18,6 +19,7 @@ const EventDetailsGrid = ({
           fieldName="eventType"
           onChange={handleChange}
           isEditMode={isEditMode}
+          
         />
 
         {isEditMode ? (
@@ -25,9 +27,13 @@ const EventDetailsGrid = ({
             label="Date"
             value={event.date}
             onChange={(newDate) => handleChange("date", newDate)}
-            slotProps={{ textField: { fullWidth: true, size: "small" } }}
-            sx={{ mb: 3 }}
+            slots={{ textField: StyledTextField, }}
+             slotProps={{
+                      textField: {
+                      }
+                    }}
             disablePast
+            enableAccessibleFieldDOMStructure={false}
           />
         ) : (
           <Typography variant="body1" fontWeight={500} mb={3}>
@@ -54,6 +60,7 @@ const EventDetailsGrid = ({
           onChange={handleChange}
           isEditMode={isEditMode}
           multiline
+          
         />
       </Grid>
     </Grid>

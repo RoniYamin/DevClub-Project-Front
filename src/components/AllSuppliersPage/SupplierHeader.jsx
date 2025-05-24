@@ -1,9 +1,16 @@
 import * as React from 'react';
+import { useNavigate } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-const SupplierHeader = () => {
+const SupplierHeader = ({ targetUrl }) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(targetUrl);
+  };
+
   return (
     <Stack
       direction={{ xs: 'column', sm: 'row' }}
@@ -34,6 +41,7 @@ const SupplierHeader = () => {
 
       <Button
         variant="text"
+        onClick={handleClick}
         sx={{
           width: { xs: '100%', sm: 'auto' },
           fontSize: { xs: '0.9rem', sm: '1rem' },

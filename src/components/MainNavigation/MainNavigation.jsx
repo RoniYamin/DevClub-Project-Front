@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useNavigate } from 'react-router-dom'; 
+import { useNavigate } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -12,23 +12,29 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import PersonIcon from '@mui/icons-material/Person';
+import HomeIcon from '@mui/icons-material/Home';
 
-const pages = ['Events', 'Suppliers', 'Users'];
+const pages = [
+  { label: 'Events', path: '/all-events' },
+  { label: 'Suppliers', path: '/all-suppliers' },
+  // { label: 'Users', path: '/users' }, // כרגע לא בשימוש
+];
+
 const settings = ['Login'];
 
 export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
-  const navigate = useNavigate(); // 👈 הוספת ניווט
+  const navigate = useNavigate();
 
   const handleOpenNavMenu = (event) => setAnchorElNav(event.currentTarget);
   const handleOpenUserMenu = (event) => setAnchorElUser(event.currentTarget);
   const handleCloseNavMenu = () => setAnchorElNav(null);
   const handleCloseUserMenu = () => setAnchorElUser(null);
 
-  const goToEventAssistant = () => {
+  const handleNavigate = (path) => {
     handleCloseNavMenu();
-    navigate('/eventAssistant');
+    navigate(path);
   };
 
   return (
@@ -42,6 +48,14 @@ export default function MainNavigation() {
       >
         <Container maxWidth="xl">
           <Toolbar disableGutters>
+            {/* כפתור בית בצד שמאל ממש */}
+            <Box sx={{ flexGrow: 0, marginRight: 2 }}>
+              <Tooltip title="Home">
+                <IconButton onClick={() => navigate('/')} sx={{ p: 0 }}>
+                  <HomeIcon sx={{ color: 'white', fontSize: 30 }} />
+                </IconButton>
+              </Tooltip>
+            </Box>
 
             {/* תפריט מובייל */}
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
@@ -64,13 +78,10 @@ export default function MainNavigation() {
                 sx={{ display: { xs: 'block', md: 'none' } }}
               >
                 {pages.map((page) => (
-                  <MenuItem key={page} onClick={handleCloseNavMenu}>
-                    <Typography textAlign="center">{page}</Typography>
+                  <MenuItem key={page.label} onClick={() => handleNavigate(page.path)}>
+                    <Typography textAlign="center">{page.label}</Typography>
                   </MenuItem>
                 ))}
-                <MenuItem onClick={goToEventAssistant}>
-                  <Typography textAlign="center">Event Assistant</Typography>
-                </MenuItem>
               </Menu>
             </Box>
 
@@ -78,32 +89,26 @@ export default function MainNavigation() {
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
               {pages.map((page) => (
                 <Button
-                  key={page}
-                  onClick={handleCloseNavMenu}
-                  sx={{ my: 2, color: 'white', display: 'block', fontFamily:'Poppins', fontWeight:'700', textTransform:'none', fontSize: '1.5rem', margin:1.3, "&:hover":{ color:'#1565c0'},}}
-
+                  key={page.label}
+                  onClick={() => handleNavigate(page.path)}
+                  sx={{
+                    my: 2,
+                    color: 'white',
+                    display: 'block',
+                    fontFamily: 'Poppins',
+                    fontWeight: '700',
+                    textTransform: 'none',
+                    fontSize: '1.5rem',
+                    margin: 1.3,
+                    "&:hover": { color: '#1565c0' },
+                  }}
                 >
-                  {page}
+                  {page.label}
                 </Button>
               ))}
-              <Button
-                onClick={goToEventAssistant}
-                sx={{
-                  my: 2,
-                  color: 'white',
-                  display: 'block',
-                  fontFamily: 'sans-serif',
-                  fontWeight: '900',
-                  textTransform: 'none',
-                  fontSize: '1.5rem',
-                  margin: 1.3,
-                  "&:hover": { color: '#1565c0' },
-                }}
-              >
-                Event Assistant
-              </Button>
             </Box>
 
+            {/* תפריט משתמש */}
             <Box sx={{ flexGrow: 0 }}>
               <Tooltip title="Open settings">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>

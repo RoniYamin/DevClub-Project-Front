@@ -1,12 +1,7 @@
 import LocationAutocomplete from './LocationAutocomplete';
-import {
-  SwitchContainer,
-  CustomSwitch,
-} from '../../Style/EventDetailsRight';
-import {
-  Box,
-  Typography,
-} from '@mui/material';
+import { SwitchContainer, CustomSwitch,} from '../../Style/EventDetailsRight';
+import { Box, Typography,} from '@mui/material';
+import SupplierSelectorContainer from './SupplierSelectorContainer'
 
 const EventDetailsRight = (props) => {
   return (
@@ -17,6 +12,8 @@ const EventDetailsRight = (props) => {
         error={Boolean(props.errors?.location)}
         helperText={props.errors?.location}
       />
+
+      <SupplierSelectorContainer></SupplierSelectorContainer>
 
       <Box display="flex" alignItems="center" justifyContent="center" mt={2}>
         <SwitchContainer>

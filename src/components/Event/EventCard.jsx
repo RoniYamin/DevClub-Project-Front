@@ -29,9 +29,6 @@ const EventCard = ({
       backgroundColor: '#f5f5f5', 
       cursor: 'pointer', 
 boxShadow:' 0.2px 0.2px 20px #ddd',
-
-      // maxWidth: 465,
-      // width: 465, 
     }
       }} onClick={() => navigate(`/event/${_id}`)}
 >

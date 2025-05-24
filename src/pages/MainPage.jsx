@@ -5,12 +5,12 @@ import Box from '@mui/material/Box';
 
 const MainPage = () => {
 
-    return(
+    return (
         <>
-          <Box sx={{ mt: 12, px: 8 }}> <EventContainer/></Box>
-           
-                    <Box sx={{ mt: 4, px: 8 }}>   <SupplierContainer/>
-</Box>
+            <Box sx={{ mt: 12, px: 8 }}> <EventContainer /></Box>
+
+            <Box sx={{ mt: 4, px: 8 }}>   <SupplierContainer />
+            </Box>
         </>
     )
 }

@@ -8,9 +8,9 @@ import MainPageHeader from '../MainPageHeader.jsx'
 
 const SupplierHeader = () => {
   return (
-    <MainPageHeader title={"SUPPLIERS"}></MainPageHeader>
-   
-      );
+    <MainPageHeader title="SUPPLIERS" link="/all-suppliers" />
+
+  );
 };
 
 export default SupplierHeader;

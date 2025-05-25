@@ -13,7 +13,7 @@ const EventDetailsRight = (props) => {
         helperText={props.errors?.location}
       />
       
-      <SupplierSelectorContainer></SupplierSelectorContainer>
+      <SupplierSelectorContainer selectedSuppliers={props.suppliers} setSelectedSuppliers={props.setSuppliers}></SupplierSelectorContainer>
 
       <Box display="flex" alignItems="center" justifyContent="center" mt={2}>
         <SwitchContainer>

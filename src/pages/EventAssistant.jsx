@@ -142,7 +142,15 @@ const EventAssistant = () => {
                   <Typography variant="h6" color="primary">
                     {rec.supplierType}
                   </Typography>
-                  <Typography variant="body2">{rec.description}</Typography>
+                  <Typography variant="subtitle1" sx={{ mt: 1 }}>
+                    <strong>Name:</strong> {rec.name}
+                  </Typography>
+                  <Typography variant="subtitle2" sx={{ mt: 1 }}>
+                    <strong>Description:</strong> {rec.description}
+                  </Typography>
+                  <Typography variant="subtitle2" sx={{ mt: 1 }}>
+                    <strong>Price Range:</strong> {rec.priceRange}
+                  </Typography>
                 </CardContent>
               </Card>
             ))}

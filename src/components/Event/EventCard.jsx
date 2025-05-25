@@ -5,16 +5,18 @@ import {
   CardActions, Collapse, Avatar, IconButton,
   Typography, Chip, Stack
 } from '@mui/material';
+import { useNavigate } from "react-router-dom";
 
 
 const EventCard = ({
+  _id,
   title,
   date,
   invitationPicture,
 }) => {
-  const [expanded, setExpanded] = React.useState(false);
   const handleExpandClick = () => setExpanded(!expanded);
-
+    const navigate = useNavigate();
+  
   return (
     <Card sx={{  maxWidth: 550,
       width: 550, 
@@ -27,11 +29,9 @@ const EventCard = ({
       backgroundColor: '#f5f5f5', 
       cursor: 'pointer', 
 boxShadow:' 0.2px 0.2px 20px #ddd',
-
-      // maxWidth: 465,
-      // width: 465, 
     }
-      }}>
+      }} onClick={() => navigate(`/event/${_id}`)}
+>
       
       <CardMedia
         component="img"

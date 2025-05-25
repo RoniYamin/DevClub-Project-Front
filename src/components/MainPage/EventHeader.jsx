@@ -8,8 +8,7 @@ import MainPageHeader from '../MainPageHeader.jsx'
 
 const EventHeader = () => {
   return (
-    
-<MainPageHeader title={"UPCOMING EVENTS"}></MainPageHeader>
+    <MainPageHeader title="UPCOMING EVENTS" link="/all-events" />
   );
 };
 

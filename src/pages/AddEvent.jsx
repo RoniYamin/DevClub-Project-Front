@@ -2,16 +2,11 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import {
   Box,
-  Button,
-  Card,
   CardContent,
-  Typography,
 } from '@mui/material';
-import {StyledCard, FormBox, Column, Title, StyledButton} from '../Style/AddEvent'
+import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent';
 import EventDetailsLeft from '../components/AddEvent/EventDetailsLeft';
 import EventDetailsRight from '../components/AddEvent/EventDetailsRight';
-
-
 
 const AddEvent = () => {
   const [title, setTitle] = useState('');
@@ -28,95 +23,95 @@ const AddEvent = () => {
   });
 
   const validate = () => {
-  const newErrors = {};
+    const newErrors = {};
 
-  if (!title.trim()) {
-    newErrors.title = 'Title is required';
-  }
+    if (!title.trim()) {
+      newErrors.title = 'Title is required';
+    }
 
-  if (!date) {
-    newErrors.date = 'Date is required';
-  } else if (date < new Date()) {
-    newErrors.date = 'Date cannot be in the past';
-  }
+    if (!date) {
+      newErrors.date = 'Date is required';
+    } else if (date < new Date()) {
+      newErrors.date = 'Date cannot be in the past';
+    }
 
-  if (!location.trim()) {
-    newErrors.location = 'Location is required';
-  }
+    if (!location.trim()) {
+      newErrors.location = 'Location is required';
+    }
 
-  setErrors(newErrors);
-  return Object.keys(newErrors).length === 0; 
-};
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!validate()) return;
-  console.log(suppliers);
-  try {
-    const newEvent = {
-      host: '6817b942bdec031463f32bcd',
-      eventType: 'birthday',  
-      invitationPicture: picture, 
-      date,
-      location,
-      description: '', 
-      participants,
-      suppliers,
-      budget: 0, 
-      visibility: isPublic ? 'public' : 'private'
-    };
-    const response = await axios.post('http://localhost:3000/event', newEvent);
+    if (!validate()) return;
+    console.log(suppliers);
+    try {
+      const newEvent = {
+        host: '6817b942bdec031463f32bcd',
+        title,
+        eventType: 'birthday',
+        invitationPicture: picture,
+        date,
+        location,
+        description: '',
+        participants,
+        suppliers,
+        budget: 0,
+        visibility: isPublic ? 'public' : 'private',
+      };
 
-    console.log('Event created successfully:', response.data);
-  } catch (error) {
-    console.error('Error creating event:', error.response?.data || error.message);
-  }
-};
+      const response = await axios.post('http://localhost:3000/event', newEvent);
+      console.log('Event created successfully:', response.data);
+    } catch (error) {
+      console.error('Error creating event:', error.response?.data || error.message);
+    }
+  };
 
   return (
-    <Box sx={{marginTop: 14.5}}>
-  <StyledCard>
-  <CardContent>
-    <Title fontSize={35} sx={{textAlign: 'left'}}>New Event</Title>
+    <Box sx={{ marginTop: 14.5 }}>
+      <StyledCard>
+        <CardContent>
+          <Title fontSize={35} sx={{ textAlign: 'left' }}>New Event</Title>
 
-    <FormBox component="form" noValidate autoComplete="off">
-      <Column>
-        <EventDetailsLeft
-          title={title}
-          setTitle={setTitle}
-          picture={picture}
-          setPicture={setPicture}
-          errors={errors}
-        />
-      </Column>
+          <FormBox component="form" noValidate autoComplete="off">
+            <Column>
+              <EventDetailsLeft
+                title={title}
+                setTitle={setTitle}
+                picture={picture}
+                setPicture={setPicture}
+                errors={errors}
+              />
+            </Column>
 
-      <Column right>
-       <EventDetailsRight
-  location={location}
-  setLocation={setLocation}
-  suppliers={suppliers}
-  setSuppliers={setSuppliers}
-  isPublic={isPublic}
-  setIsPublic={setIsPublic}
-  date={date}
-  setDate={setDate}
-  errors={errors}
-  handleSubmit={handleSubmit}
-/>
+            <Column right>
+              <EventDetailsRight
+                location={location}
+                setLocation={setLocation}
+                suppliers={suppliers}
+                setSuppliers={setSuppliers}
+                isPublic={isPublic}
+                setIsPublic={setIsPublic}
+                date={date}
+                setDate={setDate}
+                errors={errors}
+                handleSubmit={handleSubmit}
+              />
+            </Column>
+          </FormBox>
 
-      </Column>
-    </FormBox>
-
-    <Box mt={4} textAlign={'right'}>
-      <StyledButton onClick={handleSubmit}>
-        Create Event
-      </StyledButton>
+          <Box mt={4} textAlign="right">
+            <StyledButton onClick={handleSubmit}>
+              Create Event
+            </StyledButton>
+          </Box>
+        </CardContent>
+      </StyledCard>
     </Box>
-  </CardContent>
-</StyledCard>
-</Box>
-);
+  );
 };
 
 export default AddEvent;

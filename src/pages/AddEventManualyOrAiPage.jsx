@@ -33,7 +33,7 @@ const AddEventManualyOrAiPage = () => {
         </Typography>
 
         <Stack gap={3} display="flex" flexDirection="row" marginTop={1}>
-          <StyledButton>
+          <StyledButton onClick={() => navigate("/eventAssistant")}>
             Create Using AI
           </StyledButton>
           <StyledButton onClick={() => navigate("/createEvent")}>

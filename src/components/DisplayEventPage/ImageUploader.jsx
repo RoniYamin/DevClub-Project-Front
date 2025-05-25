@@ -24,7 +24,7 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
             sx={{
               width: "100%",       
               maxHeight: 400,      
-              borderRadius: 8,
+              borderRadius: 12,
               objectFit: "contain" 
             }}
           />
@@ -46,7 +46,7 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
           sx={{
             width: "100%",
             maxHeight: 200,
-            borderRadius: 8,
+            borderRadius: 12,
             objectFit: "contain"
           }}
           onError={(e) => (e.target.style.display = "none")}

@@ -37,16 +37,17 @@ boxShadow:' 0.2px 0.2px 20px #ddd',}  }}>
         image={image}
       /> 
       <CardContent height={0}>
-      <Typography variant="body2" color="text.secondary" sx={{fontFamily: 'sans-serif',
+      
+        <Box display="flex" justifyContent="center">
+          <Rating sx={{color:'#78ebeb'}}value={parseFloat(rank)} precision={0.1} readOnly />
+        </Box>
+        <Typography variant="body2" color="text.secondary" sx={{fontFamily: 'sans-serif',
       fontWeight: 900,
       fontSize: '1.5rem',
       color: '#5AA3E0 ',}}>
           {supplierType+" "} {name}
         
         </Typography>
-        <Box display="flex" justifyContent="center">
-          <Rating sx={{color:'#78ebeb'}}value={parseFloat(rank)} precision={0.1} readOnly />
-        </Box>
       </CardContent>
     </Card>
   );

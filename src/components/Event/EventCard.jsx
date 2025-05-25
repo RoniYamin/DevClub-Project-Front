@@ -3,9 +3,10 @@ import { styled } from '@mui/material/styles';
 import {
   Card, CardHeader, CardMedia, CardContent,
   CardActions, Collapse, Avatar, IconButton,
-  Typography, Chip, Stack
+  Typography, Chip, Stack, 
 } from '@mui/material';
 import { useNavigate } from "react-router-dom";
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 
 
 const EventCard = ({
@@ -41,25 +42,29 @@ boxShadow:' 0.2px 0.2px 20px #ddd',
       />
 
       <CardHeader
-  title={title}
-  subheader={new Date(date).toLocaleDateString('en-GB')}
-  titleTypographyProps={{
-    sx: {
-      fontFamily: 'sans-serif',
-      fontWeight: 900,
-      fontSize: '1.5rem',
-      color: '#5AA3E0 ',
-    }
-  }}
-  subheaderTypographyProps={{
-    sx: {
-      fontFamily: 'Poppins',
-      fontWeight: 400,
-      fontSize: '1.2rem',
-      paddingBottom: '1rem'
-    }
-  }}
-/>
+        title={
+    <Typography variant="body1" fontFamily={'Poppins'} fontWeight={400} fontSize={'1.2rem'} color={'#4A4A4A'}>
+      <CalendarTodayIcon></CalendarTodayIcon> {new Date(date).toLocaleDateString('en-GB')}
+    </Typography>
+  }
+        subheader={title}
+        subheaderTypographyProps={{
+          sx: {
+            fontFamily: 'sans-serif',
+            fontWeight: 900,
+            fontSize: '1.5rem',
+            color: '#5AA3E0 ',
+          }
+        }}
+        titleTypographyProps
+        ={{
+          sx: {
+            fontFamily: 'Poppins',
+            fontWeight: 400,
+            fontSize: '1.2rem',
+          }
+        }}
+      />
     </Card>
   );
 };

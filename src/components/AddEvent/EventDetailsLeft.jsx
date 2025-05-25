@@ -50,7 +50,7 @@ const EventDetailsLeft = (props) => {
         onChange={handlePictureChange}
       />
 
-      <DateTimePicker
+      {/* <DateTimePicker
         label="Event Date"
         value={props.date}
         onChange={(newValue) => props.setDate(newValue)}
@@ -66,7 +66,7 @@ const EventDetailsLeft = (props) => {
             helperText: props.errors?.date,
           }
         }}
-      />
+      /> */}
     </Box>
   );
 };

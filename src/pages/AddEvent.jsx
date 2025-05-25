@@ -2,16 +2,11 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import {
   Box,
-  Button,
-  Card,
   CardContent,
-  Typography,
 } from '@mui/material';
-import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent'
+import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent';
 import EventDetailsLeft from '../components/AddEvent/EventDetailsLeft';
 import EventDetailsRight from '../components/AddEvent/EventDetailsRight';
-
-
 
 const AddEvent = () => {
   const [title, setTitle] = useState('');
@@ -56,7 +51,7 @@ const AddEvent = () => {
     try {
       const newEvent = {
         host: '6817b942bdec031463f32bcd',
-        title,  
+        title,
         eventType: 'birthday',
         invitationPicture: picture,
         date,
@@ -65,11 +60,10 @@ const AddEvent = () => {
         participants,
         suppliers,
         budget: 0,
-        visibility: isPublic ? 'public' : 'private'
+        visibility: isPublic ? 'public' : 'private',
       };
 
       const response = await axios.post('http://localhost:3000/event', newEvent);
-
       console.log('Event created successfully:', response.data);
     } catch (error) {
       console.error('Error creating event:', error.response?.data || error.message);
@@ -80,7 +74,7 @@ const AddEvent = () => {
     <Box sx={{ marginTop: 14.5 }}>
       <StyledCard>
         <CardContent>
-          <Title fontSize={35}>New Event</Title>
+          <Title fontSize={35} sx={{ textAlign: 'left' }}>New Event</Title>
 
           <FormBox component="form" noValidate autoComplete="off">
             <Column>
@@ -89,8 +83,6 @@ const AddEvent = () => {
                 setTitle={setTitle}
                 picture={picture}
                 setPicture={setPicture}
-                date={date}
-                setDate={setDate}
                 errors={errors}
               />
             </Column>
@@ -103,12 +95,15 @@ const AddEvent = () => {
                 setSuppliers={setSuppliers}
                 isPublic={isPublic}
                 setIsPublic={setIsPublic}
+                date={date}
+                setDate={setDate}
                 errors={errors}
+                handleSubmit={handleSubmit}
               />
             </Column>
           </FormBox>
 
-          <Box mt={4}>
+          <Box mt={4} textAlign="right">
             <StyledButton onClick={handleSubmit}>
               Create Event
             </StyledButton>

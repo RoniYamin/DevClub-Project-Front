@@ -20,14 +20,12 @@ const AddEvent = () => {
   const [location, setLocation] = useState('');
   const [isPublic, setIsPublic] = useState(true);
   const [participants, setParticipants] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
   const [errors, setErrors] = useState({
     title: '',
     date: '',
     location: '',
   });
-
-
-
 
   const validate = () => {
   const newErrors = {};
@@ -54,7 +52,7 @@ const AddEvent = () => {
   e.preventDefault();
 
   if (!validate()) return;
-
+  console.log(suppliers);
   try {
     const newEvent = {
       host: '6817b942bdec031463f32bcd',
@@ -64,6 +62,7 @@ const AddEvent = () => {
       location,
       description: '', 
       participants,
+      suppliers,
       budget: 0, 
       visibility: isPublic ? 'public' : 'private'
     };
@@ -98,6 +97,8 @@ const AddEvent = () => {
         <EventDetailsRight
           location={location}
           setLocation={setLocation}
+          suppliers={suppliers}
+          setSuppliers={setSuppliers}
           isPublic={isPublic}
           setIsPublic={setIsPublic}
           errors={errors}

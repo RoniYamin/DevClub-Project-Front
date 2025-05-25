@@ -18,14 +18,7 @@ export const invitationImageStyle = {
 };
 
 export const saveButtonStyle = {
-  px: 6,
-  py: 1.8,
-  fontWeight: 700,
-  borderRadius: 3,
-  boxShadow: "0 4px 15px rgba(25,118,210,0.4)",
-  "&:hover": {
-    boxShadow: "0 6px 20px rgba(25,118,210,0.6)",
-  },
+ 
 };
 
 export const editCancelButtonStyle = {

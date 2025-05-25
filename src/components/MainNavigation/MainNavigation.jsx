@@ -17,7 +17,7 @@ import HomeIcon from '@mui/icons-material/Home';
 const pages = [
   { label: 'Events', path: '/all-events' },
   { label: 'Suppliers', path: '/all-suppliers' },
-  // { label: 'Users', path: '/users' }, // כרגע לא בשימוש
+
 ];
 
 const settings = ['Login'];
@@ -48,24 +48,23 @@ export default function MainNavigation() {
       >
         <Container maxWidth="xl">
           <Toolbar disableGutters>
-            {/* כפתור בית בצד שמאל ממש */}
             <Box sx={{ flexGrow: 0, marginRight: 2 }}>
               <Tooltip title="Home">
                 <IconButton onClick={() => navigate('/')} sx={{ p: 0 }}>
-                  <HomeIcon sx={{ color: 'white', fontSize: 30 }} />
+                  <HomeIcon sx={{ color: 'white', fontSize: 30, "&:hover": { color: '#1565c0' } }} />
                 </IconButton>
               </Tooltip>
             </Box>
 
-            {/* תפריט מובייל */}
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
               <IconButton
                 size="large"
                 aria-label="open nav menu"
                 onClick={handleOpenNavMenu}
                 color="white"
+                
               >
-                <MenuIcon sx={{ color: 'white' }} />
+                <MenuIcon sx={{ color: 'white',   "&:hover": { color: '#1565c0' } }} />
               </IconButton>
               <Menu
                 id="menu-appbar"
@@ -85,7 +84,6 @@ export default function MainNavigation() {
               </Menu>
             </Box>
 
-            {/* תפריט דסקטופ */}
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
               {pages.map((page) => (
                 <Button
@@ -108,11 +106,10 @@ export default function MainNavigation() {
               ))}
             </Box>
 
-            {/* תפריט משתמש */}
             <Box sx={{ flexGrow: 0 }}>
               <Tooltip title="Open settings">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                  <PersonIcon sx={{ color: 'white' }} />
+                  <PersonIcon sx={{ color: 'white',  "&:hover": { color: '#1565c0' } }} />
                 </IconButton>
               </Tooltip>
               <Menu

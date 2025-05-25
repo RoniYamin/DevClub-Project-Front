@@ -78,7 +78,7 @@ const AddEvent = () => {
     <Box sx={{marginTop: 14.5}}>
   <StyledCard>
   <CardContent>
-    <Title fontSize={35}>New Event</Title>
+    <Title fontSize={35} sx={{textAlign: 'left'}}>New Event</Title>
 
     <FormBox component="form" noValidate autoComplete="off">
       <Column>
@@ -87,26 +87,28 @@ const AddEvent = () => {
           setTitle={setTitle}
           picture={picture}
           setPicture={setPicture}
-          date={date}
-          setDate={setDate}
           errors={errors}
         />
       </Column>
 
       <Column right>
-        <EventDetailsRight
-          location={location}
-          setLocation={setLocation}
-          suppliers={suppliers}
-          setSuppliers={setSuppliers}
-          isPublic={isPublic}
-          setIsPublic={setIsPublic}
-          errors={errors}
-        />
+       <EventDetailsRight
+  location={location}
+  setLocation={setLocation}
+  suppliers={suppliers}
+  setSuppliers={setSuppliers}
+  isPublic={isPublic}
+  setIsPublic={setIsPublic}
+  date={date}
+  setDate={setDate}
+  errors={errors}
+  handleSubmit={handleSubmit}
+/>
+
       </Column>
     </FormBox>
 
-    <Box mt={4}>
+    <Box mt={4} textAlign={'right'}>
       <StyledButton onClick={handleSubmit}>
         Create Event
       </StyledButton>

@@ -16,7 +16,7 @@ export const StyledTextField = styled(TextField)(({ theme }) => ({
   '& .MuiOutlinedInput-root': {
     borderRadius: 12,
     '& fieldset': {
-      borderColor: '#5AA3E0',
+      // borderColor: '#5AA3E0',
     },
     '&:hover fieldset': {
       borderColor: '#1565c0', 

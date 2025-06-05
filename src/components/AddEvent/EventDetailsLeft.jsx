@@ -1,10 +1,12 @@
-import { Box, TextField } from '@mui/material';
-import { DateTimePicker } from '@mui/x-date-pickers';
-import { UploadLabel, PictureWrapper, StyledAvatar } from '../../Style/EventDetailsLeft';
-import {StyledTextField} from '../../Style/AddEvent'
-import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
-
-
+import { Box, TextField } from "@mui/material";
+import { DateTimePicker } from "@mui/x-date-pickers";
+import {
+  UploadLabel,
+  PictureWrapper,
+  StyledAvatar,
+} from "../../Style/EventDetailsLeft";
+import { StyledTextField } from "../../Style/AddEvent";
+import UploadRoundedIcon from "@mui/icons-material/UploadRounded";
 
 const EventDetailsLeft = (props) => {
   const handlePictureChange = (e) => {
@@ -14,7 +16,7 @@ const EventDetailsLeft = (props) => {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <StyledTextField
         label="Event Title"
         value={props.title}
@@ -24,23 +26,20 @@ const EventDetailsLeft = (props) => {
         helperText={props.errors?.title}
       />
 
-     <PictureWrapper onClick={() => document.getElementById('upload-input').click()}>
-  {props.picture ? (
-    <StyledAvatar
-      src={props.picture}
-      alt="event"
-      variant="rounded"
-    />
-  ) : (
-    <>
-      <UploadLabel htmlFor="upload-input">
-        Upload Invitation Picture  
-          <UploadRoundedIcon sx={{marginLeft: 1}} />
-      </UploadLabel>
-    
-    </>
-  )}
-</PictureWrapper>
+      <PictureWrapper
+        onClick={() => document.getElementById("upload-input").click()}
+      >
+        {props.picture ? (
+          <StyledAvatar src={props.picture} alt="event" variant="rounded" />
+        ) : (
+          <>
+            <UploadLabel htmlFor="upload-input">
+              Upload Invitation Picture
+              <UploadRoundedIcon sx={{ marginLeft: 1 }} />
+            </UploadLabel>
+          </>
+        )}
+      </PictureWrapper>
 
       <input
         type="file"

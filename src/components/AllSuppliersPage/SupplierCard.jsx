@@ -1,9 +1,19 @@
-import * as React from 'react';
+import * as React from "react";
 import {
-  Card, CardActions, CardContent, CardMedia, CardHeader,
-  IconButton, Typography, Collapse, Avatar, Button, Box, Rating
-} from '@mui/material';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+  Card,
+  CardActions,
+  CardContent,
+  CardMedia,
+  CardHeader,
+  IconButton,
+  Typography,
+  Collapse,
+  Avatar,
+  Button,
+  Box,
+  Rating,
+} from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 const SupplierCard = ({
   id,
@@ -14,15 +24,14 @@ const SupplierCard = ({
   description,
   history = [],
 }) => {
-
   const handleAboutToggle = () => setExpandedAbout(!expandedAbout);
   const handleHistoryToggle = () => setExpandedHistory(!expandedHistory);
 
   return (
-    <Card sx={{ maxWidth: 260 , width: 260}}>
+    <Card sx={{ maxWidth: 260, width: 260 }}>
       <CardHeader
         avatar={
-          <Avatar sx={{ bgcolor: '#1976d2' }}>
+          <Avatar sx={{ bgcolor: "#1976d2" }}>
             {name?.charAt(0).toUpperCase()}
           </Avatar>
         }
@@ -34,14 +43,9 @@ const SupplierCard = ({
         title={name}
         subheader={supplierType}
       />
-      <CardMedia
-        component="img"
-        alt={name}
-        height="140"
-        image={image}
-      />
+      <CardMedia component="img" alt={name} height="140" image={image} />
       <CardContent>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           {description}
         </Typography>
         <Box display="flex" justifyContent="center">

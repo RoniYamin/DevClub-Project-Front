@@ -1,42 +1,45 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
+import axios from "axios";
+import { Box, CardContent } from "@mui/material";
 import {
-  Box,
-  CardContent,
-} from '@mui/material';
-import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent';
-import EventDetailsLeft from '../components/AddEvent/EventDetailsLeft';
-import EventDetailsRight from '../components/AddEvent/EventDetailsRight';
+  StyledCard,
+  FormBox,
+  Column,
+  Title,
+  StyledButton,
+} from "../Style/AddEvent";
+import EventDetailsLeft from "../components/AddEvent/EventDetailsLeft";
+import EventDetailsRight from "../components/AddEvent/EventDetailsRight";
 
 const AddEvent = () => {
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
   const [picture, setPicture] = useState(null);
   const [date, setDate] = useState(null);
-  const [location, setLocation] = useState('');
+  const [location, setLocation] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [participants, setParticipants] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [errors, setErrors] = useState({
-    title: '',
-    date: '',
-    location: '',
+    title: "",
+    date: "",
+    location: "",
   });
 
   const validate = () => {
     const newErrors = {};
 
     if (!title.trim()) {
-      newErrors.title = 'Title is required';
+      newErrors.title = "Title is required";
     }
 
     if (!date) {
-      newErrors.date = 'Date is required';
+      newErrors.date = "Date is required";
     } else if (date < new Date()) {
-      newErrors.date = 'Date cannot be in the past';
+      newErrors.date = "Date cannot be in the past";
     }
 
     if (!location.trim()) {
-      newErrors.location = 'Location is required';
+      newErrors.location = "Location is required";
     }
 
     setErrors(newErrors);
@@ -50,23 +53,29 @@ const AddEvent = () => {
     console.log(suppliers);
     try {
       const newEvent = {
-        host: '6817b942bdec031463f32bcd',
+        host: "6817b942bdec031463f32bcd",
         title,
-        eventType: 'birthday',
+        eventType: "birthday",
         invitationPicture: picture,
         date,
         location,
-        description: '',
+        description: "",
         participants,
         suppliers,
         budget: 0,
-        visibility: isPublic ? 'public' : 'private',
+        visibility: isPublic ? "public" : "private",
       };
 
-      const response = await axios.post('http://localhost:3000/event', newEvent);
-      console.log('Event created successfully:', response.data);
+      const response = await axios.post(
+        "http://localhost:3000/event",
+        newEvent
+      );
+      console.log("Event created successfully:", response.data);
     } catch (error) {
-      console.error('Error creating event:', error.response?.data || error.message);
+      console.error(
+        "Error creating event:",
+        error.response?.data || error.message
+      );
     }
   };
 
@@ -74,7 +83,9 @@ const AddEvent = () => {
     <Box sx={{ marginTop: 14.5 }}>
       <StyledCard>
         <CardContent>
-          <Title fontSize={35} sx={{ textAlign: 'left' }}>New Event</Title>
+          <Title fontSize={35} sx={{ textAlign: "left" }}>
+            New Event
+          </Title>
 
           <FormBox component="form" noValidate autoComplete="off">
             <Column>
@@ -104,9 +115,7 @@ const AddEvent = () => {
           </FormBox>
 
           <Box mt={4} textAlign="right">
-            <StyledButton onClick={handleSubmit}>
-              Create Event
-            </StyledButton>
+            <StyledButton onClick={handleSubmit}>Create Event</StyledButton>
           </Box>
         </CardContent>
       </StyledCard>

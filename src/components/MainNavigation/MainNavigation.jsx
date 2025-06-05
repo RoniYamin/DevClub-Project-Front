@@ -1,26 +1,25 @@
-import * as React from 'react';
-import { useNavigate } from 'react-router-dom';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
-import MenuItem from '@mui/material/MenuItem';
-import PersonIcon from '@mui/icons-material/Person';
-import HomeIcon from '@mui/icons-material/Home';
+import * as React from "react";
+import { useNavigate } from "react-router-dom";
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import Toolbar from "@mui/material/Toolbar";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import Menu from "@mui/material/Menu";
+import MenuIcon from "@mui/icons-material/Menu";
+import Container from "@mui/material/Container";
+import Button from "@mui/material/Button";
+import Tooltip from "@mui/material/Tooltip";
+import MenuItem from "@mui/material/MenuItem";
+import PersonIcon from "@mui/icons-material/Person";
+import HomeIcon from "@mui/icons-material/Home";
 
 const pages = [
-  { label: 'Events', path: '/all-events' },
-  { label: 'Suppliers', path: '/all-suppliers' },
-
+  { label: "Events", path: "/all-events" },
+  { label: "Suppliers", path: "/all-suppliers" },
 ];
 
-const settings = ['Login'];
+const settings = ["Login"];
 
 export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -41,64 +40,74 @@ export default function MainNavigation() {
     <>
       <AppBar
         sx={{
-          backgroundColor: '#B3D8F5',
-          color: 'white',
-          boxShadow: 'none',
+          backgroundColor: "#B3D8F5",
+          color: "white",
+          boxShadow: "none",
         }}
       >
         <Container maxWidth="xl">
           <Toolbar disableGutters>
             <Box sx={{ flexGrow: 0, marginRight: 2 }}>
               <Tooltip title="Home">
-                <IconButton onClick={() => navigate('/')} sx={{ p: 0 }}>
-                  <HomeIcon sx={{ color: 'white', fontSize: 30, "&:hover": { color: '#1565c0' } }} />
+                <IconButton onClick={() => navigate("/")} sx={{ p: 0 }}>
+                  <HomeIcon
+                    sx={{
+                      color: "white",
+                      fontSize: 30,
+                      "&:hover": { color: "#1565c0" },
+                    }}
+                  />
                 </IconButton>
               </Tooltip>
             </Box>
 
-            <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+            <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
               <IconButton
                 size="large"
                 aria-label="open nav menu"
                 onClick={handleOpenNavMenu}
                 color="white"
-                
               >
-                <MenuIcon sx={{ color: 'white',   "&:hover": { color: '#1565c0' } }} />
+                <MenuIcon
+                  sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
+                />
               </IconButton>
               <Menu
                 id="menu-appbar"
                 anchorEl={anchorElNav}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+                anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
                 keepMounted
-                transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+                transformOrigin={{ vertical: "top", horizontal: "left" }}
                 open={Boolean(anchorElNav)}
                 onClose={handleCloseNavMenu}
-                sx={{ display: { xs: 'block', md: 'none' } }}
+                sx={{ display: { xs: "block", md: "none" } }}
               >
                 {pages.map((page) => (
-                  <MenuItem key={page.label} onClick={() => handleNavigate(page.path)}>
+                  <MenuItem
+                    key={page.label}
+                    onClick={() => handleNavigate(page.path)}
+                  >
                     <Typography textAlign="center">{page.label}</Typography>
                   </MenuItem>
                 ))}
               </Menu>
             </Box>
 
-            <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+            <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
               {pages.map((page) => (
                 <Button
                   key={page.label}
                   onClick={() => handleNavigate(page.path)}
                   sx={{
                     my: 2,
-                    color: 'white',
-                    display: 'block',
-                    fontFamily: 'Poppins',
-                    fontWeight: '700',
-                    textTransform: 'none',
-                    fontSize: '1.5rem',
+                    color: "white",
+                    display: "block",
+                    fontFamily: "Poppins",
+                    fontWeight: "700",
+                    textTransform: "none",
+                    fontSize: "1.5rem",
                     margin: 1.3,
-                    "&:hover": { color: '#1565c0' },
+                    "&:hover": { color: "#1565c0" },
                   }}
                 >
                   {page.label}
@@ -109,16 +118,18 @@ export default function MainNavigation() {
             <Box sx={{ flexGrow: 0 }}>
               <Tooltip title="Open settings">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                  <PersonIcon sx={{ color: 'white',  "&:hover": { color: '#1565c0' } }} />
+                  <PersonIcon
+                    sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
+                  />
                 </IconButton>
               </Tooltip>
               <Menu
-                sx={{ mt: '45px' }}
+                sx={{ mt: "45px" }}
                 id="menu-user"
                 anchorEl={anchorElUser}
-                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                anchorOrigin={{ vertical: "top", horizontal: "right" }}
                 keepMounted
-                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                transformOrigin={{ vertical: "top", horizontal: "right" }}
                 open={Boolean(anchorElUser)}
                 onClose={handleCloseUserMenu}
               >

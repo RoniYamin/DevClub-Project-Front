@@ -8,7 +8,7 @@ const SupplierHeader = ({ targetUrl }) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate(targetUrl);
+    navigate('/addSupplier');
   };
 
   return (
@@ -40,15 +40,11 @@ const SupplierHeader = ({ targetUrl }) => {
       </Typography>
 
       <Button
-        variant="text"
+        variant="contained"
         onClick={handleClick}
-        sx={{
-          width: { xs: '100%', sm: 'auto' },
-          fontSize: { xs: '0.9rem', sm: '1rem' },
-          textTransform: 'none',
-        }}
+        
       >
-        View More
+        Register as a Supplier
       </Button>
     </Stack>
   );

@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Box, Stack, Typography, Fade } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import {
-  Title,
-  StyledButton,
-} from "../Style/AddEvent";
+import { Title, StyledButton } from "../Style/AddEvent";
 
 const AddEventManualyOrAiPage = () => {
   const [visible, setVisible] = useState(false);
@@ -18,7 +15,9 @@ const AddEventManualyOrAiPage = () => {
   return (
     <Fade in={visible} timeout={600}>
       <Box>
-        <Title marginTop={20} fontSize={35}>Create New Event</Title>
+        <Title marginTop={20} fontSize={35}>
+          Create New Event
+        </Title>
         <Typography
           sx={{
             fontFamily: "Poppins",

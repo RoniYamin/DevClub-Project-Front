@@ -4,9 +4,19 @@ import {
   Box,
   CardContent,
 } from '@mui/material';
+import { styled } from '@mui/material/styles';
 import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent';
 import EventDetailsLeft from '../components/AddEvent/EventDetailsLeft';
 import EventDetailsRight from '../components/AddEvent/EventDetailsRight';
+
+const ScaledContainer = styled(Box)(({ theme }) => ({
+  transform: 'scale(0.7)',
+  transformOrigin: 'top center',
+  width: '100%',
+  [theme.breakpoints.down('sm')]: {
+    transform: 'scale(0.6)',
+  },
+}));
 
 const AddEvent = () => {
   const [title, setTitle] = useState('');
@@ -47,7 +57,7 @@ const AddEvent = () => {
     e.preventDefault();
 
     if (!validate()) return;
-    console.log(suppliers);
+
     try {
       const newEvent = {
         host: '6817b942bdec031463f32bcd',
@@ -71,7 +81,7 @@ const AddEvent = () => {
   };
 
   return (
-    <Box sx={{ marginTop: 14.5 }}>
+    <ScaledContainer sx={{ marginTop: 14.5 }}>
       <StyledCard>
         <CardContent>
           <Title fontSize={35} sx={{ textAlign: 'left' }}>New Event</Title>
@@ -110,7 +120,7 @@ const AddEvent = () => {
           </Box>
         </CardContent>
       </StyledCard>
-    </Box>
+    </ScaledContainer>
   );
 };
 

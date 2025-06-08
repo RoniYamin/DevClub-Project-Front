@@ -17,55 +17,70 @@ const EventDetailsLeft = (props) => {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <StyledTextField
-        label="Event Title"
-        value={props.title}
-        onChange={(e) => props.setTitle(e.target.value)}
-        fullWidth
-        error={Boolean(props.errors?.title)}
-        helperText={props.errors?.title}
-      />
+      {props.activeStep === 0 && (
+        <>
+          <PictureWrapper
+            onClick={() => document.getElementById("upload-input").click()}
+          >
+            {props.picture ? (
+              <StyledAvatar src={props.picture} alt="event" variant="rounded" />
+            ) : (
+              <>
+                <UploadLabel htmlFor="upload-input">
+                  <UploadRoundedIcon
+                    sx={{ marginLeft: 1, fontSize: "3rem", color: "gray" }}
+                  />
+                </UploadLabel>
+              </>
+            )}
+          </PictureWrapper>
+          <input
+            type="file"
+            id="upload-input"
+            accept="image/*"
+            hidden
+            onChange={handlePictureChange}
+          />
+          <StyledTextField
+            label="Event Title"
+            value={props.title}
+            onChange={(e) => props.setTitle(e.target.value)}
+            fullWidth
+            error={Boolean(props.errors?.title)}
+            helperText={props.errors?.title}
+          />
+        </>
+      )}
 
-      <PictureWrapper
-        onClick={() => document.getElementById("upload-input").click()}
-      >
-        {props.picture ? (
-          <StyledAvatar src={props.picture} alt="event" variant="rounded" />
-        ) : (
-          <>
-            <UploadLabel htmlFor="upload-input">
-              Upload Invitation Picture
-              <UploadRoundedIcon sx={{ marginLeft: 1 }} />
-            </UploadLabel>
-          </>
-        )}
-      </PictureWrapper>
-
-      <input
-        type="file"
-        id="upload-input"
-        accept="image/*"
-        hidden
-        onChange={handlePictureChange}
-      />
-
-      {/* <DateTimePicker
-        label="Event Date"
-        value={props.date}
-        onChange={(newValue) => props.setDate(newValue)}
-        ampm={false}
-        enableAccessibleFieldDOMStructure={false}
-
-        slots={{
-          textField: StyledTextField,
-        }}
-        slotProps={{
-          textField: {
-            error: Boolean(props.errors?.date),
-            helperText: props.errors?.date,
-          }
-        }}
-      /> */}
+      {props.activeStep > 0 && (
+        <Box>
+            <PictureWrapper>
+              <StyledAvatar
+                src={props.picture || "https://wallpapers.com/images/featured/party-background-pb0p7b3mfbvtwagi.jpg"}
+                alt="event"
+                variant="rounded"
+                sx={{
+                  width: "40vw",
+                  height: "50vh", 
+                  objectFit: "cover",
+                  borderRadius: 3,
+                }}
+              />
+            </PictureWrapper>
+          
+          <Box
+            sx={{
+              fontFamily: "sans-serif",
+              fontWeight: 900,
+              fontSize: "1.5rem",
+              color: "#5AA3E0",
+            }}
+            marginTop={"1vw"}
+          >
+            {props.title}
+          </Box>
+        </Box>
+      )}
     </Box>
   );
 };

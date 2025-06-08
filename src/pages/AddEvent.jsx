@@ -1,15 +1,10 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Box, CardContent } from "@mui/material";
-import {
-  StyledCard,
-  FormBox,
-  Column,
-  Title,
-  StyledButton,
-} from "../Style/AddEvent";
+import { Box, Button } from "@mui/material";
+import { FormBox } from "../Style/AddEvent";
 import EventDetailsLeft from "../components/AddEvent/EventDetailsLeft";
-import EventDetailsRight from "../components/AddEvent/EventDetailsRight";
+import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
+import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 
 const AddEvent = () => {
   const [title, setTitle] = useState("");
@@ -19,38 +14,55 @@ const AddEvent = () => {
   const [isPublic, setIsPublic] = useState(true);
   const [participants, setParticipants] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
+  const [eventType, setEventType] = useState('party');
+  const [activeStep, setActiveStep] = useState(0);
+  const [completed, setCompleted] = useState({});
   const [errors, setErrors] = useState({
     title: "",
     date: "",
     location: "",
   });
 
-  const validate = () => {
-    const newErrors = {};
+  const validateStep0 = () => {
+  const newErrors = {};
 
-    if (!title.trim()) {
-      newErrors.title = "Title is required";
-    }
+  if (!title.trim()) {
+    newErrors.title = "Title is required";
+  }
 
-    if (!date) {
-      newErrors.date = "Date is required";
-    } else if (date < new Date()) {
-      newErrors.date = "Date cannot be in the past";
-    }
+  setErrors((prev) => ({ ...prev, ...newErrors }));
+  return Object.keys(newErrors).length === 0;
+};
 
-    if (!location.trim()) {
-      newErrors.location = "Location is required";
-    }
+const validateStep2 = () => {
+  const newErrors = {};
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  if (!date) {
+    newErrors.date = "Date is required";
+  } else if (date < new Date()) {
+    newErrors.date = "Date cannot be in the past";
+  }
+
+  setErrors((prev) => ({ ...prev, ...newErrors }));
+  return Object.keys(newErrors).length === 0;
+};
+
+const validateStep3 = () => {
+  const newErrors = {};
+
+  if (!location.trim()) {
+    newErrors.location = "Location is required";
+  }
+
+  setErrors((prev) => ({ ...prev, ...newErrors }));
+  return Object.keys(newErrors).length === 0;
+};
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!validate()) return;
-    console.log(suppliers);
     try {
       const newEvent = {
         host: "6817b942bdec031463f32bcd",
@@ -79,46 +91,81 @@ const AddEvent = () => {
     }
   };
 
+  const handleBack = () => {
+    const newStep = activeStep - 1;
+    const updatedCompleted = { ...completed };
+    delete updatedCompleted[newStep];
+    setCompleted(updatedCompleted);
+    setActiveStep(newStep);
+  };
+
+  const handleComplete = () => {
+  let isValid = true;
+
+  if (activeStep === 0) isValid = validateStep0();
+  else if (activeStep === 2) isValid = validateStep2();
+  else if (activeStep === 3) isValid = validateStep3();
+
+  if (!isValid) return;
+
+  const newCompleted = {
+    ...completed,
+    [activeStep]: true,
+  };
+  setCompleted(newCompleted);
+
+  if (activeStep < 4) {
+    setActiveStep((prev) => prev + 1);
+  }
+};
+
   return (
-    <Box sx={{ marginTop: 14.5 }}>
-      <StyledCard>
-        <CardContent>
-          <Title fontSize={35} sx={{ textAlign: "left" }}>
-            New Event
-          </Title>
+    <Box sx={{ marginTop: "8vw", width: "75vw" }}>
+      <CreateEventStepper
+        activeStep={activeStep}
+        setActiveStep={setActiveStep}
+        completed={completed}
+        setCompleted={setCompleted}
+      />
+      <FormBox component="form" noValidate autoComplete="off">
+        <Box>
+          {activeStep === 0 && (
+            <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
+              Select the Invitation Picture You Would Like Your Event To Have &
+              Name Your Event . . .
+            </Box>
+          )}
 
-          <FormBox component="form" noValidate autoComplete="off">
-            <Column>
-              <EventDetailsLeft
-                title={title}
-                setTitle={setTitle}
-                picture={picture}
-                setPicture={setPicture}
-                errors={errors}
-              />
-            </Column>
+           {activeStep === 1 && (<Box>
+            <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
+              What Kind Of Event Would You Like To Create ?
+            </Box>
+            <EventPrivacyAndType isPublic={isPublic}
+                setIsPublic={setIsPublic}></EventPrivacyAndType>
+                setEventType={setEventType}
+            </Box>
+          )}
 
-            <Column right>
-              <EventDetailsRight
-                location={location}
-                setLocation={setLocation}
-                suppliers={suppliers}
-                setSuppliers={setSuppliers}
-                isPublic={isPublic}
-                setIsPublic={setIsPublic}
-                date={date}
-                setDate={setDate}
-                errors={errors}
-                handleSubmit={handleSubmit}
-              />
-            </Column>
-          </FormBox>
-
-          <Box mt={4} textAlign="right">
-            <StyledButton onClick={handleSubmit}>Create Event</StyledButton>
+          <Box marginTop={"18vw"} marginRight={"23vw"} display={'flex'}>
+            <Button onClick={handleBack} disabled={activeStep === 0}>
+              BACK
+            </Button>
+            <Button onClick={handleComplete}>
+              {activeStep === 4 ? "Finish" : "NEXT"}
+            </Button>
           </Box>
-        </CardContent>
-      </StyledCard>
+        </Box>
+
+          <EventDetailsLeft
+            title={title}
+            setTitle={setTitle}
+            picture={picture}
+            setPicture={setPicture}
+            errors={errors}
+            activeStep={activeStep}
+          />
+        
+      </FormBox>
     </Box>
   );
 };

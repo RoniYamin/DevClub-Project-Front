@@ -16,38 +16,7 @@ const EventDetailsRight = (props) => {
   return (
     <>
       <Box display="flex" flexDirection="column" gap={3}>
-        <Box marginBottom={3}>
-          <SwitchContainer>
-            <Typography
-              variant="body1"
-              sx={{
-                mr: 1,
-                fontFamily: "Poppins",
-                fontWeight: 300,
-                color: props.isPublic ? "#aaa" : "#1565c0",
-              }}
-            >
-              Private
-            </Typography>
-
-            <CustomSwitch
-              checked={props.isPublic}
-              onChange={(e) => props.setIsPublic(e.target.checked)}
-            />
-
-            <Typography
-              variant="body1"
-              sx={{
-                ml: 1,
-                fontFamily: "Poppins",
-                fontWeight: 300,
-                color: props.isPublic ? "#1565c0" : "#aaa",
-              }}
-            >
-              Public
-            </Typography>
-          </SwitchContainer>
-        </Box>
+        
         <LocationAutocomplete
           location={props.location}
           setLocation={props.setLocation}

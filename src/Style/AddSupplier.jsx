@@ -62,3 +62,21 @@ export const StyledAvatar = styled(Avatar)(({ theme }) => ({
   height: '100%',
   borderRadius: theme.spacing(1),
 }));
+
+export const ColumnBox = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(2),
+  minWidth: '300px',
+  flex: 1,
+  width: '100%',
+  margin: '0 auto',
+
+  [theme.breakpoints.up('md')]: {
+    width: '80%',
+  },
+
+  [theme.breakpoints.up('lg')]: {
+    width: '60%',
+  },
+}));

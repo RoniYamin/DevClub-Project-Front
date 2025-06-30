@@ -8,6 +8,7 @@ import { createTheme, ThemeProvider, CssBaseline } from "@mui/material";
 const poppinsTheme = createTheme({
   typography: {
     fontFamily: `'Poppins', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
+    fontSize: 15,
   },
   components: {
     MuiStepIcon: {
@@ -29,13 +30,11 @@ const poppinsTheme = createTheme({
 const steps = [
   "Event Title & Invitation Picture",
   "Event Type And Privacy",
-  "Date & Time",
-  "Invite Suppliers To Event",
-  "Invite Your Guests",
+  "Date & Location",
+  "Contact Suppliers"
 ];
 
 const CreateEventStepper = ({ activeStep, setActiveStep, completed, setCompleted }) => {
-  const totalSteps = () => steps.length;
 
   const handleStep = (step) => () => {
     setActiveStep(step);

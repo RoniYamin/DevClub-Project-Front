@@ -4,11 +4,11 @@ import {
   UploadLabel,
   PictureWrapper,
   StyledAvatar,
-} from "../../Style/EventDetailsLeft";
+} from "../../Style/TitleAndPicture";
 import { StyledTextField } from "../../Style/AddEvent";
 import UploadRoundedIcon from "@mui/icons-material/UploadRounded";
 
-const EventDetailsLeft = (props) => {
+const TitleAndPicture = (props) => {
   const handlePictureChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       props.setPicture(URL.createObjectURL(e.target.files[0]));
@@ -41,7 +41,7 @@ const EventDetailsLeft = (props) => {
             hidden
             onChange={handlePictureChange}
           />
-          <StyledTextField
+          <StyledTextField sx={{width: '40vw'}}
             label="Event Title"
             value={props.title}
             onChange={(e) => props.setTitle(e.target.value)}
@@ -85,4 +85,4 @@ const EventDetailsLeft = (props) => {
   );
 };
 
-export default EventDetailsLeft;
+export default TitleAndPicture;

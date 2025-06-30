@@ -1,14 +1,11 @@
 import LocationAutocomplete from "./LocationAutocomplete";
 import { SwitchContainer, CustomSwitch } from "../../Style/EventDetailsRight";
 import { Box, Typography } from "@mui/material";
-
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
-import { createTheme, ThemeProvider, CssBaseline } from "@mui/material";
+import { createTheme, ThemeProvider } from "@mui/material";
 
 const poppinsTheme = createTheme({
   typography: {
@@ -18,13 +15,10 @@ const poppinsTheme = createTheme({
 
 const EventPrivacyAndType = (props) => {
   const [eventTypes, setEventTypes] = useState([]);
-  const [eventType, setEventType] = useState("other");
 
   useEffect(() => {
     const fetchEventTypes = async () => {
-      const response = await axios.get(
-        "http://localhost:3000/event/eventTypes"
-      );
+      const response = await axios.get("http://localhost:3000/event/eventTypes");
       setEventTypes(response.data.eventTypes);
     };
     fetchEventTypes();
@@ -40,8 +34,8 @@ const EventPrivacyAndType = (props) => {
       >
         <Autocomplete
           disablePortal
-          value={eventType}
-          onChange={(event, newValue) => props.setEventType(newValue)}
+          value={props.eventType}
+          onChange={(event, newValue) => props.setEventType(newValue || "")}
           options={eventTypes}
           sx={{
             width: "30vw",
@@ -55,11 +49,15 @@ const EventPrivacyAndType = (props) => {
                 borderColor: "#1565c0",
               },
             },
+            paddingBottom: "1vw",
           }}
           renderInput={(params) => (
             <TextField
               {...params}
               label="Event Type"
+              onFocus={() => props.setErrors((prev) => ({ ...prev, eventtype: "" }))}
+              error={Boolean(props.errors.eventtype)}
+              helperText={props.errors.eventtype}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "12px",
@@ -68,6 +66,7 @@ const EventPrivacyAndType = (props) => {
             />
           )}
         />
+
         <SwitchContainer>
           <Typography
             variant="body1"
@@ -102,4 +101,5 @@ const EventPrivacyAndType = (props) => {
     </ThemeProvider>
   );
 };
+
 export default EventPrivacyAndType;

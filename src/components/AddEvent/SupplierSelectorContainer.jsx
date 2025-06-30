@@ -142,7 +142,7 @@ const SupplierSelectorContainer = ({
           value={selectedService}
           onChange={handleServiceChange}
           input={<StyledOutlinedInput label="Select Service Type" />}
-          sx={{ maxWidth: 250, width: 250 }}
+          sx={{ maxWidth: '31vw', width: '31vw' }}
         >
           {servicesOptions.map((name) => (
             <MenuItem key={name} value={name} sx={{ fontFamily: "Poppins" }}>
@@ -163,7 +163,7 @@ const SupplierSelectorContainer = ({
           onChange={handleSupplierChange}
           input={<StyledOutlinedInput label="Select Suppliers" />}
           renderValue={() => null}
-          sx={{ maxWidth: 400, width: 250 }}
+          sx={{ maxWidth: '31vw', width: '31vw' }}
         >
           {availableSuppliers.map((supplier) => (
             <MenuItem
@@ -186,9 +186,8 @@ const SupplierSelectorContainer = ({
             maxHeight: 150,
             overflowY: "auto",
             padding: 1,
-            border: "1px solid #ccc",
             borderRadius: 2,
-            backgroundColor: "#f9f9f9",
+            width: '31vw',
           }}
         >
           {selectedSuppliers.map((supplier) => (

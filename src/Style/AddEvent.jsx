@@ -16,7 +16,7 @@ export const StyledCard = styled(Card)(({ theme }) => ({
 
 
 export const StyledTextField = styled(TextField)(({ theme }) => ({
-  width:'40vw',
+  width:'32vw',
   '& .MuiOutlinedInput-root': {
     borderRadius: 12,
     '& fieldset': {

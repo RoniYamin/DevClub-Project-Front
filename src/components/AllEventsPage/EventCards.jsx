@@ -5,7 +5,7 @@ import EventContainer from './common.styles.jsx';
 import axios from 'axios';
 import BasicPagination from './Pagination.jsx';
 
-const CARDS_PER_PAGE = 12;
+const CARDS_PER_PAGE = 6;
 
 const EventCards = () => {
   const [events, setEvents] = useState([]);

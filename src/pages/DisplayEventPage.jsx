@@ -92,7 +92,7 @@ const DisplayEventPage = () => {
     return (
         <Container maxWidth="md" sx={{ mt: 14.5, mb: 4 }}>
             <Paper elevation={6} sx={paperStyle}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4} >
                     <Typography variant="h4" sx={{
                     fontFamily: 'inherit',
                     fontWeight: '900',
@@ -120,7 +120,7 @@ const DisplayEventPage = () => {
                             currentImage={event.invitationPicture}
                             onImageChange={(img) => handleChange("invitationPicture", img)}
                             isEditMode={isEditMode}
-                            sx={invitationImageStyle}
+                            sx={{invitationImageStyle}}
                         />
                     ) : (
                         <Box
@@ -150,7 +150,7 @@ const DisplayEventPage = () => {
                             color="primary"
                             onClick={handleSave}
                             disabled={isSaving}
-                            sx={saveButtonStyle}
+                            sx={{fontFamily: 'inherit', fontWeight: 900, fontSize: '1.2rem', borderRadius: 12, backgroundColor:'#5AA3E0' }}
                         >
                             {isSaving ? "Saving..." : "Save Changes"}
                         </Button>

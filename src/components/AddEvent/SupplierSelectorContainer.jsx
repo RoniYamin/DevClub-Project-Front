@@ -2,13 +2,55 @@ import React, { useState, useEffect } from 'react';
 import {
   Box,
   FormControl,
-  InputLabel,
-  Select,
-  OutlinedInput,
   MenuItem,
-  Chip
+  Chip,
+  Select,
+  InputLabel,
+  OutlinedInput,
 } from '@mui/material';
+import { styled } from '@mui/material/styles';
 import axios from 'axios';
+
+const StyledSelect = styled(Select)({
+  fontFamily: 'Poppins',
+  '& .MuiOutlinedInput-root': {
+    borderRadius: 12,
+    '& fieldset': {
+      borderColor: '#5AA3E0',
+    },
+    '&:hover fieldset': {
+      borderColor: '#1565c0 !important',
+    },
+    '&.Mui-focused fieldset': {
+      borderColor: '#1565c0',
+    },
+    '&.Mui-error fieldset': {
+      borderColor: '#d32f2f',
+    },
+  },
+  '& .MuiInputBase-input': {
+    fontFamily: 'Poppins',
+  },
+});
+
+const StyledInputLabel = styled(InputLabel)({
+  fontFamily: 'Poppins',
+});
+
+const StyledOutlinedInput = styled(OutlinedInput)({
+  fontFamily: 'Poppins',
+  borderRadius: 12,
+  '&:hover .MuiOutlinedInput-notchedOutline': {
+    borderColor: '#1565c0 !important',
+  },
+  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+    borderColor: '#1565c0',
+  },
+});
+
+const StyledChip = styled(Chip)({
+  fontFamily: 'Poppins',
+});
 
 const servicesOptions = [
   'photographer',
@@ -52,11 +94,15 @@ const SupplierSelectorContainer = ({ selectedSuppliers, setSelectedSuppliers }) 
   const handleSupplierChange = (event) => {
     const selectedNames = event.target.value;
 
-    const selectedObjects = filteredSuppliers.filter(supplier =>
-      selectedNames.includes(supplier.name)
+    const selectedObjects = suppliers.filter(
+      (supplier) => selectedNames.includes(supplier.name)
     );
 
-    setSelectedSuppliers(selectedObjects);
+    setSelectedSuppliers((prev) => {
+      const existingIds = new Set(prev.map((s) => s._id));
+      const newSuppliers = selectedObjects.filter((s) => !existingIds.has(s._id));
+      return [...prev, ...newSuppliers];
+    });
   };
 
   const handleDeleteSupplier = (supplierId) => {
@@ -69,54 +115,64 @@ const SupplierSelectorContainer = ({ selectedSuppliers, setSelectedSuppliers }) 
       supplier.supplierType.toLowerCase() === selectedService.toLowerCase()
   );
 
+  const availableSuppliers = filteredSuppliers.filter(
+    (supplier) => !selectedSuppliers.some((s) => s._id === supplier._id)
+  );
+
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, fontFamily: 'Poppins' }}>
       <FormControl fullWidth>
-        <InputLabel id="service-label">Select Service Type</InputLabel>
-        <Select
+        <StyledInputLabel id="service-label">Select Service Type</StyledInputLabel>
+        <StyledSelect
           labelId="service-label"
           value={selectedService}
           onChange={handleServiceChange}
-          input={<OutlinedInput label="Select Service Type" />}
-          sx={{ maxWidth: 250 }}
+          input={<StyledOutlinedInput label="Select Service Type" />}
+          sx={{ maxWidth: 250, width: 250 }}
         >
           {servicesOptions.map((name) => (
-            <MenuItem key={name} value={name}>
+            <MenuItem key={name} value={name} sx={{ fontFamily: 'Poppins' }}>
               {name}
             </MenuItem>
           ))}
-        </Select>
+        </StyledSelect>
       </FormControl>
 
       <FormControl fullWidth disabled={!selectedService}>
-        <InputLabel id="supplier-label">Select Suppliers</InputLabel>
-        <Select
+        <StyledInputLabel id="supplier-label">Select Suppliers</StyledInputLabel>
+        <StyledSelect
           labelId="supplier-label"
           multiple
-          value={selectedSuppliers.map((s) => s.name)}
+          value={[]}
           onChange={handleSupplierChange}
-          input={<OutlinedInput label="Select Suppliers" />}
-          renderValue={(selected) => (
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-              {selected.map((name) => (
-                <Chip key={name} label={name} />
-              ))}
-            </Box>
-          )}
-          sx={{ maxWidth: 400 }}
+          input={<StyledOutlinedInput label="Select Suppliers" />}
+          renderValue={() => null}
+          sx={{ maxWidth: 400, width: 250 }}
         >
-          {filteredSuppliers.map((supplier) => (
-            <MenuItem key={supplier._id} value={supplier.name}>
+          {availableSuppliers.map((supplier) => (
+            <MenuItem key={supplier._id} value={supplier.name} sx={{ fontFamily: 'Poppins' }}>
               {supplier.name}
             </MenuItem>
           ))}
-        </Select>
+        </StyledSelect>
       </FormControl>
 
       {selectedSuppliers.length > 0 && (
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 1,
+            maxHeight: 150,
+            overflowY: 'auto',
+            padding: 1,
+            border: '1px solid #ccc',
+            borderRadius: 2,
+            backgroundColor: '#f9f9f9',
+          }}
+        >
           {selectedSuppliers.map((supplier) => (
-            <Chip
+            <StyledChip
               key={supplier._id}
               label={supplier.name}
               onDelete={() => handleDeleteSupplier(supplier._id)}

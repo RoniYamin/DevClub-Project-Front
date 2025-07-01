@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import SupplierCard from './SupplierCard.jsx';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import SupplierCard from "../AllSuppliersPage/SupplierCard";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import axios from "axios";
 const CARDS_PER_PAGE = 3;
 
 const SupplierCards = () => {
@@ -12,10 +12,10 @@ const SupplierCards = () => {
   useEffect(() => {
     async function fetchSuppliers() {
       try {
-        const response = await axios.get('http://localhost:3000/supplier');
+        const response = await axios.get("http://localhost:3000/supplier");
         setSuppliers(response.data?.suppliers || []);
       } catch (error) {
-        console.error('Failed to fetch suppliers:', error);
+        console.error("Failed to fetch suppliers:", error);
         setSuppliers([]);
       }
     }
@@ -38,21 +38,30 @@ const SupplierCards = () => {
   };
 
   return (
-    <Box sx={{ textAlign: 'center', py: 3 }}>
+    <Box sx={{ textAlign: "center", py: 3 }}>
       <Box
         sx={{
-          display: 'flex',
+          display: "flex",
           gap: 3,
-          justifyContent: 'center',
+          justifyContent: "center",
           px: { xs: 2, md: 4 },
         }}
       >
         {paginatedSuppliers.map((supplier, index) => (
-          <SupplierCard key={index} {...supplier} />
+          <SupplierCard
+            key={supplier._id || index}
+            id={supplier._id} 
+            name={supplier.name}
+            image={supplier.image}
+            supplierType={supplier.supplierType}
+            rank={supplier.rank}
+            description={supplier.description}
+            history={supplier.history}
+          />
         ))}
       </Box>
 
-      <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
+      <Box sx={{ mt: 4, display: "flex", justifyContent: "center", gap: 2 }}>
         <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
           Previous
         </Button>

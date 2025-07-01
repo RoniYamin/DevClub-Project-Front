@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import axios from 'axios';
 import SupplierCard from './SupplierCard.jsx';
-import BasicPagination from './Pagination.jsx'; 
+import BasicPagination from './Pagination.jsx';
 
 const CARDS_PER_PAGE = 4;
 
 const SupplierCards = () => {
-  const [page, setPage] = useState(1); 
+  const [page, setPage] = useState(1);
   const [suppliers, setSuppliers] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -43,11 +43,14 @@ const SupplierCards = () => {
         }}
       >
         {suppliers.map((supplier, index) => (
-          <SupplierCard key={index} {...supplier} />
+          <SupplierCard
+            key={supplier._id} // תמיד טוב לשים key ב־map
+            id={supplier._id}  // חשוב: זה מה שמשמש את ה־navigate
+            {...supplier} />
         ))}
       </Box>
 
-    
+
       <BasicPagination
         page={page}
         totalPages={totalPages}

@@ -21,6 +21,7 @@ import {
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
+import party from '../assets/party.jpg'
 
 const DisplayEventPage = () => {
     const { eventId } = useParams();
@@ -81,6 +82,11 @@ const DisplayEventPage = () => {
         }
     };
 
+    // יצירת URL לתמונה עם fallback לתמונת party
+    const imageUrl = (event?.invitationPicture && event.invitationPicture.trim() !== '') 
+        ? event.invitationPicture 
+        : party;
+
     if (!event) return <Typography>Loading...</Typography>;
 
     return (
@@ -119,12 +125,13 @@ const DisplayEventPage = () => {
                     ) : (
                         <Box
                             component="img"
-                            src={
-                                event.invitationPicture 
-                            }
+                            src={imageUrl}
                             alt="Invitation"
                             sx={invitationImageStyle}
-                            onError={(e) => (e.target.style.display = "none")}
+                            onError={(e) => {
+                                // אם התמונה נכשלת בטעינה, השתמש בתמונת party
+                                e.target.src = party;
+                            }}
                         />
                     )}
                 </Box>

@@ -21,6 +21,9 @@ import DisplayEventPage from "./pages/DisplayEventPage.jsx";
 import AddEventManualyOrAiPage from "./pages/AddEventManualyOrAiPage.jsx";
 import EventAssistant from "./pages/EventAssistant.jsx";
 
+import LoginForm from "./pages/LoginForm.jsx";
+import RegisterForm from "./pages/RegisterForm.jsx";
+
 function App() {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -35,16 +38,12 @@ function App() {
             <Route path="/createEvent" element={<AddEvent />} />
             <Route path="/all-events" element={<AllEventsPage />} />
             <Route path="/all-suppliers" element={<AllSuppliersPage />} />
-            <Route
-              path="/supplier/:supplierId"
-              element={<DisplaySupplierPage />}
-            />
+            <Route path="/supplier/:supplierId" element={<DisplaySupplierPage />} />
             <Route path="/addSupplier" element={<AddSupplier />} />
             <Route path="/event/:eventId" element={<DisplayEventPage />} />
-            <Route
-              path="/createEventChoice"
-              element={<AddEventManualyOrAiPage />}
-            />
+            <Route path="/createEventChoice" element={<AddEventManualyOrAiPage />} />
++           <Route path="/login" element={<LoginForm />} />
++           <Route path="/register" element={<RegisterForm />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </main>

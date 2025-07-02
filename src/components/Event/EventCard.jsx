@@ -5,9 +5,9 @@ import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import party from "../../assets/party.jpg"
 
 
+
 const EventCard = ({ _id, title, date, invitationPicture }) => {
   const navigate = useNavigate();
-
 
   return (
     <Card

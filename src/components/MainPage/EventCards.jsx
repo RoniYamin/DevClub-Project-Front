@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import EventCard from "../Event/EventCard.jsx";
-import EventContainer from "./common.styles.jsx";
-import axios from "axios";
+
+import React, { useState, useEffect } from 'react';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import EventCard from '../Event/EventCard.jsx';
+import EventContainer from './common.styles.jsx';
+import axios from 'axios';
 
 const CARDS_PER_PAGE = 3;
 

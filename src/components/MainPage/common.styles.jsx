@@ -3,9 +3,11 @@ import Box from "@mui/material/Box";
 
 const EventContainer = styled(Box)(({ theme }) => ({
   display: "flex",
-  flexWrap: "nowrap",            // ❌ no wrapping
+
+  flexWrap: "nowrap",
   gap: 25,
-  justifyContent: "center",      // still centered
+  justifyContent: "center",
+
   alignItems: "flex-start",
   width: "100%",
   padding: theme.spacing(2),

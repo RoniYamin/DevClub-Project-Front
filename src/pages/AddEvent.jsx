@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import axios from "axios";
 import { Box, Button } from "@mui/material";
@@ -9,6 +8,16 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
+
+
+const ScaledContainer = styled(Box)(({ theme }) => ({
+  transform: 'scale(0.7)',
+  transformOrigin: 'top center',
+  width: '100%',
+  [theme.breakpoints.down('sm')]: {
+    transform: 'scale(0.6)',
+  },
+}));
 
 const AddEvent = () => {
   const [title, setTitle] = useState("");
@@ -123,6 +132,7 @@ const AddEvent = () => {
             </Box>
           )}
 
+
           {activeStep === 1 && (
             <Box>
               <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
@@ -222,6 +232,7 @@ const AddEvent = () => {
       </FormBox>
 
     </Box>
+
   );
 };
 

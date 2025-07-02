@@ -2,16 +2,24 @@
 import { styled } from '@mui/material/styles';
 import { Box, Card, Typography, Button, TextField } from '@mui/material';
 export const StyledCard = styled(Card)(({ theme }) => ({
-  maxWidth: 1200,
-  width: 1200,
+
+  maxWidth: 920,
+  width: '90%',
+
   margin: '64px auto',
   padding: theme.spacing(5),
   height: 650,
   borderRadius: 18,
   backgroundColor: '#f5f5f5', 
-  border: 'none',
-  boxShadow: '0 0 0',
-  backgroundolor: '#EBF6FF',
+
+  border: '1px solid #ccc',
+  boxShadow: '0 12px 32px rgba(0,0,0,0.15)',
+
+  [theme.breakpoints.down('sm')]: {
+  margin: theme.spacing(2),
+  padding: theme.spacing(2),
+  },
+
 }));
 
 
@@ -53,7 +61,7 @@ export const FormBox = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const Column = styled('div')(({ right }) => ({
+export const Column = styled('div')(({ theme, right }) => ({
   flex: 1,
   padding: '1rem',
   ...(right && {
@@ -62,6 +70,10 @@ export const Column = styled('div')(({ right }) => ({
     justifyContent: 'space-between',
     alignItems: 'center',
   }),
+  [theme.breakpoints.down('sm')]: {
+    padding: '0.5rem',
+    alignItems: 'stretch',
+  },
 }));
 
 export const Title = styled(Typography)(({ theme }) => ({
@@ -87,5 +99,3 @@ export const StyledButton = styled(Button)(({ theme }) => ({
   borderRadius: 12,
   alignSelf: 'center',
 }));
-
-

@@ -1,19 +1,8 @@
 import * as React from "react";
 import {
-  Card,
-  CardActions,
-  CardContent,
-  CardMedia,
-  CardHeader,
-  IconButton,
-  Typography,
-  Collapse,
-  Avatar,
-  Button,
-  Box,
-  Rating,
-} from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+  Card, CardContent, CardMedia, Typography, Box, Rating
+} from '@mui/material';
+
 
 const SupplierCard = ({
   id,
@@ -27,43 +16,52 @@ const SupplierCard = ({
   return (
     <Card
       sx={{
+
+        width: {
+          xs: '90vw',
+          sm: '40vw',
+          md: '30vw',
+          lg: '22vw',
+          xl: '18vw',
+        },
         maxWidth: 550,
-        width: 550,
-        display: "flex",
-        flexDirection: "column",
-        transition:
-          "background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease",
+        minWidth: 250,
+        flexShrink: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'all 0.3s ease',
         borderRadius: 5,
-        boxShadow: "none",
+        boxShadow: 'none',
         maxHeight: 450,
-        "&:hover": {
-          backgroundColor: "#f5f5f5",
-          cursor: "pointer",
-          boxShadow: " 0.2px 0.2px 20px #ddd",
+        '&:hover': {
+          backgroundColor: '#f5f5f5',
+          cursor: 'pointer',
+          boxShadow: '0.2px 0.2px 20px #ddd',
         },
       }}
     >
-      <CardMedia component="img" alt={name} height="300" image={image} />
-      <CardContent height={0}>
+      <CardMedia
+        component="img"
+        alt={name}
+        height="300"
+        image={image}
+      />
+      <CardContent>
         <Box display="flex" justifyContent="center">
-          <Rating
-            sx={{ color: "#78ebeb" }}
-            value={parseFloat(rank)}
-            precision={0.1}
-            readOnly
-          />
+          <Rating sx={{ color: '#78ebeb' }} value={parseFloat(rank)} precision={0.1} readOnly />
         </Box>
         <Typography
           variant="body2"
-          color="text.secondary"
           sx={{
-            fontFamily: "sans-serif",
+            fontFamily: 'sans-serif',
             fontWeight: 900,
-            fontSize: "1.5rem",
-            color: "#5AA3E0 ",
+            fontSize: '1.5rem',
+            color: '#5AA3E0',
+            textAlign: 'center',
           }}
         >
-          {supplierType + " "} {name}
+          {supplierType} {name}
+
         </Typography>
       </CardContent>
     </Card>

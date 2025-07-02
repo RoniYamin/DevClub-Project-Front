@@ -4,11 +4,11 @@ import {
   Box,
   Typography,
   IconButton,
-  TextField
-} from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+  TextField,
+} from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
 const SupplierHeader = () => {
   const [moveRight, setMoveRight] = useState(false);
@@ -16,9 +16,9 @@ const SupplierHeader = () => {
   const [description, setDescription] = useState("The best DJ");
   const [supplier, setSupplier] = useState({});
   const [editMode, setEditMode] = useState(false);
-  const [rank, setRank] = useState(4.7); 
+  const [rank, setRank] = useState(4.7);
 
-  const supplierId = '682a3f79aca3f1f66a003378';
+  const supplierId = "682a3f79aca3f1f66a003378";
 
   const updateSupplier = async () => {
     try {
@@ -26,7 +26,7 @@ const SupplierHeader = () => {
         `http://localhost:3000/api/supplier/${supplierId}`,
         {
           name: title,
-          description: description
+          description: description,
         }
       );
       console.log("Updated successfully:", res.data);
@@ -37,15 +37,17 @@ const SupplierHeader = () => {
 
   const fetchSupplier = async () => {
     try {
-      const response = await axios.get(`http://localhost:3000/supplier/${supplierId}`);
+      const response = await axios.get(
+        `http://localhost:3000/supplier/${supplierId}`
+      );
       const data = response.data.supplier;
 
       setSupplier(data);
       setTitle(data.name);
       setDescription(data.description);
-      setRank(data.rank || 4.7); 
+      setRank(data.rank || 4.7);
     } catch (error) {
-      console.error('Failed to fetch supplier:', error);
+      console.error("Failed to fetch supplier:", error);
     }
   };
 
@@ -54,7 +56,7 @@ const SupplierHeader = () => {
   }, []);
 
   const handleEditClick = () => {
-    setMoveRight(prev => !prev);
+    setMoveRight((prev) => !prev);
     if (editMode) {
       setEditMode(false);
       updateSupplier();
@@ -64,16 +66,13 @@ const SupplierHeader = () => {
   };
 
   return (
-    <Stack
-      direction="row"
-      spacing={{ xs: 20, sm: 80, md: 120 }}
-      marginTop={10}
-    >
-      
+    <Stack direction="row" spacing={{ xs: 20, sm: 80, md: 120 }} marginTop={10}>
       <Box>
         <Box display="flex" alignItems="center" gap={2}>
           {!editMode && (
-            <Typography sx={{ color: 'black', fontWeight: 'bold', fontSize: 50 }}>
+            <Typography
+              sx={{ color: "black", fontWeight: "bold", fontSize: 50 }}
+            >
               {title}
             </Typography>
           )}
@@ -86,7 +85,7 @@ const SupplierHeader = () => {
               InputProps={{
                 sx: {
                   fontSize: 50,
-                  fontWeight: 'bold'
+                  fontWeight: "bold",
                 },
               }}
             />
@@ -95,15 +94,15 @@ const SupplierHeader = () => {
           <IconButton
             onClick={handleEditClick}
             sx={{
-              backgroundColor: 'white',
-              color: 'black',
-              '&:hover': {
-                backgroundColor: '#f0f0f0',
+              backgroundColor: "white",
+              color: "black",
+              "&:hover": {
+                backgroundColor: "#f0f0f0",
               },
               width: 40,
               height: 40,
-              transition: 'transform 0.3s ease',
-              transform: moveRight ? 'translateX(8px)' : 'translateX(0px)',
+              transition: "transform 0.3s ease",
+              transform: moveRight ? "translateX(8px)" : "translateX(0px)",
             }}
             aria-label="edit"
           >
@@ -112,7 +111,7 @@ const SupplierHeader = () => {
         </Box>
 
         {!editMode && (
-          <Typography sx={{ color: 'black', fontSize: 20, mt: 1 }}>
+          <Typography sx={{ color: "black", fontSize: 20, mt: 1 }}>
             {description}
           </Typography>
         )}

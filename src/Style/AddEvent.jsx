@@ -2,17 +2,21 @@
 import { styled } from '@mui/material/styles';
 import { Box, Card, Typography, Button, TextField } from '@mui/material';
 export const StyledCard = styled(Card)(({ theme }) => ({
-  maxWidth: 920,
+  maxWidth: 1200,
+  width: 1200,
   margin: '64px auto',
   padding: theme.spacing(5),
+  height: 650,
   borderRadius: 18,
   backgroundColor: '#f5f5f5', 
-  border: '1px solid #ccc',
-  boxShadow: '0 12px 32px rgba(0,0,0,0.15)',
+  border: 'none',
+  boxShadow: '0 0 0',
+  backgroundolor: '#EBF6FF',
 }));
 
 
 export const StyledTextField = styled(TextField)(({ theme }) => ({
+  width:'32vw',
   '& .MuiOutlinedInput-root': {
     borderRadius: 12,
     '& fieldset': {

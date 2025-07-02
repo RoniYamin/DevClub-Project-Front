@@ -6,7 +6,8 @@ const dummyEvents = [
     description: "Join us for a beautiful tour in the safari.",
     location: "Tel Aviv",
     time: "18:00",
-    image: "https://static.vecteezy.com/system/resources/thumbnails/036/324/708/small/ai-generated-picture-of-a-tiger-walking-in-the-forest-photo.jpg",
+    image:
+      "https://static.vecteezy.com/system/resources/thumbnails/036/324/708/small/ai-generated-picture-of-a-tiger-walking-in-the-forest-photo.jpg",
     visibility: "Private",
     participants: [{ id: 1 }, { id: 2 }],
   },

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -14,17 +15,14 @@ const AddSupplier = () => {
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const validate = () => {
-        const newErrors = {};
-        if (!name.trim()) newErrors.name = 'Name is required';
-        if (!Type.trim()) newErrors.Type = 'Supplier type is required';
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        if (!validate()) return;
+  const validate = () => {
+    const newErrors = {};
+    if (!name.trim()) newErrors.name = "Name is required";
+    if (!Type.trim()) newErrors.Type = "Supplier type is required";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
         setIsSubmitting(true);
 
@@ -90,6 +88,7 @@ const AddSupplier = () => {
             </StyledButton>
         </StyledCard>
     );
+
 };
 
 export default AddSupplier;

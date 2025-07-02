@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import Box from '@mui/material/Box';
-import EventCard from '../Event/EventCard.jsx';
-import EventContainer from './common.styles.jsx';
-import axios from 'axios';
-import BasicPagination from './Pagination.jsx';
+import React, { useState, useEffect } from "react";
+import Box from "@mui/material/Box";
+import EventCard from "../Event/EventCard.jsx";
+import EventContainer from "./common.styles.jsx";
+import axios from "axios";
+import BasicPagination from "./Pagination.jsx";
 
 const CARDS_PER_PAGE = 6;
 
@@ -18,7 +18,7 @@ const EventCards = () => {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/event', {
+      const response = await axios.get("http://localhost:3000/event", {
         params: {
           page,
           limit: CARDS_PER_PAGE,
@@ -28,24 +28,23 @@ const EventCards = () => {
       setEvents(response.data.events);
       setTotalPages(response.data.totalPages);
     } catch (error) {
-      console.error('Failed to fetch events:', error);
+      console.error("Failed to fetch events:", error);
     }
   };
 
   return (
-    <Box sx={{ textAlign: 'center', py: 3 }}>
+    <Box sx={{ textAlign: "center", py: 3 }}>
       <EventContainer sx={{ mt: 0 }}>
         {events.map((event, index) => (
           <EventCard key={index} {...event} />
-       ))}
+        ))}
       </EventContainer>
 
-        <BasicPagination
-          page={page}
-          totalPages={totalPages}
-          onPageChange={(event, value) => setPage(value)}
-        />
-      
+      <BasicPagination
+        page={page}
+        totalPages={totalPages}
+        onPageChange={(event, value) => setPage(value)}
+      />
     </Box>
   );
 };

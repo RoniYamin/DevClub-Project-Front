@@ -5,22 +5,17 @@ import dayjs from "dayjs";
 import EditableField from "./EditableField";
 import { StyledTextField } from "../../Style/AddEvent";
 
-const EventDetailsGrid = ({
-  event,
-  isEditMode,
-  handleChange,
-}) => {
+const EventDetailsGrid = ({ event, isEditMode, handleChange }) => {
   return (
     <Grid container spacing={4}>
-        <Box display={'flex'} gap={3}><EditableField
+      <Box display={"flex"} gap={3}>
+        <EditableField
           label="Event Type"
           value={event.eventType}
           fieldName="eventType"
           onChange={handleChange}
           isEditMode={isEditMode}
         />
-
-        
 
         <EditableField
           label="Location"
@@ -40,23 +35,20 @@ const EventDetailsGrid = ({
             enableAccessibleFieldDOMStructure={false}
           />
         ) : (
-          <Typography
-            variant="body1"
-            sx={{ fontFamily: "Poppins" }}
-          >
+          <Typography variant="body1" sx={{ fontFamily: "Poppins" }}>
             {dayjs(event.date).format("MMMM D, YYYY h:mm A")}
           </Typography>
         )}
-</Box>
-        <EditableField
-          label="Description"
-          value={event.description}
-          fieldName="description"
-          onChange={handleChange}
-          isEditMode={isEditMode}
-          multiline 
-          sx={{maxHeight: 10, height: 10}}
-        />
+      </Box>
+      <EditableField
+        label="Description"
+        value={event.description}
+        fieldName="description"
+        onChange={handleChange}
+        isEditMode={isEditMode}
+        multiline
+        sx={{ maxHeight: 10, height: 10 }}
+      />
     </Grid>
   );
 };

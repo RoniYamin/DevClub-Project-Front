@@ -1,4 +1,5 @@
 import { styled } from '@mui/material/styles';
+import { Box, Card, Typography, Button, TextField } from '@mui/material';
 
 
 export const paperStyle = {
@@ -21,18 +22,36 @@ export const saveButtonStyle = {
  
 };
 
-export const editCancelButtonStyle = {
-   backgroundColor: '#5AA3E0',
-  color: '#fff',
-  fontFamily: 'inherit',
-  fontWeight: 900,
-  fontSize: 20,
-  textTransform: 'none',
-  '&:hover': {
-    backgroundColor: '#B3D8F5',
-    color: '#1565c0'
-  },
-  borderRadius: 12,
-  alignSelf: 'center',
-};
 
+
+export const styledCalendar = styled(TextField)(({ theme }) => ({
+width: 300,
+  fontSize: 3,
+  '& .MuiOutlinedInput-root': {
+    borderRadius: 12,
+    '&:hover fieldset': {
+      borderColor: '#1565c0', 
+    },
+    '&.Mui-focused fieldset': {
+      borderColor: '#1565c0', 
+    },
+    '&.Mui-error fieldset': {
+      borderColor: '#d32f2f', 
+    },
+  },
+  '& .MuiInputBase-input': {
+    fontFamily: 'Poppins',
+  },
+  '& .MuiInputLabel-root': {
+    fontFamily: 'Poppins',
+  },
+  '& input::placeholder': {
+    fontFamily: 'Poppins',
+  },
+   "& label": {
+    fontFamily: "Poppins",
+  },
+  "& .MuiInputBase-input": {
+    fontFamily: "Poppins",
+  },
+}));

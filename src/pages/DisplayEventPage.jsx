@@ -2,11 +2,9 @@ import React, { useEffect, useState, useCallback } from "react";
 import {
   Container,
   Typography,
-  Button,
-  Grid,
-  Paper,
   Box,
   Stack,
+  IconButton,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import dayjs from "dayjs";
@@ -15,13 +13,15 @@ import updateEvent from "../service/updateEvent";
 import {
   paperStyle,
   invitationImageStyle,
-  saveButtonStyle,
-  editCancelButtonStyle,
 } from "../Style/displayEvent/displayEvent";
-
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
-import party from '../assets/party.jpg'
+import party from "../assets/party.jpg";
+import EditableField from "../components/DisplayEventPage/EditableField";
+
+import EditIcon from "@mui/icons-material/Edit";
+import SaveIcon from "@mui/icons-material/Save";
+import CancelIcon from "@mui/icons-material/Close";
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
@@ -47,7 +47,6 @@ const DisplayEventPage = () => {
     };
 
     fetchEvent();
-
     return () => {
       isMounted = false;
     };
@@ -82,23 +81,89 @@ const DisplayEventPage = () => {
     }
   };
 
+  const imageUrl =
+    event?.invitationPicture && event.invitationPicture.trim() !== ""
+      ? event.invitationPicture
+      : party;
 
-    const imageUrl = (event?.invitationPicture && event.invitationPicture.trim() !== '') 
-        ? event.invitationPicture 
-        : party;
-
-    if (!event) return <Typography>Loading...</Typography>;
-
+  if (!event) return <Typography>Loading...</Typography>;
 
   return (
-    <Container maxWidth="md" sx={{ mt: 14.5, mb: 4 }}>
-      <Paper elevation={6} sx={paperStyle}>
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="center"
-          mb={4}
+    <Container maxWidth="lg" sx={{ pt: 14.5, pb: 4, mb: 4 }}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        mb={4}
+      >
+        <Typography
+          variant="h4"
+          sx={{
+            fontFamily: "inherit",
+            fontWeight: "900",
+            letterSpacing: ".0.001px",
+            color: "#5AA3E0",
+            fontSize: { xs: "1.5rem", sm: "2.5rem" },
+          }}
         >
+          {event.title}
+        </Typography>
+
+        <Stack direction="row" spacing={1}>
+          {isEditMode ? (
+            <>
+              <IconButton
+                onClick={handleSave}
+                disabled={isSaving}
+                sx={{
+                  color: "#5AA3E0",
+
+                  backgroundColor: "transparent",
+                  "&:hover": {
+                    backgroundColor: "rgba(76, 17, 52, 0.1)",
+                  },
+                }}
+              >
+                <SaveIcon />
+              </IconButton>
+              <IconButton
+                onClick={() => setIsEditMode(false)}
+                sx={{
+                  color: "#5AA3E0",
+                  backgroundColor: "transparent",
+                  "&:hover": {
+                    backgroundColor: "rgba(90,163,224,0.1)",
+                  },
+                }}
+              >
+                <CancelIcon />
+              </IconButton>
+            </>
+          ) : (
+            <IconButton
+              onClick={() => setIsEditMode(true)}
+              sx={{
+                color: "#5AA3E0",
+                backgroundColor: "transparent",
+                "&:hover": {
+                  backgroundColor: "rgba(90,163,224,0.1)",
+                },
+              }}
+            >
+              <EditIcon />
+            </IconButton>
+          )}
+        </Stack>
+      </Stack>
+
+      <Box display="flex" flexDirection={{ xs: "column", md: "row" }} gap={4}>
+        <Box textAlign={"left"}>
+          <EventDetailsGrid
+            event={event}
+            isEditMode={isEditMode}
+            handleChange={handleChange}
+          />
+
           <Typography
             variant="h4"
             sx={{
@@ -106,72 +171,55 @@ const DisplayEventPage = () => {
               fontWeight: "900",
               letterSpacing: ".0.001px",
               color: "#5AA3E0",
-              textDecoration: "none",
-              fontSize: { xs: "2rem", sm: "2.5rem" },
+              mb: 1.5,
+              fontSize: { xs: "1rem", sm: "2rem" },
             }}
           >
-            Event Details
+            Description
           </Typography>
-          <Button
-            variant={isEditMode ? "outlined" : "contained"}
-            color={isEditMode ? "secondary" : "primary"}
-            onClick={() => setIsEditMode((prev) => !prev)}
-            sx={editCancelButtonStyle}
-          >
-            {isEditMode ? "Cancel" : "Edit"}
-          </Button>
-        </Stack>
 
+          <EditableField
+            value={event.description || '-'}
+            fieldName="description"
+            onChange={handleChange}
+            isEditMode={isEditMode}
+            multiline
+           sx={{
+              mt: 2,
+              textAlign: "left",
+              fontFamily: "Poppins",
+              fontSize: "1rem",
+              color: "#4A4A4A",
+            }}
+          />
+        </Box>
 
-                <Box mb={5} textAlign="center">
-                    {isEditMode ? (
-                        <ImageUploader
-                            currentImage={event.invitationPicture}
-                            onImageChange={(img) => handleChange("invitationPicture", img)}
-                            isEditMode={isEditMode}
-                            sx={{invitationImageStyle}}
-                        />
-                    ) : (
-                        <Box
-                            component="img"
-                            src={imageUrl}
-                            alt="Invitation"
-                            sx={invitationImageStyle}
-                            onError={(e) => {
-                                // אם התמונה נכשלת בטעינה, השתמש בתמונת party
-                                e.target.src = party;
-                            }}
-                        />
-                    )}
-                </Box>
-
-
-        <EventDetailsGrid
-          event={event}
-          isEditMode={isEditMode}
-          handleChange={handleChange}
-        />
-
-        {isEditMode && (
-          <Box mt={5} textAlign="center">
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleSave}
-              disabled={isSaving}
+        <Box flex={1}>
+          {isEditMode ? (
+            <ImageUploader
+              currentImage={event.invitationPicture}
+              onImageChange={(img) => handleChange("invitationPicture", img)}
+              isEditMode={isEditMode}
+              description={event.description}
+              handleChange={handleChange}
+            />
+          ) : (
+            <Box
+              component="img"
+              src={imageUrl}
+              alt="Invitation"
               sx={{
-                fontFamily: "inherit",
-                fontWeight: 900,
-                fontSize: "1.2rem",
-                borderRadius: 12,
-                backgroundColor: "#5AA3E0",
+                ...invitationImageStyle,
+                width: "100%",
+                borderRadius: 3,
               }}
-            >
-              {isSaving ? "Saving..." : "Save Changes"}
-            </Button>
-          </Box>
-        )}
-      </Paper>
+              onError={(e) => {
+                e.target.src = party;
+              }}
+            />
+          )}
+        </Box>
+      </Box>
     </Container>
   );
 };

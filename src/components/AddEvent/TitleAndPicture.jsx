@@ -7,6 +7,7 @@ import {
 } from "../../Style/TitleAndPicture";
 import { StyledTextField } from "../../Style/AddEvent";
 import UploadRoundedIcon from "@mui/icons-material/UploadRounded";
+import party from "../../assets/party.jpg"
 
 const TitleAndPicture = (props) => {
   const handlePictureChange = (e) => {
@@ -56,7 +57,7 @@ const TitleAndPicture = (props) => {
         <Box>
             <PictureWrapper>
               <StyledAvatar
-                src={props.picture || "https://wallpapers.com/images/featured/party-background-pb0p7b3mfbvtwagi.jpg"}
+                src={props.picture || party}
                 alt="event"
                 variant="rounded"
                 sx={{

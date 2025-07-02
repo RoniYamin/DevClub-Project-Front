@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Box, Button } from "@mui/material";
+import { Box, Button, styled } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { FormBox } from "../Style/AddEvent";
 import TitleAndPicture from "../components/AddEvent/TitleAndPicture";
@@ -9,19 +9,8 @@ import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
 
-
-const ScaledContainer = styled(Box)(({ theme }) => ({
-  transform: 'scale(0.7)',
-  transformOrigin: 'top center',
-  width: '100%',
-  [theme.breakpoints.down('sm')]: {
-    transform: 'scale(0.6)',
-  },
-}));
-
 const AddEvent = () => {
   const [title, setTitle] = useState("");
-
   const [picture, setPicture] = useState(null);
   const [date, setDate] = useState(null);
   const [location, setLocation] = useState("");
@@ -84,15 +73,20 @@ const AddEvent = () => {
         visibility: isPublic ? "public" : "private",
       };
 
-      const response = await axios.post("http://localhost:3000/event", newEvent);
+      const response = await axios.post(
+        "http://localhost:3000/event",
+        newEvent
+      );
       const createdId = response.data?.event?._id;
       if (createdId) {
         setEventId(createdId);
         setActiveStep(4);
       }
     } catch (error) {
-      console.error("Error creating event:", error.response?.data || error.message);
-
+      console.error(
+        "Error creating event:",
+        error.response?.data || error.message
+      );
     }
   };
 
@@ -124,14 +118,19 @@ const AddEvent = () => {
         completed={completed}
         setCompleted={setCompleted}
       />
-      <FormBox component="form" noValidate autoComplete="off" sx={{ position: "relative", minHeight: "33vw" }}>
+      <FormBox
+        component="form"
+        noValidate
+        autoComplete="off"
+        sx={{ position: "relative", minHeight: "33vw" }}
+      >
         <Box>
           {activeStep === 0 && (
             <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
-              Select the Invitation Picture You Would Like Your Event To Have & Name Your Event . . .
+              Select the Invitation Picture You Would Like Your Event To Have &
+              Name Your Event . . .
             </Box>
           )}
-
 
           {activeStep === 1 && (
             <Box>
@@ -151,7 +150,14 @@ const AddEvent = () => {
 
           {activeStep === 2 && (
             <Box display="flex" justifyContent="center" flexDirection="column">
-              <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
+              <Box
+                sx={{
+                  fontSize: "1.8vw",
+                  textAlign: "left",
+                  margin: "1vw",
+                  paddingBottom: "1vw",
+                }}
+              >
                 When And Where Would You Like Your Event To be ?
               </Box>
               <PickDateLocation
@@ -166,7 +172,14 @@ const AddEvent = () => {
 
           {activeStep === 3 && (
             <Box display="flex" justifyContent="center" flexDirection="column">
-              <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
+              <Box
+                sx={{
+                  fontSize: "1.8vw",
+                  textAlign: "left",
+                  margin: "1vw",
+                  paddingBottom: "1vw",
+                }}
+              >
                 What Suppliers Would You Like to Contact ?
               </Box>
               <SupplierSelectorContainer
@@ -177,7 +190,13 @@ const AddEvent = () => {
           )}
 
           {activeStep === 4 && (
-            <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}>
+            <Box
+              display="flex"
+              flexDirection="column"
+              alignItems="center"
+              justifyContent="center"
+              sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}
+            >
               <Box sx={{ fontSize: "1.8vw", fontWeight: 500 }}>
                 Your Event Was Created Successfully!
               </Box>
@@ -205,7 +224,15 @@ const AddEvent = () => {
           )}
 
           {activeStep < 4 && (
-            <Box sx={{ position: "absolute", bottom: "2vw", left: "2vw", display: "flex", gap: "1vw" }}>
+            <Box
+              sx={{
+                position: "absolute",
+                bottom: "2vw",
+                left: "2vw",
+                display: "flex",
+                gap: "1vw",
+              }}
+            >
               <Button onClick={handleBack} disabled={activeStep === 0}>
                 BACK
               </Button>
@@ -230,9 +257,7 @@ const AddEvent = () => {
           activeStep={activeStep}
         />
       </FormBox>
-
     </Box>
-
   );
 };
 

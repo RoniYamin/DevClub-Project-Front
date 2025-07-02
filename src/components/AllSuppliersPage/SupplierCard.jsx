@@ -14,6 +14,8 @@ import {
   Rating,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { useNavigate } from 'react-router-dom';
+import male from '../../assets/male.jpg'
 
 const SupplierCard = ({
   id,
@@ -24,33 +26,75 @@ const SupplierCard = ({
   description,
   history = [],
 }) => {
-  const handleAboutToggle = () => setExpandedAbout(!expandedAbout);
-  const handleHistoryToggle = () => setExpandedHistory(!expandedHistory);
+  const navigate = useNavigate();
+
+  const imageUrl = (image && image.trim() !== '') ? image : male;
+
+  const handleNavigate = () => {
+    navigate(`/supplier/${id}`);
+  };
 
   return (
-    <Card sx={{ maxWidth: 260, width: 260 }}>
-      <CardHeader
-        avatar={
-          <Avatar sx={{ bgcolor: "#1976d2" }}>
-            {name?.charAt(0).toUpperCase()}
-          </Avatar>
-        }
-        action={
-          <IconButton aria-label="settings">
-            <MoreVertIcon />
-          </IconButton>
-        }
-        title={name}
-        subheader={supplierType}
+    <Card
+      sx={{
+        maxWidth: 550,
+        width: 550,
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: 5,
+        boxShadow: 'none',
+        minHeight: 480, 
+        transition: 'background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease',
+        '&:hover': {
+          backgroundColor: '#f5f5f5',
+          cursor: 'pointer',
+          boxShadow: '0.2px 0.2px 20px #ddd',
+        },
+      }}
+      onClick={handleNavigate}
+    >
+      <CardMedia
+        component="img"
+        alt={name}
+        height="300"
+        image={imageUrl || male}
+        sx={{ cursor: 'pointer', mb: 2 }}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleNavigate();
+        }}
       />
-      <CardMedia component="img" alt={name} height="140" image={image} />
-      <CardContent>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          {description}
-        </Typography>
-        <Box display="flex" justifyContent="center">
-          <Rating value={parseFloat(rank)} precision={0.1} readOnly />
+      <CardContent
+        sx={{
+          paddingTop: 0,
+          paddingBottom: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+        }}
+      >
+        <Box mb={1}>
+          <Rating
+            sx={{ color: '#78ebeb' }}
+            value={parseFloat(rank)}
+            precision={0.1}
+            readOnly
+            onClick={(e) => e.stopPropagation()}
+          />
         </Box>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{
+            fontFamily: 'sans-serif',
+            fontWeight: 900,
+            fontSize: '1.5rem',
+            color: '#5AA3E0',
+            textAlign: 'center',
+          }}
+        >
+          {supplierType + ' '} {name}
+        </Typography>
       </CardContent>
     </Card>
   );

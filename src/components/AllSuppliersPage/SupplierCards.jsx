@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
-import Box from "@mui/material/Box";
-import axios from "axios";
-import SupplierCard from "./SupplierCard.jsx";
-import BasicPagination from "./Pagination.jsx";
+
+import React, { useState, useEffect } from 'react';
+import Box from '@mui/material/Box';
+import axios from 'axios';
+import SupplierCard from './SupplierCard.jsx';
+import BasicPagination from './Pagination.jsx';
 
 const CARDS_PER_PAGE = 4;
 
@@ -43,7 +44,10 @@ const SupplierCards = () => {
         }}
       >
         {suppliers.map((supplier, index) => (
-          <SupplierCard key={index} {...supplier} />
+          <SupplierCard
+            key={supplier._id} // תמיד טוב לשים key ב־map
+            id={supplier._id}  // חשוב: זה מה שמשמש את ה־navigate
+            {...supplier} />
         ))}
       </Box>
 

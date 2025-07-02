@@ -21,6 +21,7 @@ import {
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
+import party from '../assets/party.jpg'
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
@@ -81,7 +82,13 @@ const DisplayEventPage = () => {
     }
   };
 
-  if (!event) return <Typography>Loading...</Typography>;
+
+    const imageUrl = (event?.invitationPicture && event.invitationPicture.trim() !== '') 
+        ? event.invitationPicture 
+        : party;
+
+    if (!event) return <Typography>Loading...</Typography>;
+
 
   return (
     <Container maxWidth="md" sx={{ mt: 14.5, mb: 4 }}>
@@ -115,24 +122,29 @@ const DisplayEventPage = () => {
           </Button>
         </Stack>
 
-        <Box mb={5} textAlign="center">
-          {isEditMode ? (
-            <ImageUploader
-              currentImage={event.invitationPicture}
-              onImageChange={(img) => handleChange("invitationPicture", img)}
-              isEditMode={isEditMode}
-              sx={{ invitationImageStyle }}
-            />
-          ) : (
-            <Box
-              component="img"
-              src={event.invitationPicture}
-              alt="Invitation"
-              sx={invitationImageStyle}
-              onError={(e) => (e.target.style.display = "none")}
-            />
-          )}
-        </Box>
+
+                <Box mb={5} textAlign="center">
+                    {isEditMode ? (
+                        <ImageUploader
+                            currentImage={event.invitationPicture}
+                            onImageChange={(img) => handleChange("invitationPicture", img)}
+                            isEditMode={isEditMode}
+                            sx={{invitationImageStyle}}
+                        />
+                    ) : (
+                        <Box
+                            component="img"
+                            src={imageUrl}
+                            alt="Invitation"
+                            sx={invitationImageStyle}
+                            onError={(e) => {
+                                // אם התמונה נכשלת בטעינה, השתמש בתמונת party
+                                e.target.src = party;
+                            }}
+                        />
+                    )}
+                </Box>
+
 
         <EventDetailsGrid
           event={event}

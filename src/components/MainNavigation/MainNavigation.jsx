@@ -14,6 +14,10 @@ import MenuItem from "@mui/material/MenuItem";
 import PersonIcon from "@mui/icons-material/Person";
 import HomeIcon from "@mui/icons-material/Home";
 
+import { useAuth } from "../../context/AuthContext.jsx";
+import { logout } from "../../auth/logout.js";
+
+
 const pages = [
   { label: "Events", path: "/all-events" },
   { label: "Suppliers", path: "/all-suppliers" },
@@ -21,10 +25,12 @@ const pages = [
 
 const settings = ["Login"];
 
+
 export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
 
   const handleOpenNavMenu = (event) => setAnchorElNav(event.currentTarget);
   const handleOpenUserMenu = (event) => setAnchorElUser(event.currentTarget);
@@ -34,6 +40,17 @@ export default function MainNavigation() {
   const handleNavigate = (path) => {
     handleCloseNavMenu();
     navigate(path);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      alert("התנתקת בהצלחה!");
+      handleCloseUserMenu();
+      navigate("/");
+    } catch (err) {
+      alert("שגיאה בהתנתקות: " + err.message);
+    }
   };
 
   return (
@@ -116,7 +133,7 @@ export default function MainNavigation() {
             </Box>
 
             <Box sx={{ flexGrow: 0 }}>
-              <Tooltip title="Open settings">
+              <Tooltip title="User menu">
                 <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                   <PersonIcon
                     sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
@@ -133,11 +150,37 @@ export default function MainNavigation() {
                 open={Boolean(anchorElUser)}
                 onClose={handleCloseUserMenu}
               >
-                {settings.map((setting) => (
-                  <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                    <Typography textAlign="center">{setting}</Typography>
-                  </MenuItem>
-                ))}
+                {currentUser ? (
+                  <>
+                    <MenuItem disabled>
+                      <Typography textAlign="center">
+                        {currentUser.email}
+                      </Typography>
+                    </MenuItem>
+                    <MenuItem onClick={handleLogout}>
+                      <Typography textAlign="center">Logout</Typography>
+                    </MenuItem>
+                  </>
+                ) : (
+                  <>
+                    <MenuItem
+                      onClick={() => {
+                        handleCloseUserMenu();
+                        navigate("/login");
+                      }}
+                    >
+                      <Typography textAlign="center">Login</Typography>
+                    </MenuItem>
+                    <MenuItem
+                      onClick={() => {
+                        handleCloseUserMenu();
+                        navigate("/register");
+                      }}
+                    >
+                      <Typography textAlign="center">Register</Typography>
+                    </MenuItem>
+                  </>
+                )}
               </Menu>
             </Box>
           </Toolbar>

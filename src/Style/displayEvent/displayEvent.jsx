@@ -35,3 +35,4 @@ export const editCancelButtonStyle = {
   borderRadius: 12,
   alignSelf: 'center',
 };
+

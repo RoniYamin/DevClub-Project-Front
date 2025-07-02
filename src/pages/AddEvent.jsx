@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import axios from "axios";
 import { Box, Button } from "@mui/material";
@@ -11,6 +12,7 @@ import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorCo
 
 const AddEvent = () => {
   const [title, setTitle] = useState("");
+
   const [picture, setPicture] = useState(null);
   const [date, setDate] = useState(null);
   const [location, setLocation] = useState("");
@@ -57,6 +59,7 @@ const AddEvent = () => {
 
   const handleSubmit = async () => {
     if (!validateStep0()) return;
+
     try {
       const newEvent = {
         host: "6817b942bdec031463f32bcd",
@@ -80,6 +83,7 @@ const AddEvent = () => {
       }
     } catch (error) {
       console.error("Error creating event:", error.response?.data || error.message);
+
     }
   };
 
@@ -216,6 +220,7 @@ const AddEvent = () => {
           activeStep={activeStep}
         />
       </FormBox>
+
     </Box>
   );
 };

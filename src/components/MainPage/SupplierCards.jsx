@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
+
 import SupplierCard from "./SupplierCard.jsx";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import axios from "axios";
@@ -48,7 +50,16 @@ const SupplierCards = () => {
         }}
       >
         {paginatedSuppliers.map((supplier, index) => (
-          <SupplierCard key={index} {...supplier} />
+          <SupplierCard
+            key={supplier._id || index}
+            id={supplier._id} 
+            name={supplier.name}
+            image={supplier.image}
+            supplierType={supplier.supplierType}
+            rank={supplier.rank}
+            description={supplier.description}
+            history={supplier.history}
+          />
         ))}
       </Box>
 

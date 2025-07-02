@@ -5,48 +5,102 @@ import DialogActions from "@mui/material/DialogActions";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import { useState } from "react";
+import axios from "axios";
 
-const LoginDialog = ({ open, onClose, onSubmit }) => {
-  const [formData, setFormData] = useState({ email: "", password: "" });
+const LoginDialog = ({ open, onClose, eventId }) => {
+  const [formData, setFormData] = useState({ userId: "" });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
   };
 
-  const handleSubmit = () => {
-    onSubmit(formData);
-    onClose();
+  const handleSubmit = async () => {
+    if (!formData.userId) {
+      alert("Please enter your User ID");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      await axios.post("http://localhost:3000/participant/add", {
+        userId: formData.userId,
+        eventId,
+      });
+      alert("✅ You’ve successfully joined the event!");
+      onClose();
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "❌ Failed to join the event.";
+      alert(message);
+      console.error("Join error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <Dialog open={open} onClose={onClose}>
-      <DialogTitle>Log In to Join Event</DialogTitle>
-      <DialogContent>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      PaperProps={{
+        sx: {
+          fontFamily: "Poppins",
+          padding: 2,
+          borderRadius: "12px",
+          minWidth: { xs: "90vw", sm: 400 },
+        },
+      }}
+    >
+      <DialogTitle
+        sx={{
+          fontFamily: "Poppins",
+          fontWeight: "bold",
+          color: "#5AA3E0",
+        }}
+      >
+        Join Event
+      </DialogTitle>
+
+      <DialogContent sx={{ fontFamily: "Poppins" }}>
         <TextField
           autoFocus
           margin="dense"
-          label="Email"
-          type="email"
-          name="email"
+          name="userId"
+          label="Your User ID"
+          type="text"
           fullWidth
           variant="standard"
-          value={formData.email}
+          value={formData.userId}
           onChange={handleChange}
-        />
-        <TextField
-          margin="dense"
-          label="Password"
-          type="password"
-          name="password"
-          fullWidth
-          variant="standard"
-          value={formData.password}
-          onChange={handleChange}
+          InputLabelProps={{ sx: { fontFamily: "Poppins" } }}
+          InputProps={{ sx: { fontFamily: "Poppins" } }}
+          disabled={loading}
         />
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
-        <Button onClick={handleSubmit}>Join</Button>
+
+      <DialogActions sx={{ fontFamily: "Poppins" }}>
+        <Button onClick={onClose} sx={{ fontFamily: "Poppins" }} disabled={loading}>
+          Cancel
+        </Button>
+        <Button
+          onClick={handleSubmit}
+          sx={{
+            fontFamily: "Poppins",
+            backgroundColor: "#5AA3E0",
+            color: "white",
+            "&:hover": {
+              backgroundColor: "#4A92CA",
+            },
+          }}
+          disabled={loading}
+        >
+          {loading ? "Joining..." : "Join"}
+        </Button>
       </DialogActions>
     </Dialog>
   );

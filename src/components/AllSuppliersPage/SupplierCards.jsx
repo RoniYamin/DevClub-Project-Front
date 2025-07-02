@@ -1,13 +1,14 @@
+
 import React, { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import axios from 'axios';
 import SupplierCard from './SupplierCard.jsx';
-import BasicPagination from './Pagination.jsx'; 
+import BasicPagination from './Pagination.jsx';
 
 const CARDS_PER_PAGE = 4;
 
 const SupplierCards = () => {
-  const [page, setPage] = useState(1); 
+  const [page, setPage] = useState(1);
   const [suppliers, setSuppliers] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -17,7 +18,7 @@ const SupplierCards = () => {
 
   const fetchSuppliers = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/supplier', {
+      const response = await axios.get("http://localhost:3000/supplier", {
         params: {
           page,
           limit: CARDS_PER_PAGE,
@@ -27,27 +28,29 @@ const SupplierCards = () => {
       setSuppliers(response.data.suppliers);
       setTotalPages(response.data.pages);
     } catch (error) {
-      console.error('Failed to fetch suppliers:', error);
+      console.error("Failed to fetch suppliers:", error);
     }
   };
 
   return (
-    <Box sx={{ textAlign: 'center', py: 3 }}>
+    <Box sx={{ textAlign: "center", py: 3 }}>
       <Box
         sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
+          display: "flex",
+          flexWrap: "wrap",
           gap: 3,
-          justifyContent: 'center',
+          justifyContent: "center",
           px: { xs: 2, md: 4 },
         }}
       >
         {suppliers.map((supplier, index) => (
-          <SupplierCard key={index} {...supplier} />
+          <SupplierCard
+            key={supplier._id} // תמיד טוב לשים key ב־map
+            id={supplier._id}  // חשוב: זה מה שמשמש את ה־navigate
+            {...supplier} />
         ))}
       </Box>
 
-    
       <BasicPagination
         page={page}
         totalPages={totalPages}

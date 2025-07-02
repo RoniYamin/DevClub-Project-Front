@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, TextField, Typography } from "@mui/material";
-import {StyledTextField} from "../../Style/AddEvent"
+import { StyledTextField } from "../../Style/AddEvent";
 
 const EditableField = ({
   label,
@@ -25,7 +25,6 @@ const EditableField = ({
         variant="outlined"
         size="small"
         inputProps={{ "aria-label": label }}
-        
       />
     );
   }

@@ -1,17 +1,13 @@
-
-import EventHeader from "./EventHeader.jsx"
-import EventCards from "./EventCards.jsx"
-
-
+import EventHeader from "./EventHeader.jsx";
+import EventCards from "./EventCards.jsx";
 
 const EventContainer = () => {
+  return (
+    <>
+      <EventHeader />
+      <EventCards />
+    </>
+  );
+};
 
-    return(
-        <>
-            <EventHeader/> 
-            <EventCards/>
-        </>
-    )
-}
-
-export default EventContainer
+export default EventContainer;

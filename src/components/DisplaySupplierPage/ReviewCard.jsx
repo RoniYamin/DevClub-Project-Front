@@ -1,34 +1,28 @@
-import {
-  Avatar,
-  Box,
-  Rating,
-  Stack,
-  Typography
-} from '@mui/material';
+import { Avatar, Box, Rating, Stack, Typography } from "@mui/material";
 
-const ReviewCard = ({ user = 'User', description = '', rank = 0 }) => {
+const ReviewCard = ({ user = "User", description = "", rank = 0 }) => {
   return (
     <Box
       sx={{
         maxWidth: 300,
-        margin: 'auto',
+        margin: "auto",
         padding: 2,
-        border: '1px solid #ccc',
+        border: "1px solid #ccc",
         borderRadius: 2,
         boxShadow: 2,
-        textAlign: 'center'
+        textAlign: "center",
       }}
     >
       <Stack spacing={1} alignItems="center">
-        <Avatar sx={{ bgcolor: '#3f51b5' }}>
-          {user?.[0]?.toUpperCase() || 'U'}
+        <Avatar sx={{ bgcolor: "#3f51b5" }}>
+          {user?.[0]?.toUpperCase() || "U"}
         </Avatar>
 
-        <Typography sx={{ fontWeight: 'bold', fontSize: 24, color: 'black' }}>
+        <Typography sx={{ fontWeight: "bold", fontSize: 24, color: "black" }}>
           {user}
         </Typography>
 
-        <Typography sx={{ fontSize: 16, color: 'gray' }}>
+        <Typography sx={{ fontSize: 16, color: "gray" }}>
           {description}
         </Typography>
 

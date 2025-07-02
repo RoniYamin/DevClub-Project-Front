@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import axios from "axios";
 import {
@@ -50,8 +51,10 @@ const AddSupplier = () => {
     setActiveStep((prev) => prev - 1);
   };
 
+
   const handleSubmit = async () => {
     if (!validate()) return;
+
 
     const newSupplier = {
       supplierType: Type,
@@ -154,6 +157,7 @@ const AddSupplier = () => {
       )}
     </StyledCard>
   );
+
 };
 
 export default AddSupplier;

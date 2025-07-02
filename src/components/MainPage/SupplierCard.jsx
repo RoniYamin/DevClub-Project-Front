@@ -1,7 +1,8 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   Card, CardContent, CardMedia, Typography, Box, Rating
 } from '@mui/material';
+
 
 const SupplierCard = ({
   id,
@@ -15,6 +16,7 @@ const SupplierCard = ({
   return (
     <Card
       sx={{
+
         width: {
           xs: '90vw',
           sm: '40vw',
@@ -59,6 +61,7 @@ const SupplierCard = ({
           }}
         >
           {supplierType} {name}
+
         </Typography>
       </CardContent>
     </Card>

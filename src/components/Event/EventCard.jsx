@@ -2,6 +2,9 @@ import * as React from "react";
 import { Card, CardHeader, CardMedia, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import party from "../../assets/party.jpg"
+
+
 
 const EventCard = ({ _id, title, date, invitationPicture }) => {
   const navigate = useNavigate();
@@ -35,7 +38,7 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
       <CardMedia
         component="img"
         height="300"
-        image={invitationPicture}
+        image={invitationPicture || party}
         alt="Event image"
       />
 

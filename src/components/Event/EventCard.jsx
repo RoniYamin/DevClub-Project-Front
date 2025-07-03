@@ -34,12 +34,19 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
   return (
     <Card
       sx={{
+        width: {
+          xs: "90vw",      
+          sm: "40vw",    
+          md: "30vw",     
+          lg: "22vw",     
+          xl: "18vw",  
+        },
         maxWidth: 550,
-        width: 550,
+        minWidth: 250,
+        flexShrink: 1,
         display: "flex",
         flexDirection: "column",
-        transition:
-          "background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease, box-shadow 0.3s ease.",
+        transition: "all 0.3s ease",
         borderRadius: 5,
         boxShadow: "none",
         "&:hover": {
@@ -66,7 +73,8 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
             fontSize={"1.2rem"}
             color={"#4A4A4A"}
           >
-            <CalendarTodayIcon /> {new Date(date).toLocaleDateString("en-GB")}
+            <CalendarTodayIcon sx={{ verticalAlign: "middle", mr: 1 }} />
+            {new Date(date).toLocaleDateString("en-GB")}
           </Typography>
         }
         subheader={title}
@@ -76,6 +84,13 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
             fontWeight: 900,
             fontSize: "1.5rem",
             color: "#5AA3E0",
+          },
+        }}
+        titleTypographyProps={{
+          sx: {
+            fontFamily: "Poppins",
+            fontWeight: 400,
+            fontSize: "1.2rem",
           },
         }}
       />

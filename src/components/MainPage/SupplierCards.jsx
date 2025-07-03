@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import SupplierCard from "../AllSuppliersPage/SupplierCard";
+
+import SupplierCard from "./SupplierCard.jsx";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import axios from "axios";

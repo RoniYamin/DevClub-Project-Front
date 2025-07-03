@@ -1,8 +1,7 @@
-
-import React, { useEffect, useRef, useState } from 'react';
-import { TextField } from '@mui/material';
-import { loadGoogleMapsApi } from '../../utils/loadGoogleMapsApi.js';
-import {StyledTextField} from '../../Style/AddEvent'
+import React, { useEffect, useRef, useState } from "react";
+import { TextField } from "@mui/material";
+import { loadGoogleMapsApi } from "../../utils/loadGoogleMapsApi.js";
+import { StyledTextField } from "../../Style/AddEvent";
 
 const LocationAutocomplete = (props) => {
   const inputRef = useRef(null);
@@ -12,18 +11,21 @@ const LocationAutocomplete = (props) => {
     const initAutocomplete = async () => {
       try {
         const google = await loadGoogleMapsApi();
-        const autocomplete = new google.maps.places.Autocomplete(inputRef.current, {
-          types: ['geocode'],
-        });
+        const autocomplete = new google.maps.places.Autocomplete(
+          inputRef.current,
+          {
+            types: ["geocode"],
+          }
+        );
 
-        autocomplete.addListener('place_changed', () => {
+        autocomplete.addListener("place_changed", () => {
           const place = autocomplete.getPlace();
-          props.setLocation(place.formatted_address || '');
+          props.setLocation(place.formatted_address || "");
         });
 
         setLoaded(true);
       } catch (error) {
-        console.error('Failed to load Google Maps API', error);
+        console.error("Failed to load Google Maps API", error);
       }
     };
 

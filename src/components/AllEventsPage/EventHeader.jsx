@@ -1,7 +1,3 @@
+const EventHeader = () => {};
 
-
-const EventHeader = ()=>{
-
-}
-
-export default EventHeader
+export default EventHeader;

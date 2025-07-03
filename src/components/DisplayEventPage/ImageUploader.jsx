@@ -22,10 +22,10 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
             src={currentImage}
             alt="Invitation"
             sx={{
-              width: "100%",       
-              maxHeight: 400,      
+              width: "100%",
+              maxHeight: 400,
               borderRadius: 12,
-              objectFit: "contain" 
+              objectFit: "contain",
             }}
           />
           <Button variant="contained" component="label">
@@ -47,7 +47,7 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
             width: "100%",
             maxHeight: 200,
             borderRadius: 12,
-            objectFit: "contain"
+            objectFit: "contain",
           }}
           onError={(e) => (e.target.style.display = "none")}
         />
@@ -55,6 +55,5 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
     </Box>
   );
 };
-
 
 export default ImageUploader;

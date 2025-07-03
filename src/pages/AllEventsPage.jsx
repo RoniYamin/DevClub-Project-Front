@@ -1,12 +1,14 @@
 import React from "react";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 import EventContainer from "../components/AllEventsPage/EventsContainer";
-import { Title, StyledButton } from "../Style/AddEvent";
+import { StyledButton } from "../Style/AddEvent";
+
 const AllEventsPage = () => {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
 
   return (
     <>
@@ -14,22 +16,24 @@ const AllEventsPage = () => {
         <EventContainer />
       </Box>
 
-      <Box
-        sx={{
-          position: "fixed",
-          top: 100,
-          right: 30,
-          zIndex: 1000,
-        }}
-      >
-        <StyledButton
-          sx={{ borderRadius: 20 }}
-          variant="contained"
-          onClick={() => navigate("/createEventChoice")}
+      {currentUser && (
+        <Box
+          sx={{
+            position: "fixed",
+            top: 100,
+            right: 30,
+            zIndex: 1000,
+          }}
         >
-          + Event
-        </StyledButton>
-      </Box>
+          <StyledButton
+            sx={{ borderRadius: 20 }}
+            variant="contained"
+            onClick={() => navigate("/createEventChoice")}
+          >
+            + Event
+          </StyledButton>
+        </Box>
+      )}
     </>
   );
 };

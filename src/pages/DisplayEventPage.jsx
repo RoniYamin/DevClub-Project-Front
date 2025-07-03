@@ -12,18 +12,21 @@ import { useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import getEvent from "../service/getEvent";
 import updateEvent from "../service/updateEvent";
+import joinEvent from "../service/joinEvent";
 import {
   paperStyle,
   invitationImageStyle,
-  saveButtonStyle,
   editCancelButtonStyle,
 } from "../Style/displayEvent/displayEvent";
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
-import party from '../assets/party.jpg'
+import party from "../assets/party.jpg";
+
+import { useAuth } from "../context/AuthContext.jsx";
 
 const DisplayEventPage = () => {
+  const { currentUser } = useAuth();
   const { eventId } = useParams();
   const [event, setEvent] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -82,13 +85,14 @@ const DisplayEventPage = () => {
     }
   };
 
+  const imageUrl =
+    event?.invitationPicture && event.invitationPicture.trim() !== ""
+      ? event.invitationPicture
+      : party;
 
-    const imageUrl = (event?.invitationPicture && event.invitationPicture.trim() !== '') 
-        ? event.invitationPicture 
-        : party;
+  if (!event) return <Typography>Loading...</Typography>;
 
-    if (!event) return <Typography>Loading...</Typography>;
-
+  const isOwner = currentUser && event.host === currentUser.uid;
 
   return (
     <Container maxWidth="md" sx={{ mt: 14.5, mb: 4 }}>
@@ -112,45 +116,74 @@ const DisplayEventPage = () => {
           >
             Event Details
           </Typography>
-          <Button
-            variant={isEditMode ? "outlined" : "contained"}
-            color={isEditMode ? "secondary" : "primary"}
-            onClick={() => setIsEditMode((prev) => !prev)}
-            sx={editCancelButtonStyle}
-          >
-            {isEditMode ? "Cancel" : "Edit"}
-          </Button>
+
+          {isOwner && (
+            <Button
+              variant={isEditMode ? "outlined" : "contained"}
+              color={isEditMode ? "secondary" : "primary"}
+              onClick={() => setIsEditMode((prev) => !prev)}
+              sx={editCancelButtonStyle}
+            >
+              {isEditMode ? "Cancel" : "Edit"}
+            </Button>
+          )}
         </Stack>
 
-
-                <Box mb={5} textAlign="center">
-                    {isEditMode ? (
-                        <ImageUploader
-                            currentImage={event.invitationPicture}
-                            onImageChange={(img) => handleChange("invitationPicture", img)}
-                            isEditMode={isEditMode}
-                            sx={{invitationImageStyle}}
-                        />
-                    ) : (
-                        <Box
-                            component="img"
-                            src={imageUrl}
-                            alt="Invitation"
-                            sx={invitationImageStyle}
-                            onError={(e) => {
-                                // אם התמונה נכשלת בטעינה, השתמש בתמונת party
-                                e.target.src = party;
-                            }}
-                        />
-                    )}
-                </Box>
-
+        <Box mb={5} textAlign="center">
+          {isEditMode ? (
+            <ImageUploader
+              currentImage={event.invitationPicture}
+              onImageChange={(img) => handleChange("invitationPicture", img)}
+              isEditMode={isEditMode}
+              sx={{ invitationImageStyle }}
+            />
+          ) : (
+            <Box
+              component="img"
+              src={imageUrl}
+              alt="Invitation"
+              sx={invitationImageStyle}
+              onError={(e) => {
+                e.target.src = party;
+              }}
+            />
+          )}
+        </Box>
 
         <EventDetailsGrid
           event={event}
           isEditMode={isEditMode}
           handleChange={handleChange}
         />
+
+        {currentUser && (
+          <Box mt={5} textAlign="center">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={async () => {
+                try {
+                  await joinEvent(eventId, currentUser.uid, currentUser.email);
+                  alert("You have successfully joined the event!");
+                } catch (err) {
+                  if (err.response && err.response.status === 409) {
+                    alert("You are already registered for this event!");
+                  } else {
+                    alert("Failed to join the event.");
+                  }
+                }
+              }}
+              sx={{
+                fontFamily: "inherit",
+                fontWeight: 900,
+                fontSize: "1.2rem",
+                borderRadius: 12,
+              }}
+            >
+              Join Event
+            </Button>
+          </Box>
+        )}
 
         {isEditMode && (
           <Box mt={5} textAlign="center">

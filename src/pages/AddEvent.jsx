@@ -8,20 +8,13 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
-
-
-const ScaledContainer = styled(Box)(({ theme }) => ({
-  transform: 'scale(0.7)',
-  transformOrigin: 'top center',
-  width: '100%',
-  [theme.breakpoints.down('sm')]: {
-    transform: 'scale(0.6)',
-  },
-}));
+import { useAuth } from "../context/AuthContext"; 
 
 const AddEvent = () => {
-  const [title, setTitle] = useState("");
+  const navigate = useNavigate();
+  const { currentUser } = useAuth(); 
 
+  const [title, setTitle] = useState("");
   const [picture, setPicture] = useState(null);
   const [date, setDate] = useState(null);
   const [location, setLocation] = useState("");
@@ -38,8 +31,6 @@ const AddEvent = () => {
     location: "",
     eventtype: "",
   });
-
-  const navigate = useNavigate();
 
   const validateStep0 = () => {
     const newErrors = {};
@@ -67,11 +58,18 @@ const AddEvent = () => {
   const validateStep3 = () => true;
 
   const handleSubmit = async () => {
-    if (!validateStep0()) return;
+    if (!validateStep0() || !validateStep1() || !validateStep2() || !validateStep3()) return;
 
     try {
+      if (!currentUser) {
+        alert("You must be logged in to create an event");
+        return;
+      }
+
+      const token = await currentUser.getIdToken(); // ← קבל ID token
+
       const newEvent = {
-        host: "6817b942bdec031463f32bcd",
+        host: currentUser.uid, // ← ה-UID של המשתמש
         title,
         eventType,
         invitationPicture: picture,
@@ -84,15 +82,23 @@ const AddEvent = () => {
         visibility: isPublic ? "public" : "private",
       };
 
-      const response = await axios.post("http://localhost:3000/event", newEvent);
-      const createdId = response.data?.event?._id;
+      const response = await axios.post("http://localhost:3000/event", newEvent, {
+        headers: {
+          Authorization: `Bearer ${token}`, // ← שליחת ה-token ב-headers
+        },
+      });
+
+      const createdId = response.data?.event?._id || response.data._id;
       if (createdId) {
         setEventId(createdId);
-        setActiveStep(4);
+        setActiveStep(4); // מעבר למסך סיום
+      } else {
+        console.error("No event ID returned from server");
+        alert("Event created but could not navigate to details page");
       }
     } catch (error) {
       console.error("Error creating event:", error.response?.data || error.message);
-
+      alert("Failed to create event. Please try again.");
     }
   };
 
@@ -111,6 +117,7 @@ const AddEvent = () => {
     else if (activeStep === 2) isValid = validateStep2();
     else if (activeStep === 3) isValid = validateStep3();
     if (!isValid) return;
+
     setErrors({ title: "", date: "", location: "", eventtype: "" });
     setCompleted({ ...completed, [activeStep]: true });
     if (activeStep < 4) setActiveStep((prev) => prev + 1);
@@ -124,6 +131,7 @@ const AddEvent = () => {
         completed={completed}
         setCompleted={setCompleted}
       />
+
       <FormBox component="form" noValidate autoComplete="off" sx={{ position: "relative", minHeight: "33vw" }}>
         <Box>
           {activeStep === 0 && (
@@ -131,7 +139,6 @@ const AddEvent = () => {
               Select the Invitation Picture You Would Like Your Event To Have & Name Your Event . . .
             </Box>
           )}
-
 
           {activeStep === 1 && (
             <Box>
@@ -169,10 +176,7 @@ const AddEvent = () => {
               <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
                 What Suppliers Would You Like to Contact ?
               </Box>
-              <SupplierSelectorContainer
-                selectedSuppliers={suppliers}
-                setSelectedSuppliers={setSuppliers}
-              />
+              <SupplierSelectorContainer selectedSuppliers={suppliers} setSelectedSuppliers={setSuppliers} />
             </Box>
           )}
 
@@ -191,11 +195,7 @@ const AddEvent = () => {
                   fontSize: 25,
                   textTransform: "none",
                   boxShadow: "none",
-                  "&:hover": {
-                    color: "#1565c0",
-                    background: "none",
-                    boxShadow: "none",
-                  },
+                  "&:hover": { color: "#1565c0", background: "none", boxShadow: "none" },
                 }}
                 onClick={() => navigate(`/event/${eventId}`)}
               >
@@ -230,9 +230,7 @@ const AddEvent = () => {
           activeStep={activeStep}
         />
       </FormBox>
-
     </Box>
-
   );
 };
 

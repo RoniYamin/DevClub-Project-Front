@@ -1,32 +1,24 @@
-
 import React, { useState } from "react";
 import axios from "axios";
-import {
-  Stepper,
-  Step,
-  StepLabel,
-  Box,
-  Button,
-  Typography,
-} from "@mui/material";
-import {
-  StyledCard,
-  Title,
-  StyledButton,
-  ColumnBox,
-} from "../Style/AddSupplier.jsx";
+import { useNavigate } from "react-router-dom";
+import { Stepper, Step, StepLabel, Box, Typography } from "@mui/material";
+import { StyledCard, Title, StyledButton, ColumnBox } from "../Style/AddSupplier.jsx";
 import SupplierDetailsLeft from "../components/AddSupplier/SupplierDetailsLeft.jsx";
 import SupplierDetailsRight from "../components/AddSupplier/SupplierDetailsRight.jsx";
+import { useAuth } from "../context/AuthContext"; // לקבלת המשתמש המחובר
 
 const steps = ["Basic Info", "Additional Details"];
 
 const AddSupplier = () => {
+  const navigate = useNavigate();
+  const { currentUser } = useAuth(); // המשתמש המחובר מ-Firebase
   const [activeStep, setActiveStep] = useState(0);
   const [name, setName] = useState("");
   const [image, setImage] = useState(null);
   const [Type, setType] = useState("");
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     const newErrors = {};
@@ -41,9 +33,7 @@ const AddSupplier = () => {
       setErrors({ name: "Name is required" });
       return;
     }
-    if (activeStep === 1 && !validate()) {
-      return;
-    }
+    if (activeStep === 1 && !validate()) return;
     setActiveStep((prev) => prev + 1);
   };
 
@@ -51,32 +41,53 @@ const AddSupplier = () => {
     setActiveStep((prev) => prev - 1);
   };
 
-
   const handleSubmit = async () => {
     if (!validate()) return;
 
+    if (!currentUser) {
+      alert("You must be logged in to create a supplier");
+      return;
+    }
 
-    const newSupplier = {
-      supplierType: Type,
-      name,
-      rank: 0,
-      description,
-      history: [],
-      // image,id
-    };
+    setIsSubmitting(true);
 
     try {
+      const idToken = await currentUser.getIdToken();
+
+      const newSupplier = {
+        supplierType: Type,
+        name,
+        rank: 0,
+        description,
+        history: [],
+        host: currentUser.uid,
+      };
+
       const response = await axios.post(
         "http://localhost:3000/supplier",
-        newSupplier
+        newSupplier,
+        {
+          headers: {
+            Authorization: `Bearer ${idToken}`,
+          },
+        }
       );
+
       console.log("Supplier created:", response.data);
-      setActiveStep(activeStep + 1);
+
+      const newSupplierId = response.data.supplier?._id || response.data._id;
+
+      if (newSupplierId) {
+        navigate(`/supplier/${newSupplierId}`);
+      } else {
+        console.error("No supplier ID returned from server");
+        alert("Supplier created but could not navigate to details page");
+      }
     } catch (error) {
-      console.error(
-        "Error creating supplier:",
-        error.response?.data || error.message
-      );
+      console.error("Error creating supplier:", error.response?.data || error.message);
+      alert("Failed to create supplier. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -115,7 +126,7 @@ const AddSupplier = () => {
     <StyledCard>
       <Title>Add New Supplier</Title>
       <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 3 }}>
-        {steps.map((label, index) => (
+        {steps.map((label) => (
           <Step key={label}>
             <StepLabel>{label}</StepLabel>
           </Step>
@@ -130,34 +141,35 @@ const AddSupplier = () => {
         <>
           <Box sx={{ mb: 2 }}>{getStepContent(activeStep)}</Box>
 
-<Box
-  sx={{
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 2,
-    flexWrap: 'wrap', // למקרה שמסך צר
-  }}
->
-  <StyledButton
-    disabled={activeStep === 0}
-    onClick={handleBack}
-  >
-    Back
-  </StyledButton>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 2,
+              flexWrap: "wrap",
+            }}
+          >
+            <StyledButton disabled={activeStep === 0} onClick={handleBack}>
+              Back
+            </StyledButton>
 
-  {activeStep === steps.length - 1 ? (
-    <StyledButton onClick={handleSubmit} variant="outlined">Create</StyledButton>
-  ) : (
-    <StyledButton onClick={handleNext}>Next</StyledButton>
-  )}
-</Box>
-
+            {activeStep === steps.length - 1 ? (
+              <StyledButton
+                onClick={handleSubmit}
+                disabled={isSubmitting}
+                variant="outlined"
+              >
+                {isSubmitting ? "Creating..." : "Create"}
+              </StyledButton>
+            ) : (
+              <StyledButton onClick={handleNext}>Next</StyledButton>
+            )}
+          </Box>
         </>
       )}
     </StyledCard>
   );
-
 };
 
 export default AddSupplier;

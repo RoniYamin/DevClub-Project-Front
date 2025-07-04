@@ -13,13 +13,18 @@ import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
 import PersonIcon from "@mui/icons-material/Person";
 import HomeIcon from "@mui/icons-material/Home";
+
 import { useAuth } from "../../context/AuthContext.jsx";
 import { logout } from "../../auth/logout.js";
+
 
 const pages = [
   { label: "Events", path: "/all-events" },
   { label: "Suppliers", path: "/all-suppliers" },
 ];
+
+const settings = ["Login"];
+
 
 export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);

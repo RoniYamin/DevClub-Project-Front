@@ -3,14 +3,16 @@ import {
   Container,
   Typography,
   Button,
-  Box,
+  Grid,
   Paper,
+  Box,
   Stack,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import getEvent from "../service/getEvent";
 import updateEvent from "../service/updateEvent";
+import joinEvent from "../service/joinEvent";
 import {
   paperStyle,
   invitationImageStyle,
@@ -21,10 +23,10 @@ import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
 import party from "../assets/party.jpg";
 
-import { useAuth } from "../context/AuthContext.jsx"; // הוספתי את זה
+import { useAuth } from "../context/AuthContext.jsx";
 
 const DisplayEventPage = () => {
-  const { currentUser } = useAuth(); // משתמש מחובר
+  const { currentUser } = useAuth();
   const { eventId } = useParams();
   const [event, setEvent] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -153,6 +155,7 @@ const DisplayEventPage = () => {
           isEditMode={isEditMode}
           handleChange={handleChange}
         />
+
         {currentUser && (
           <Box mt={5} textAlign="center">
             <Button
@@ -181,6 +184,7 @@ const DisplayEventPage = () => {
             </Button>
           </Box>
         )}
+
         {isEditMode && (
           <Box mt={5} textAlign="center">
             <Button

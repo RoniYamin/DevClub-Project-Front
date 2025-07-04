@@ -12,14 +12,16 @@ import AllEventsPage from "./pages/AllEventsPage.jsx";
 import AllSuppliersPage from "./pages/AllSuppliersPage.jsx";
 import AddSupplier from "./pages/AddSupplier.jsx";
 
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
-import MainNavigation from "./components/MainNavigation/MainNavigation.jsx";
-import DisplaySupplierPage from "./pages/DisplaySupplierPage.jsx";
-import DisplayEventPage from "./pages/DisplayEventPage.jsx";
-import AddEventManualyOrAiPage from "./pages/AddEventManualyOrAiPage.jsx";
-import EventAssistant from "./pages/EventAssistant.jsx";
+import MainNavigation from './components/MainNavigation/MainNavigation.jsx';
+import DisplaySupplierPage from './pages/DisplaySupplierPage.jsx';
+import DisplayEventPage from './pages/DisplayEventPage.jsx'
+import AddEventManualyOrAiPage from './pages/AddEventManualyOrAiPage.jsx';
+import EventAssistant from './pages/EventAssistant.jsx'
+import InviteToEvent from './pages/InviteToEvent.jsx';
+
 
 import LoginForm from "./pages/LoginForm.jsx";
 import RegisterForm from "./pages/RegisterForm.jsx";
@@ -42,6 +44,7 @@ function App() {
             <Route path="/addSupplier" element={<AddSupplier />} />
             <Route path="/event/:eventId" element={<DisplayEventPage />} />
             <Route path="/createEventChoice" element={<AddEventManualyOrAiPage />} />
+            <Route path="/InvitationToEvent/:eventId" element={<InviteToEvent />} />
 +           <Route path="/login" element={<LoginForm />} />
 +           <Route path="/register" element={<RegisterForm />} />
             <Route path="*" element={<Navigate to="/" />} />

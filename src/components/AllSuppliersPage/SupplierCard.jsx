@@ -1,9 +1,22 @@
-import * as React from 'react';
+import * as React from "react";
 import {
-  Card, CardContent, CardMedia, Typography, Box, Rating,
-} from '@mui/material';
+  Card,
+  CardActions,
+  CardContent,
+  CardMedia,
+  CardHeader,
+  IconButton,
+  Typography,
+  Collapse,
+  Avatar,
+  Button,
+  Box,
+  Rating,
+} from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useNavigate } from 'react-router-dom';
 import male from '../../assets/male.jpg'
+
 const SupplierCard = ({
   id,
   name,
@@ -45,7 +58,7 @@ const SupplierCard = ({
         alt={name}
         height="300"
         image={imageUrl || male}
-        sx={{ cursor: 'pointer', mb: 2 }} // מרווח תחתון בין התמונה לתוכן
+        sx={{ cursor: 'pointer', mb: 2 }}
         onClick={(e) => {
           e.stopPropagation();
           handleNavigate();

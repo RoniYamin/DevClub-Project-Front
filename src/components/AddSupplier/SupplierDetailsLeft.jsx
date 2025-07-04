@@ -1,6 +1,10 @@
-import React from 'react';
-import { Box, TextField } from '@mui/material';
-import { PictureWrapper, StyledAvatar, UploadLabel } from '../../Style/AddSupplier';
+import React from "react";
+import { Box, TextField } from "@mui/material";
+import {
+  PictureWrapper,
+  StyledAvatar,
+  UploadLabel,
+} from "../../Style/AddSupplier";
 
 const SupplierDetailsLeft = ({ name, setName, image, setImage, errors }) => {
   const handlePictureChange = (e) => {
@@ -10,7 +14,7 @@ const SupplierDetailsLeft = ({ name, setName, image, setImage, errors }) => {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <TextField
         label="Supplier Name"
         value={name}
@@ -19,7 +23,9 @@ const SupplierDetailsLeft = ({ name, setName, image, setImage, errors }) => {
         error={Boolean(errors?.name)}
         helperText={errors?.name}
       />
-      <PictureWrapper onClick={() => document.getElementById('upload-input').click()}>
+      <PictureWrapper
+        onClick={() => document.getElementById("upload-input").click()}
+      >
         {image ? (
           <StyledAvatar src={image} alt="supplier" variant="rounded" />
         ) : (

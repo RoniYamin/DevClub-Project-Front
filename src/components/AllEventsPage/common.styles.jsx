@@ -1,15 +1,14 @@
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
+import { styled } from "@mui/material/styles";
+import Box from "@mui/material/Box";
 
 const EventContainer = styled(Box)({
-  display: 'flex',
-  flexWrap: 'wrap',
+  display: "flex",
+  flexWrap: "wrap",
   gap: 25,
-  justifyContent: 'center',
-  alignItems: 'flex-start', 
+  justifyContent: "center",
+  alignItems: "flex-start",
   px: { xs: 2, md: 4 },
-  marginTop: 200
+  marginTop: 200,
 });
-
 
 export default EventContainer;

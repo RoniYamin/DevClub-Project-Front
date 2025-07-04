@@ -8,9 +8,12 @@ import {
 import { StyledCard, FormBox, Column, Title, StyledButton } from '../Style/AddEvent';
 import EventDetailsLeft from '../components/AddEvent/EventDetailsLeft';
 import EventDetailsRight from '../components/AddEvent/EventDetailsRight';
+import { useAuth } from '../context/AuthContext'; // ← הוסף את זה
 
 const AddEvent = () => {
   const navigate = useNavigate();
+  const { currentUser } = useAuth(); // ← השתמש ב-user המחובר
+
   const [title, setTitle] = useState('');
   const [picture, setPicture] = useState(null);
   const [date, setDate] = useState(null);
@@ -52,11 +55,18 @@ const AddEvent = () => {
     if (!validate()) return;
     
     setIsSubmitting(true);
-    console.log(suppliers);
 
     try {
+      if (!currentUser) {
+        alert("You must be logged in to create an event");
+        setIsSubmitting(false);
+        return;
+      }
+
+      const token = await currentUser.getIdToken(); // ← קבל את ה-ID Token של המשתמש
+
       const newEvent = {
-        host: '6817b942bdec031463f32bcd',
+        host: currentUser.uid, // ← עדכן את ה-host ל-UID של המשתמש
         title,
         eventType: 'birthday',
         invitationPicture: picture,
@@ -69,13 +79,17 @@ const AddEvent = () => {
         visibility: isPublic ? 'public' : 'private',
       };
 
-      const response = await axios.post('http://localhost:3000/event', newEvent);
-      console.log('Event created successfully:', response.data);
-      
-      const newEventId = response.data.event?._id || response.data._id;
-      
-      if (newEventId) {
+      const response = await axios.post('http://localhost:3000/event', newEvent, {
+        headers: {
+          Authorization: `Bearer ${token}`, // ← שלח את הטוקן בהדר
+        },
+      });
 
+      console.log('Event created successfully:', response.data);
+
+      const newEventId = response.data.event?._id || response.data._id;
+
+      if (newEventId) {
         navigate(`/event/${newEventId}`);
       } else {
         console.error('No event ID returned from server');

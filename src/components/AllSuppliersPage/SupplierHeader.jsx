@@ -1,15 +1,46 @@
-import * as React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import { useAuth } from '../../context/AuthContext'; 
+import axios from 'axios';
 
-const SupplierHeader = ({ targetUrl }) => {
+const SupplierHeader = () => {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
+  const [hasSupplier, setHasSupplier] = useState(false);
+
+  useEffect(() => {
+    const checkSupplier = async () => {
+      if (!currentUser) return; 
+
+      try {
+        const idToken = await currentUser.getIdToken();
+        const response = await axios.get(
+          `http://localhost:3000/supplier`,
+          { headers: { Authorization: `Bearer ${idToken}` } }
+        );
+
+       
+        const suppliers = response.data.suppliers || [];
+        const userSupplier = suppliers.find(s => s.host === currentUser.uid);
+
+        setHasSupplier(!!userSupplier);
+      } catch (error) {
+        console.error('Failed to check user supplier:', error);
+      }
+    };
+
+    checkSupplier();
+  }, [currentUser]);
 
   const handleClick = () => {
     navigate('/addSupplier');
   };
+
+
+  if (hasSupplier) return null;
 
   return (
     <Stack
@@ -39,11 +70,7 @@ const SupplierHeader = ({ targetUrl }) => {
         Suppliers
       </Typography>
 
-      <Button
-        variant="contained"
-        onClick={handleClick}
-        
-      >
+      <Button variant="contained" onClick={handleClick}>
         Register as a Supplier
       </Button>
     </Stack>

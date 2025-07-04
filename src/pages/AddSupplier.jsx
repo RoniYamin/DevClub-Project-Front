@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import axios from "axios";
 import {
@@ -6,8 +5,9 @@ import {
   Step,
   StepLabel,
   Box,
-  Button,
   Typography,
+  ThemeProvider,
+  CssBaseline,
 } from "@mui/material";
 import {
   StyledCard,
@@ -17,8 +17,31 @@ import {
 } from "../Style/AddSupplier.jsx";
 import SupplierDetailsLeft from "../components/AddSupplier/SupplierDetailsLeft.jsx";
 import SupplierDetailsRight from "../components/AddSupplier/SupplierDetailsRight.jsx";
+import { createTheme } from "@mui/material/styles";
 
-const steps = ["Basic Info", "Additional Details"];
+const poppinsTheme = createTheme({
+  typography: {
+    fontFamily: `'Poppins', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
+    fontSize: 15,
+  },
+  components: {
+    MuiStepIcon: {
+      styleOverrides: {
+        root: {
+          color: "#90caf9",
+          "&.Mui-active": {
+            color: "#5AA3E0",
+          },
+          "&.Mui-completed": {
+            color: "#2196f3",
+          },
+        },
+      },
+    },
+  },
+});
+
+const steps = ["Name & Profile Picture", "Type And Description"];
 
 const AddSupplier = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -51,10 +74,8 @@ const AddSupplier = () => {
     setActiveStep((prev) => prev - 1);
   };
 
-
   const handleSubmit = async () => {
     if (!validate()) return;
-
 
     const newSupplier = {
       supplierType: Type,
@@ -62,7 +83,6 @@ const AddSupplier = () => {
       rank: 0,
       description,
       history: [],
-      // image,id
     };
 
     try {
@@ -112,52 +132,58 @@ const AddSupplier = () => {
   };
 
   return (
-    <StyledCard>
-      <Title>Add New Supplier</Title>
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 3 }}>
-        {steps.map((label, index) => (
-          <Step key={label}>
-            <StepLabel>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
+    <ThemeProvider theme={poppinsTheme}>
+      <CssBaseline />
+      <Box paddingTop={15} width={900}>
+        <Title
+          color="#5AA3E0"
+          sx={{ fontFamily: "inherit", fontWeight: 900, fontSize: 35, mb: 3 }}
+        >
+          Register As A Supplier
+        </Title>
 
-      {activeStep === steps.length ? (
-        <Typography variant="h6" align="center">
-          Supplier created successfully!
-        </Typography>
-      ) : (
-        <>
-          <Box sx={{ mb: 2 }}>{getStepContent(activeStep)}</Box>
+        <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 3, fontSize: 10 }}>
+          {steps.map((label) => (
+            <Step key={label}>
+              <StepLabel>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
 
-<Box
-  sx={{
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 2,
-    flexWrap: 'wrap', // למקרה שמסך צר
-  }}
->
-  <StyledButton
-    disabled={activeStep === 0}
-    onClick={handleBack}
-  >
-    Back
-  </StyledButton>
+        {activeStep === steps.length ? (
+          <Typography variant="h6" align="center" fontSize={25}>
+            You Are Now A Supplier!
+          </Typography>
+        ) : (
+          <>
+            <Box sx={{ mb: 2 }}>{getStepContent(activeStep)}</Box>
 
-  {activeStep === steps.length - 1 ? (
-    <StyledButton onClick={handleSubmit} variant="outlined">Create</StyledButton>
-  ) : (
-    <StyledButton onClick={handleNext}>Next</StyledButton>
-  )}
-</Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 2,
+                flexWrap: "wrap",
+              }}
+            >
+              <StyledButton disabled={activeStep === 0} onClick={handleBack}>
+                Back
+              </StyledButton>
 
-        </>
-      )}
-    </StyledCard>
+              {activeStep === steps.length - 1 ? (
+                <StyledButton onClick={handleSubmit} variant="outlined">
+                  Create
+                </StyledButton>
+              ) : (
+                <StyledButton onClick={handleNext}>Next</StyledButton>
+              )}
+            </Box>
+          </>
+        )}
+      </Box>
+    </ThemeProvider>
   );
-
 };
 
 export default AddSupplier;

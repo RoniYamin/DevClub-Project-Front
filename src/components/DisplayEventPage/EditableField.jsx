@@ -10,7 +10,7 @@ const textStyle = {
     md: "1.2rem",
   },
   color: "#4A4A4A",
-  maxWidth: 300,
+  maxWidth: 332,
 };
 
 const EditableField = ({
@@ -21,7 +21,6 @@ const EditableField = ({
   isEditMode,
   type = "text",
   multiline = false,
-  isDescriptionField,
 }) => {
   if (isEditMode) {
     return (
@@ -40,14 +39,13 @@ const EditableField = ({
       />
     );
   }
-
-  return (
-    <Box sx={{ mb: 2 }}>
-      <Typography sx={{ ...textStyle }} >
-        {value || ""}
-      </Typography>
-    </Box>
-  );
+return (
+  <Box sx={{ mb: 2, maxWidth: 332, wordWrap: "break-word", overflowWrap: "break-word" }}>
+    <Typography sx={{ ...textStyle, whiteSpace: "normal", wordBreak: "break-word" }}>
+      {value || ""}
+    </Typography>
+  </Box>
+);
 };
 
 export default EditableField;

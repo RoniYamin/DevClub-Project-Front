@@ -1,29 +1,39 @@
+import React, { useState, useEffect } from "react";
+import {
+  Box,
+  Button,
+  ThemeProvider,
+  CssBaseline,
+  createTheme,
+} from "@mui/material";
+import EventCard from "../Event/EventCard.jsx";
+import EventContainer from "./common.styles.jsx";
+import axios from "axios";
 
-import React, { useState, useEffect } from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import EventCard from '../Event/EventCard.jsx';
-import EventContainer from './common.styles.jsx';
-import axios from 'axios';
+const CARDS_PER_PAGE = 4;
 
-const CARDS_PER_PAGE = 3;
+const poppinsTheme = createTheme({
+  typography: {
+    fontFamily: "Poppins, sans-serif",
+  },
+});
 
 const EventCards = () => {
   const [events, setEvents] = useState([]);
   const [page, setPage] = useState(0);
 
-  async function fetchEvents() {
+  useEffect(() => {
+    fetchEvents();
+  }, []);
+
+  const fetchEvents = async () => {
     try {
       const response = await axios.get("http://localhost:3000/event");
       setEvents(response.data.events);
     } catch (error) {
       console.error("Failed to fetch events:", error);
     }
-  }
-
-  useEffect(() => {
-    fetchEvents();
-  }, []);
+  };
 
   const totalPages = Math.ceil(events.length / CARDS_PER_PAGE);
   const paginatedEvents = events.slice(
@@ -40,26 +50,28 @@ const EventCards = () => {
   };
 
   return (
-    <Box sx={{ textAlign: "center", py: 3 }}>
-      <EventContainer>
-        {paginatedEvents.map((event, index) => (
-          <EventCard key={index} {...event} />
-        ))}
-      </EventContainer>
+    <ThemeProvider theme={poppinsTheme}>
+      <Box sx={{ textAlign: "center", py: 3 }}>
+        <EventContainer>
+          {paginatedEvents.map((event) => (
+            <EventCard key={event._id} {...event} />
+          ))}
+        </EventContainer>
 
-      <Box sx={{ mt: 4, display: "flex", justifyContent: "center", gap: 3 }}>
-        <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
-          Previous
-        </Button>
-        <Button
-          variant="outlined"
-          onClick={handleNext}
-          disabled={page >= totalPages - 1}
-        >
-          Next
-        </Button>
+        <Box sx={{ mt: 4, display: "flex", justifyContent: "center", gap: 3 }}>
+          <Button variant="outlined" onClick={handlePrev} disabled={page === 0}>
+            Previous
+          </Button>
+          <Button
+            variant="outlined"
+            onClick={handleNext}
+            disabled={page >= totalPages - 1}
+          >
+            Next
+          </Button>
+        </Box>
       </Box>
-    </Box>
+    </ThemeProvider>
   );
 };
 

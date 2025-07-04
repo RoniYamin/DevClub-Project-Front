@@ -1,11 +1,9 @@
+import React from "react";
 import LocationAutocomplete from "./LocationAutocomplete";
 import { SwitchContainer, CustomSwitch } from "../../Style/EventDetailsRight";
 import { Box, Typography } from "@mui/material";
-import TextField from "@mui/material/TextField";
-import Autocomplete from "@mui/material/Autocomplete";
-import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { createTheme, ThemeProvider } from "@mui/material";
+import EventTypeSelector from "./EventTypeSelector";
 
 const poppinsTheme = createTheme({
   typography: {
@@ -14,16 +12,6 @@ const poppinsTheme = createTheme({
 });
 
 const EventPrivacyAndType = (props) => {
-  const [eventTypes, setEventTypes] = useState([]);
-
-  useEffect(() => {
-    const fetchEventTypes = async () => {
-      const response = await axios.get("http://localhost:3000/event/eventTypes");
-      setEventTypes(response.data.eventTypes);
-    };
-    fetchEventTypes();
-  }, []);
-
   return (
     <ThemeProvider theme={poppinsTheme}>
       <Box
@@ -32,39 +20,13 @@ const EventPrivacyAndType = (props) => {
         flexDirection="column"
         alignItems="center"
       >
-        <Autocomplete
-          disablePortal
-          value={props.eventType}
-          onChange={(event, newValue) => props.setEventType(newValue || "")}
-          options={eventTypes}
-          sx={{
-            width: "30vw",
-            fontFamily: "Poppins",
-            "& .MuiOutlinedInput-root": {
-              borderRadius: "12px",
-              "&:hover fieldset": {
-                borderColor: "#1565c0",
-              },
-              "&.Mui-focused fieldset": {
-                borderColor: "#1565c0",
-              },
-            },
-            paddingBottom: "1vw",
-          }}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Event Type"
-              onFocus={() => props.setErrors((prev) => ({ ...prev, eventtype: "" }))}
-              error={Boolean(props.errors.eventtype)}
-              helperText={props.errors.eventtype}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "12px",
-                },
-              }}
-            />
-          )}
+        <EventTypeSelector
+          eventType={props.eventType}
+          setEventType={props.setEventType}
+          error={props.errors?.eventtype}
+          helperText={props.errors?.eventtype}
+          setErrors={props.setErrors}
+          sx={{}}
         />
 
         <SwitchContainer>

@@ -5,13 +5,13 @@ import { Stepper, Step, StepLabel, Box, Typography } from "@mui/material";
 import { StyledCard, Title, StyledButton, ColumnBox } from "../Style/AddSupplier.jsx";
 import SupplierDetailsLeft from "../components/AddSupplier/SupplierDetailsLeft.jsx";
 import SupplierDetailsRight from "../components/AddSupplier/SupplierDetailsRight.jsx";
-import { useAuth } from "../context/AuthContext"; // לקבלת המשתמש המחובר
+import { useAuth } from "../context/AuthContext"; 
 
 const steps = ["Basic Info", "Additional Details"];
 
 const AddSupplier = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth(); // המשתמש המחובר מ-Firebase
+  const { currentUser } = useAuth(); 
   const [activeStep, setActiveStep] = useState(0);
   const [name, setName] = useState("");
   const [image, setImage] = useState(null);

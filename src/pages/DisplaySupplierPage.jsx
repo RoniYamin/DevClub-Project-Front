@@ -14,7 +14,7 @@ import getSupplier from "../service/getSupplier";
 import updateSupplier from "../service/updateSupplier";
 import getReviewsBySupplierId from "../service/getReviewsBySupplierId";
 import { addReview, deleteReview } from "../service/reviewService";
-import { useAuth } from "../context/AuthContext"; // ✅ הוספת ה-context
+import { useAuth } from "../context/AuthContext"; 
 
 const DisplaySupplierPage = () => {
   const { supplierId } = useParams();
@@ -23,7 +23,7 @@ const DisplaySupplierPage = () => {
   const [isEditMode, setIsEditMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [newReview, setNewReview] = useState({ rank: "", description: "" });
-  const { currentUser } = useAuth(); // ✅ קבלת המשתמש הנוכחי
+  const { currentUser } = useAuth(); 
 
   useEffect(() => {
     const fetchSupplier = async () => {
@@ -54,7 +54,6 @@ const DisplaySupplierPage = () => {
     if (!currentUser) return;
 
     try {
-      
       const idToken = await currentUser.getIdToken();
 
       const reviewToSend = {
@@ -63,7 +62,6 @@ const DisplaySupplierPage = () => {
         supplier: supplierId,
       };
 
-     
       await addReview(supplierId, reviewToSend, idToken);
 
       alert("Review added!");
@@ -77,16 +75,21 @@ const DisplaySupplierPage = () => {
     }
   };
 
-  const handleDeleteReview = async (reviewId) => {
-    try {
-      await deleteReview(reviewId);
-      alert("Review deleted.");
-      setReviews((prev) => prev.filter((r) => r._id !== reviewId));
-    } catch (err) {
-      console.error("Failed to delete review", err);
-      alert("Delete review failed.");
-    }
-  };
+ const handleDeleteReview = async (reviewId) => {
+  if (!currentUser) {
+    console.error("No currentUser!");
+    return;
+  }
+  try {
+    const idToken = await currentUser.getIdToken();
+    await deleteReview(reviewId, idToken);
+    alert("Review deleted.");
+    setReviews(prev => prev.filter(r => r._id !== reviewId));
+  } catch (err) {
+    console.error("Failed to delete review", err);
+    alert("Delete review failed.");
+  }
+};
 
   const handleChange = useCallback(
     (field, value) => {
@@ -103,7 +106,8 @@ const DisplaySupplierPage = () => {
     if (!supplier) return;
     setIsSaving(true);
     try {
-      await updateSupplier(supplierId, supplier);
+      const idToken = await currentUser.getIdToken();
+      await updateSupplier(supplierId, supplier, idToken);
       alert("Supplier updated successfully!");
       setIsEditMode(false);
     } catch (err) {
@@ -119,7 +123,7 @@ const DisplaySupplierPage = () => {
   return (
     <Container maxWidth="md" sx={{ mt: 10, mb: 4 }}>
       <Paper elevation={6} sx={{ p: 4 }}>
-        <Stack
+          <Stack
           direction="row"
           justifyContent="space-between"
           alignItems="center"
@@ -128,13 +132,15 @@ const DisplaySupplierPage = () => {
           <Typography variant="h4" fontWeight="bold" color="#5AA3E0">
             Supplier Details
           </Typography>
-          <Button
-            variant={isEditMode ? "outlined" : "contained"}
-            color={isEditMode ? "secondary" : "primary"}
-            onClick={() => setIsEditMode((prev) => !prev)}
-          >
-            {isEditMode ? "Cancel" : "Edit"}
-          </Button>
+          {currentUser && supplier.host === currentUser.uid && (
+            <Button
+              variant={isEditMode ? "outlined" : "contained"}
+              color={isEditMode ? "secondary" : "primary"}
+              onClick={() => setIsEditMode((prev) => !prev)}
+            >
+              {isEditMode ? "Cancel" : "Edit"}
+            </Button>
+          )}
         </Stack>
 
         <Box textAlign="center" mb={4}>
@@ -183,18 +189,19 @@ const DisplaySupplierPage = () => {
           </Grid>
         </Grid>
 
-        {isEditMode && (
-          <Box mt={4} textAlign="center">
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleSave}
-              disabled={isSaving}
-            >
-              {isSaving ? "Saving..." : "Save Changes"}
-            </Button>
-          </Box>
-        )}
+       {currentUser && supplier.host === currentUser.uid && isEditMode && (
+         <Box mt={4} textAlign="center">
+           <Button
+             variant="contained"
+             color="primary"
+             onClick={handleSave}
+             disabled={isSaving}
+           >
+             {isSaving ? "Saving..." : "Save Changes"}
+           </Button>
+         </Box>
+       )}
+
 
         <Box mt={6}>
           <Typography variant="h5" mb={2}>

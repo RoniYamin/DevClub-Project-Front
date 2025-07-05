@@ -12,7 +12,7 @@ import { useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import getEvent from "../service/getEvent";
 import updateEvent from "../service/updateEvent";
-import joinEvent from "../service/joinEvent";
+import {joinEvent} from "../service/joinEvent.js";
 import {
   paperStyle,
   invitationImageStyle,

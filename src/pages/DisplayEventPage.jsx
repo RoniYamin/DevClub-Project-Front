@@ -15,7 +15,7 @@ import {
   useHandleChange,
   handleSaveEvent,
 } from "../components/DisplayEventPage/functions.js";
-import {validateEvent} from "../components/DisplayEventPage/validations.js";
+import { validateEvent } from "../components/DisplayEventPage/validations.js";
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
@@ -75,13 +75,9 @@ const DisplayEventPage = () => {
               setErrors={setErrors}
               setValidLocation={setValidLocation}
             />
-
-            <EventDescription
-              description={event.description}
-              isEditMode={isEditMode}
-              handleChange={handleChange}
-            />
           </Box>
+
+          <Box sx={{ padding: 10 }}></Box>
 
           <Box flex={1}>
             {isEditMode ? (
@@ -108,6 +104,14 @@ const DisplayEventPage = () => {
               />
             )}
           </Box>
+        </Box>
+
+        <Box sx={{ pt: 15 }}>
+          <EventDescription
+            description={event.description}
+            isEditMode={isEditMode}
+            handleChange={handleChange}
+          />
         </Box>
       </Container>
     </Fade>

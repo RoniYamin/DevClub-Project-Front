@@ -1,54 +1,66 @@
 import React from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
-
+import { Box, Stack, Typography, Button } from "@mui/material";
 import EventContainer from "../components/AllEventsPage/EventsContainer";
-import { Title, StyledButton } from "../Style/AddEvent";
+
 const AllEventsPage = () => {
   const navigate = useNavigate();
 
+  const handleClick = () => {
+    navigate("/createEventChoice");
+  };
+
   return (
-    <>
-      <Box sx={{ mt: 12, px: 8 }}>
-        <Typography
-          variant="h6"
-          noWrap
-          component="a"
-          sx={{
-            fontFamily: "inherit",
-            fontWeight: "900",
-            letterSpacing: ".0.001px",
-            color: "#1565c0",
-            textDecoration: "none",
-            textAlign: "left",
-            fontSize: { xs: "2rem", sm: "2.5rem" },
-          }}
-        >
-          Events
-        </Typography>
-
-        <EventContainer />
-      </Box>
-
-      <Box
+    <Box
+      sx={{
+        pt: 10,
+        px: 8,
+        display: "flex",
+        justifyContent: "center",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <Button
+        variant="contained"
+        onClick={handleClick}
         sx={{
-          position: "fixed",
-          top: 100,
-          right: 30,
-          zIndex: 1000,
+          position: "relative",
+          width: { xs: "100%", sm: "auto" },
+          fontSize: { xs: "1rem", sm: "1.3rem" },
+          textTransform: "none",
+          fontFamily: "Poppins",
+          color: "#1565c0",
+          background: "none",
+          paddingTop: 2,
+          boxShadow: "none",
+
+          "&:hover": {
+            boxShadow: "none",
+            color: "#1e7ce2",
+          },
+          "&:focus": {
+            boxShadow: "none",
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            left: 0,
+            bottom: 4,
+            width: "0%",
+            height: "2px",
+            backgroundColor: "#1e7ce2",
+            transition: "width 0.3s ease-in-out",
+          },
+          "&:hover::after": {
+            width: "100%",
+          },
         }}
       >
-        <StyledButton
-          sx={{ borderRadius: 20, fontSize: 19, fontFamily: "Poppins" }}
-          variant="contained"
-          onClick={() => navigate("/createEventChoice")}
-        >
-          Create New Event
-        </StyledButton>
-      </Box>
-    </>
+        Create New Event
+      </Button>
+      <EventContainer />
+    </Box>
   );
 };
 

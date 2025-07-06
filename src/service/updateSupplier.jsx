@@ -1,11 +1,21 @@
+// src/service/supplierService.jsx
 import axios from 'axios';
+const api = axios.create({ baseURL: 'http://localhost:3000' });
 
-const supplierApi = axios.create({
-  baseURL: 'http://localhost:3000',
-});
+const getSupplier = (supplierId) => api.get(`/supplier/${supplierId}`);
 
-const updateSupplier = (supplierId, supplierData) => {
-  return supplierApi.put(`/supplier/${supplierId}`, supplierData);
+
+const updateSupplier = (supplierId, supplierData, idToken) => {
+  return api.put(
+    `/supplier/${supplierId}`,
+    supplierData,
+    {
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+      },
+    }
+  );
 };
 
-export default updateSupplier;
+export default getSupplier;
+export { updateSupplier };

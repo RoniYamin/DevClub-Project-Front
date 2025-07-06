@@ -3,7 +3,6 @@ import {
   Card, CardContent, CardMedia, Typography, Box, Rating
 } from '@mui/material';
 
-
 const SupplierCard = ({
   id,
   name,
@@ -31,12 +30,12 @@ const SupplierCard = ({
         flexDirection: 'column',
         transition: 'all 0.3s ease',
         borderRadius: 5,
-        boxShadow: 'none',
+        boxShadow: "0.5px 0.5px 25px #ddd",
         maxHeight: 450,
         '&:hover': {
           backgroundColor: '#f5f5f5',
           cursor: 'pointer',
-          boxShadow: '0.2px 0.2px 20px #ddd',
+          boxShadow: "0.2px 0.2px 20px #bcc",
         },
       }}
     >

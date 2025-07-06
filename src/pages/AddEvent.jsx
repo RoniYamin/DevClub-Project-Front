@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Box, Button } from "@mui/material";
+import { Box, Button, styled, createTheme, ThemeProvider } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { FormBox } from "../Style/AddEvent";
 import TitleAndPicture from "../components/AddEvent/TitleAndPicture";
@@ -8,6 +8,16 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
+
+
+const poppinsTheme = createTheme({
+  typography: {
+    fontFamily: "Poppins, sans-serif",
+  },
+});
+
+const AddEvent = () => {
+
 import { useAuth } from "../context/AuthContext"; 
 
 const AddEvent = () => {
@@ -82,6 +92,7 @@ const AddEvent = () => {
         visibility: isPublic ? "public" : "private",
       };
 
+
       const response = await axios.post("http://localhost:3000/event", newEvent, {
         headers: {
           Authorization: `Bearer ${token}`, // ← שליחת ה-token ב-headers
@@ -89,6 +100,7 @@ const AddEvent = () => {
       });
 
       const createdId = response.data?.event?._id || response.data._id;
+
       if (createdId) {
         setEventId(createdId);
         setActiveStep(4); // מעבר למסך סיום
@@ -97,8 +109,10 @@ const AddEvent = () => {
         alert("Event created but could not navigate to details page");
       }
     } catch (error) {
+
       console.error("Error creating event:", error.response?.data || error.message);
       alert("Failed to create event. Please try again.");
+
     }
   };
 
@@ -124,113 +138,165 @@ const AddEvent = () => {
   };
 
   return (
-    <Box sx={{ marginTop: 15, width: "75vw" }}>
-      <CreateEventStepper
-        activeStep={activeStep}
-        setActiveStep={setActiveStep}
-        completed={completed}
-        setCompleted={setCompleted}
-      />
-
-      <FormBox component="form" noValidate autoComplete="off" sx={{ position: "relative", minHeight: "33vw" }}>
-        <Box>
-          {activeStep === 0 && (
-            <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
-              Select the Invitation Picture You Would Like Your Event To Have & Name Your Event . . .
-            </Box>
-          )}
-
-          {activeStep === 1 && (
-            <Box>
-              <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
-                What Kind Of Event Would You Like To Create ?
-              </Box>
-              <EventPrivacyAndType
-                isPublic={isPublic}
-                setIsPublic={setIsPublic}
-                setEventType={setEventType}
-                eventType={eventType}
-                errors={errors}
-                setErrors={setErrors}
-              />
-            </Box>
-          )}
-
-          {activeStep === 2 && (
-            <Box display="flex" justifyContent="center" flexDirection="column">
-              <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
-                When And Where Would You Like Your Event To be ?
-              </Box>
-              <PickDateLocation
-                date={date}
-                setDate={setDate}
-                location={location}
-                setLocation={setLocation}
-                errors={errors}
-              />
-            </Box>
-          )}
-
-          {activeStep === 3 && (
-            <Box display="flex" justifyContent="center" flexDirection="column">
-              <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
-                What Suppliers Would You Like to Contact ?
-              </Box>
-              <SupplierSelectorContainer selectedSuppliers={suppliers} setSelectedSuppliers={setSuppliers} />
-            </Box>
-          )}
-
-          {activeStep === 4 && (
-            <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}>
-              <Box sx={{ fontSize: "1.8vw", fontWeight: 500 }}>
-                Your Event Was Created Successfully!
-              </Box>
-              <Button
-                variant="contained"
-                sx={{
-                  background: "none",
-                  color: "#5AA3E0",
-                  fontFamily: "inherit",
-                  fontWeight: 900,
-                  fontSize: 25,
-                  textTransform: "none",
-                  boxShadow: "none",
-                  "&:hover": { color: "#1565c0", background: "none", boxShadow: "none" },
-                }}
-                onClick={() => navigate(`/event/${eventId}`)}
-              >
-                View My Event
-              </Button>
-            </Box>
-          )}
-
-          {activeStep < 4 && (
-            <Box sx={{ position: "absolute", bottom: "2vw", left: "2vw", display: "flex", gap: "1vw" }}>
-              <Button onClick={handleBack} disabled={activeStep === 0}>
-                BACK
-              </Button>
-              <Button
-                onClick={() => {
-                  handleComplete();
-                  if (activeStep === 3) handleSubmit();
-                }}
-              >
-                {activeStep === 3 ? "Finish" : "NEXT"}
-              </Button>
-            </Box>
-          )}
+    <ThemeProvider theme={poppinsTheme}>
+      <Box sx={{ paddingTop: 15, width: "75vw" }}>
+        <Box
+          color="#5AA3E0"
+          sx={{ fontFamily: "inherit", fontWeight: 900, fontSize: 35, mb: 3 }}
+        >
+          Create An Event
         </Box>
 
-        <TitleAndPicture
-          title={title}
-          setTitle={setTitle}
-          picture={picture}
-          setPicture={setPicture}
-          errors={errors}
+        <CreateEventStepper
           activeStep={activeStep}
+          setActiveStep={setActiveStep}
+          completed={completed}
+          setCompleted={setCompleted}
         />
-      </FormBox>
-    </Box>
+
+        <FormBox
+          component="form"
+          noValidate
+          autoComplete="off"
+          sx={{ position: "relative", minHeight: "33vw",  }}
+        >
+          <Box>
+            {activeStep === 0 && (
+              <Box sx={{ fontSize: "1.6vw", textAlign: "left", margin: "1vw" }}>
+                Select the Invitation Picture You Would Like Your Event To Have & Name Your Event . . .
+
+              </Box>
+            )}
+
+            {activeStep === 1 && (
+              <Box>
+                <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
+                  What Kind Of Event Would You Like To Create ?
+                </Box>
+                <EventPrivacyAndType
+                  isPublic={isPublic}
+                  setIsPublic={setIsPublic}
+                  setEventType={setEventType}
+                  eventType={eventType}
+                  errors={errors}
+                  setErrors={setErrors}
+                />
+              </Box>
+            )}
+
+            {activeStep === 2 && (
+              <Box display="flex" justifyContent="center" flexDirection="column">
+                <Box
+                  sx={{
+                    fontSize: "1.8vw",
+                    textAlign: "left",
+                    margin: "1vw",
+                    paddingBottom: "1vw",
+                  }}
+                >
+                  When And Where Would You Like Your Event To be ?
+                </Box>
+                <PickDateLocation
+                  date={date}
+                  setDate={setDate}
+                  location={location}
+                  setLocation={setLocation}
+                  errors={errors}
+                />
+              </Box>
+            )}
+
+            {activeStep === 3 && (
+              <Box display="flex" justifyContent="center" flexDirection="column">
+                <Box
+                  sx={{
+                    fontSize: "1.8vw",
+                    textAlign: "left",
+                    margin: "1vw",
+                    paddingBottom: "1vw",
+                  }}
+                >
+                  What Suppliers Would You Like to Contact ?
+                </Box>
+                <SupplierSelectorContainer
+                  selectedSuppliers={suppliers}
+                  setSelectedSuppliers={setSuppliers}
+                />
+              </Box>
+            )}
+
+            {activeStep === 4 && (
+              <Box
+                display="flex"
+                flexDirection="column"
+                alignItems="center"
+                justifyContent="center"
+                sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}
+              >
+                <Box sx={{ fontSize: "1.8vw", fontWeight: 500 }}>
+                  Your Event Was Created Successfully!
+                </Box>
+                <Button
+                  variant="contained"
+                  sx={{
+                    background: "none",
+                    color: "#5AA3E0",
+                    fontFamily: "inherit",
+                    fontWeight: 900,
+                    fontSize: 25,
+                    textTransform: "none",
+                    boxShadow: "none",
+                    "&:hover": {
+                      color: "#1565c0",
+                      background: "none",
+                      boxShadow: "none",
+                    },
+                  }}
+                  onClick={() => navigate(`/event/${eventId}`)}
+                >
+                  View My Event
+                </Button>
+              </Box>
+            )}
+
+            {activeStep < 4 && (
+              <Box
+                sx={{
+                  position: "absolute",
+                  bottom: "2vw",
+                  left: "2vw",
+                  display: "flex",
+                  gap: "1vw",
+                }}
+              >
+                <Button sx={{fontSize: 20}} onClick={handleBack} disabled={activeStep === 0}>
+                  BACK
+                </Button>
+                <Button
+                sx={{fontSize: 20}}
+                  onClick={() => {
+                    handleComplete();
+                    if (activeStep === 3) handleSubmit();
+                  }}
+                >
+                  {activeStep === 3 ? "Finish" : "NEXT"}
+                </Button>
+              </Box>
+            )}
+          </Box>
+
+          <TitleAndPicture
+            title={title}
+            setTitle={setTitle}
+            picture={picture}
+            setPicture={setPicture}
+            errors={errors}
+            activeStep={activeStep}
+          />
+        </FormBox>
+      </Box>
+    </ThemeProvider>
+
   );
 };
 

@@ -35,8 +35,8 @@ const EventCards = () => {
   return (
     <Box sx={{ textAlign: "center", py: 3 }}>
       <EventContainer sx={{ mt: 0 }}>
-        {events.map((event, index) => (
-          <EventCard key={index} {...event} />
+        {events.map((event) => (
+          <EventCard key={event._id} {...event} />
         ))}
       </EventContainer>
 

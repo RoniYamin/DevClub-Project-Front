@@ -47,7 +47,7 @@ const CreateEventStepper = ({ activeStep, setActiveStep, completed, setCompleted
         <Stepper nonLinear activeStep={activeStep}>
           {steps.map((label, index) => (
             <Step key={label} completed={completed[index]}>
-              <StepButton color="inherit" onClick={handleStep(index)}>
+              <StepButton color="inherit" disabled>
                 {label}
               </StepButton>
             </Step>

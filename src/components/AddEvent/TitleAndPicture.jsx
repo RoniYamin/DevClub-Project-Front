@@ -1,12 +1,11 @@
 import { Box, TextField } from "@mui/material";
-import { DateTimePicker } from "@mui/x-date-pickers";
 import {
-  UploadLabel,
   PictureWrapper,
   StyledAvatar,
+  UploadLabel,
 } from "../../Style/TitleAndPicture";
 import { StyledTextField } from "../../Style/AddEvent";
-import UploadRoundedIcon from "@mui/icons-material/UploadRounded";
+import party from "../../assets/party.jpg";
 
 const TitleAndPicture = (props) => {
   const handlePictureChange = (e) => {
@@ -21,19 +20,25 @@ const TitleAndPicture = (props) => {
         <>
           <PictureWrapper
             onClick={() => document.getElementById("upload-input").click()}
+            sx={{
+              border: "2px dashed gray",
+              height: 200,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              cursor: "pointer",
+              color: "gray",
+              fontSize: "1.5rem",
+              userSelect: "none",
+            }}
           >
             {props.picture ? (
               <StyledAvatar src={props.picture} alt="event" variant="rounded" />
             ) : (
-              <>
-                <UploadLabel htmlFor="upload-input">
-                  <UploadRoundedIcon
-                    sx={{ marginLeft: 1, fontSize: "3rem", color: "gray" }}
-                  />
-                </UploadLabel>
-              </>
+              "Upload Invitation Picture"
             )}
           </PictureWrapper>
+
           <input
             type="file"
             id="upload-input"
@@ -41,7 +46,9 @@ const TitleAndPicture = (props) => {
             hidden
             onChange={handlePictureChange}
           />
-          <StyledTextField sx={{width: '40vw'}}
+
+          <StyledTextField
+            sx={{ width: "40vw" }}
             label="Event Title"
             value={props.title}
             onChange={(e) => props.setTitle(e.target.value)}
@@ -54,20 +61,20 @@ const TitleAndPicture = (props) => {
 
       {props.activeStep > 0 && (
         <Box>
-            <PictureWrapper>
-              <StyledAvatar
-                src={props.picture || "https://wallpapers.com/images/featured/party-background-pb0p7b3mfbvtwagi.jpg"}
-                alt="event"
-                variant="rounded"
-                sx={{
-                  width: "40vw",
-                  height: "50vh", 
-                  objectFit: "cover",
-                  borderRadius: 3,
-                }}
-              />
-            </PictureWrapper>
-          
+          <PictureWrapper>
+            <StyledAvatar
+              src={props.picture || party}
+              alt="event"
+              variant="rounded"
+              sx={{
+                width: "40vw",
+                height: "50vh",
+                objectFit: "cover",
+                borderRadius: 3,
+              }}
+            />
+          </PictureWrapper>
+
           <Box
             sx={{
               fontFamily: "sans-serif",

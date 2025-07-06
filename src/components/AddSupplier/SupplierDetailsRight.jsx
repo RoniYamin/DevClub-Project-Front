@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import {
   Box,
   TextField,
@@ -7,12 +6,7 @@ import {
   Select,
   MenuItem,
   FormHelperText,
-  Typography,
-  Checkbox,
-  ListItemText,
-  OutlinedInput,
 } from "@mui/material";
-import axios from "axios";
 
 const SupplierDetailsRight = ({
   supplierType,
@@ -23,7 +17,18 @@ const SupplierDetailsRight = ({
 }) => {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <FormControl fullWidth error={Boolean(errors?.supplierType)}>
+      <FormControl
+        fullWidth
+        error={Boolean(errors?.supplierType)}
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: 2, 
+          },
+          "& .MuiInputLabel-root": {
+            borderRadius: 2,
+          },
+        }}
+      >
         <InputLabel>Supplier Type</InputLabel>
         <Select
           value={supplierType}
@@ -59,6 +64,11 @@ const SupplierDetailsRight = ({
         multiline
         rows={3}
         fullWidth
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: 2, 
+          },
+        }}
       />
     </Box>
   );

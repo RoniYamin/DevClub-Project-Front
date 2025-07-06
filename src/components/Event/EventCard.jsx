@@ -35,11 +35,13 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
     <Card
       sx={{
         width: {
-          xs: "90vw",      
-          sm: "40vw",    
-          md: "30vw",     
-          lg: "22vw",     
-          xl: "18vw",  
+
+          xs: "90vw",
+          sm: "40vw",
+          md: "30vw",
+          lg: "22vw",
+          xl: "18vw",
+
         },
         maxWidth: 550,
         minWidth: 250,
@@ -48,11 +50,11 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
         flexDirection: "column",
         transition: "all 0.3s ease",
         borderRadius: 5,
-        boxShadow: "none",
+        boxShadow: "0.5px 0.5px 25px #ddd",
         "&:hover": {
           backgroundColor: "#f5f5f5",
           cursor: "pointer",
-          boxShadow: "0.2px 0.2px 20px #ddd",
+          boxShadow: "0.2px 0.2px 20px #bcc",
         },
       }}
       onClick={() => navigate(`/event/${_id}`)}

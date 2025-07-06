@@ -6,13 +6,15 @@
   justify-content: center;
   align-items: center;
   color: #ffffffde;
-  /* background-color: #EBF6FF; */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
+::selection {
+  background-color: #5AA3E0; 
+  color: white;
+}
 a {
   font-weight: 500;
   color: #646cff;

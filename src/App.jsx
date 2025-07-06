@@ -21,7 +21,7 @@ import DisplayEventPage from './pages/DisplayEventPage.jsx'
 import AddEventManualyOrAiPage from './pages/AddEventManualyOrAiPage.jsx';
 import EventAssistant from './pages/EventAssistant.jsx'
 import InviteToEvent from './pages/InviteToEvent.jsx';
-
+import MyEventsPage from "./pages/MyEventsPage.jsx";
 
 import LoginForm from "./pages/LoginForm.jsx";
 import RegisterForm from "./pages/RegisterForm.jsx";
@@ -47,6 +47,7 @@ function App() {
             <Route path="/InvitationToEvent/:eventId" element={<InviteToEvent />} />
 +           <Route path="/login" element={<LoginForm />} />
 +           <Route path="/register" element={<RegisterForm />} />
+            <Route path="/my-events" element={<MyEventsPage />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </main>

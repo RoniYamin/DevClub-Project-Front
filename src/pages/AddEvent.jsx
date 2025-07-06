@@ -66,10 +66,10 @@ const AddEvent = () => {
         return;
       }
 
-      const token = await currentUser.getIdToken(); // ← קבל ID token
+      const token = await currentUser.getIdToken(); 
 
       const newEvent = {
-        host: currentUser.uid, // ← ה-UID של המשתמש
+        host: currentUser.uid, 
         title,
         eventType,
         invitationPicture: picture,
@@ -84,14 +84,14 @@ const AddEvent = () => {
 
       const response = await axios.post("http://localhost:3000/event", newEvent, {
         headers: {
-          Authorization: `Bearer ${token}`, // ← שליחת ה-token ב-headers
+          Authorization: `Bearer ${token}`, 
         },
       });
 
       const createdId = response.data?.event?._id || response.data._id;
       if (createdId) {
         setEventId(createdId);
-        setActiveStep(4); // מעבר למסך סיום
+        setActiveStep(4);
       } else {
         console.error("No event ID returned from server");
         alert("Event created but could not navigate to details page");

@@ -8,6 +8,8 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
+import { useAuth } from "../context/AuthContext"; 
+
 
 
 const poppinsTheme = createTheme({
@@ -16,9 +18,6 @@ const poppinsTheme = createTheme({
   },
 });
 
-const AddEvent = () => {
-
-import { useAuth } from "../context/AuthContext"; 
 
 const AddEvent = () => {
   const navigate = useNavigate();
@@ -76,10 +75,10 @@ const AddEvent = () => {
         return;
       }
 
-      const token = await currentUser.getIdToken(); // ← קבל ID token
+      const token = await currentUser.getIdToken(); 
 
       const newEvent = {
-        host: currentUser.uid, // ← ה-UID של המשתמש
+        host: currentUser.uid, 
         title,
         eventType,
         invitationPicture: picture,
@@ -95,7 +94,7 @@ const AddEvent = () => {
 
       const response = await axios.post("http://localhost:3000/event", newEvent, {
         headers: {
-          Authorization: `Bearer ${token}`, // ← שליחת ה-token ב-headers
+          Authorization: `Bearer ${token}`, 
         },
       });
 
@@ -103,7 +102,7 @@ const AddEvent = () => {
 
       if (createdId) {
         setEventId(createdId);
-        setActiveStep(4); // מעבר למסך סיום
+        setActiveStep(4); 
       } else {
         console.error("No event ID returned from server");
         alert("Event created but could not navigate to details page");

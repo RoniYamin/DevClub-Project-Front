@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import {
-  Container,
-  Box,
-  CircularProgress,
-  Fade,
-  Button,
-} from "@mui/material";
+import { Container, Box, CircularProgress, Fade, Button } from "@mui/material";
 import dayjs from "dayjs";
 
 import party from "../assets/party.jpg";
@@ -14,14 +8,13 @@ import getEvent from "../service/getEvent";
 import updateEvent from "../service/updateEvent";
 import { joinEvent } from "../service/joinEvent.js";
 
-import {
-  invitationImageStyle,
-} from "../Style/displayEvent/displayEvent";
+import { invitationImageStyle } from "../Style/displayEvent/displayEvent";
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import EventDescription from "../components/DisplayEventPage/EventDescription";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
 import TitleAndButtons from "../components/DisplayEventPage/TitleAndButtons";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
 
 import {
   useHandleChange,
@@ -30,7 +23,6 @@ import {
 import { validateEvent } from "../components/DisplayEventPage/validations.js";
 
 import { useAuth } from "../context/AuthContext.jsx";
-
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
@@ -171,11 +163,21 @@ const DisplayEventPage = () => {
                   }
                 }
               }}
+              startIcon={<PersonAddIcon />}
               sx={{
-                fontFamily: "inherit",
-                fontWeight: 900,
+                fontFamily: "Poppins",
+                textTransform: "none",
+                color: "#1565c0",
+                boxShadow: "none",
+                background: "none",
                 fontSize: "1.2rem",
-                borderRadius: 12,
+                transition: "color 0.2s ease",
+
+                "&:hover": {
+                  color: "#4d94e0",
+                  background: "none",
+                  boxShadow: "none",
+                },
               }}
             >
               Join Event

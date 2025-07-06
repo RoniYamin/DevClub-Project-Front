@@ -1,12 +1,7 @@
 import React from "react";
-import Box from "@mui/material/Box";
-
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-
 import { useNavigate } from "react-router-dom";
+import { Box, Typography } from "@mui/material";
 import { useAuth } from "../context/AuthContext.jsx";
-
 import EventContainer from "../components/AllEventsPage/EventsContainer";
 import { StyledButton } from "../Style/AddEvent";
 
@@ -14,49 +9,38 @@ const AllEventsPage = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
 
+  const handleClick = () => {
+    navigate("/createEventChoice");
+  };
+
   return (
-    <>
-      <Box sx={{ mt: 12, px: 8 }}>
-        <Typography
-          variant="h6"
-          noWrap
-          component="a"
-          sx={{
-            fontFamily: "inherit",
-            fontWeight: "900",
-            letterSpacing: ".0.001px",
-            color: "#1565c0",
-            textDecoration: "none",
-            textAlign: "left",
-            fontSize: { xs: "2rem", sm: "2.5rem" },
-          }}
-        >
-          Events
-        </Typography>
-
-        <EventContainer />
-      </Box>
-
-
+    <Box
+      sx={{
+        pt: 10,
+        px: 8,
+        display: "flex",
+        justifyContent: "center",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
       {currentUser && (
-          <Box
-        sx={{
-          position: "fixed",
-          top: 100,
-          right: 30,
-          zIndex: 1000,
-        }}
-      >
         <StyledButton
-          sx={{ borderRadius: 20, fontSize: 19, fontFamily: "Poppins" }}
+          onClick={handleClick}
           variant="contained"
-          onClick={() => navigate("/createEventChoice")}
+          sx={{
+            borderRadius: 20,
+            fontSize: 19,
+            fontFamily: "Poppins",
+            mb: 4,
+          }}
         >
           Create New Event
         </StyledButton>
-      </Box>
       )}
-    </>
+
+      <EventContainer />
+    </Box>
   );
 };
 

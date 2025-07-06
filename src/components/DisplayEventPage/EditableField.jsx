@@ -10,7 +10,6 @@ const textStyle = {
     md: "1.2rem",
   },
   color: "#4A4A4A",
-  maxWidth: 332,
 };
 
 const EditableField = ({
@@ -32,20 +31,34 @@ const EditableField = ({
         onChange={(e) => onChange(fieldName, e.target.value)}
         multiline={multiline}
         rows={multiline ? 4 : undefined}
-        sx={{ ...textStyle, mb: 2 }}
+        sx={{ ...textStyle, mb: 2, maxWidth: 500 }}
         variant="outlined"
         size="small"
         inputProps={{ "aria-label": label }}
       />
     );
   }
-return (
-  <Box sx={{ mb: 2, maxWidth: 332, wordWrap: "break-word", overflowWrap: "break-word" }}>
-    <Typography sx={{ ...textStyle, whiteSpace: "normal", wordBreak: "break-word" }}>
-      {value || ""}
-    </Typography>
-  </Box>
-);
+  return (
+    <Box
+      sx={{
+        mb: 2,
+        maxWidth: "100%",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+      }}
+    >
+      <Typography
+        sx={{
+          ...textStyle,
+          whiteSpace: "normal",
+          wordBreak: "break-word",
+          maxWidth: "100%",
+        }}
+      >
+        {value || ""}
+      </Typography>
+    </Box>
+  );
 };
 
 export default EditableField;

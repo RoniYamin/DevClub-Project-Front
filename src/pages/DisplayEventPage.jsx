@@ -1,26 +1,21 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import {
   Container,
   Box,
   CircularProgress,
   Fade,
-  Typography,
-  Stack,
   Button,
 } from "@mui/material";
 import dayjs from "dayjs";
 
 import party from "../assets/party.jpg";
-
 import getEvent from "../service/getEvent";
 import updateEvent from "../service/updateEvent";
 import { joinEvent } from "../service/joinEvent.js";
 
 import {
   invitationImageStyle,
-  paperStyle,
-  editCancelButtonStyle,
 } from "../Style/displayEvent/displayEvent";
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
@@ -35,6 +30,7 @@ import {
 import { validateEvent } from "../components/DisplayEventPage/validations.js";
 
 import { useAuth } from "../context/AuthContext.jsx";
+
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
@@ -121,13 +117,9 @@ const DisplayEventPage = () => {
               setErrors={setErrors}
               setValidLocation={setValidLocation}
             />
-
-            <EventDescription
-              description={event.description}
-              isEditMode={isEditMode}
-              handleChange={handleChange}
-            />
           </Box>
+
+          <Box sx={{ padding: 10 }}></Box>
 
           <Box flex={1}>
             {isEditMode ? (
@@ -152,6 +144,14 @@ const DisplayEventPage = () => {
               />
             )}
           </Box>
+        </Box>
+
+        <Box sx={{ pt: 15 }}>
+          <EventDescription
+            description={event.description}
+            isEditMode={isEditMode}
+            handleChange={handleChange}
+          />
         </Box>
 
         {currentUser && !isOwner && (

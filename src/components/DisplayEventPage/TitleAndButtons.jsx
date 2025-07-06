@@ -27,8 +27,8 @@ const TitleAndButtons = ({
         <Typography
           variant="h4"
           sx={{
-            fontFamily: "inherit",
-            fontWeight: "900",
+            fontFamily: "Poppins",
+            fontWeight: "700",
             letterSpacing: ".0.001px",
             color: "#5AA3E0",
             fontSize: { xs: "1.5rem", sm: "2.5rem" },
@@ -51,7 +51,7 @@ const TitleAndButtons = ({
             width: 332,
             fontFamily: "Poppins",
             "& .MuiInputBase-input": {
-              fontWeight: 900,
+              fontWeight: 700,
               fontFamily: "Poppins",
               color: "#5AA3E0",
               fontSize: 35,

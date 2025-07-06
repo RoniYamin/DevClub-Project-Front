@@ -146,7 +146,7 @@ const ReviewsSection = ({
               onChange={(e) =>
                 setNewReview({ ...newReview, description: e.target.value })
               }
-              fullWidth
+              sx={{ width: "40vw" }}
             />
           </Grid>
         </Grid>

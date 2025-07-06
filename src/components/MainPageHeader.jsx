@@ -12,7 +12,7 @@ const MainPageHeader = ({ title, link }) => {
       alignItems={{ xs: "flex-start", sm: "center" }}
       spacing={{ xs: 2, sm: 0 }}
       sx={{
-        padding: { xs: "16px", md: "24px" },
+        paddingTop: { xs: "16px", md: "24px" },
         borderRadius: "8px",
       }}
     >

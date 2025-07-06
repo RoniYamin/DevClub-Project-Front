@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Box, Button, styled, createTheme, ThemeProvider } from "@mui/material";
+import { Box, Button, createTheme, ThemeProvider } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { FormBox } from "../Style/AddEvent";
 import TitleAndPicture from "../components/AddEvent/TitleAndPicture";
@@ -8,7 +8,9 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
+
 import { useAuth } from "../context/AuthContext"; 
+
 
 
 
@@ -18,10 +20,9 @@ const poppinsTheme = createTheme({
   },
 });
 
-
 const AddEvent = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth(); 
+  const { currentUser } = useAuth();
 
   const [title, setTitle] = useState("");
   const [picture, setPicture] = useState(null);
@@ -75,10 +76,11 @@ const AddEvent = () => {
         return;
       }
 
-      const token = await currentUser.getIdToken(); 
+
+      const token = await currentUser.getIdToken();
 
       const newEvent = {
-        host: currentUser.uid, 
+        host: currentUser.uid,
         title,
         eventType,
         invitationPicture: picture,
@@ -91,27 +93,26 @@ const AddEvent = () => {
         visibility: isPublic ? "public" : "private",
       };
 
-
       const response = await axios.post("http://localhost:3000/event", newEvent, {
-        headers: {
-          Authorization: `Bearer ${token}`, 
-        },
+
+        headers: { Authorization: `Bearer ${token}` },
+
       });
 
       const createdId = response.data?.event?._id || response.data._id;
 
       if (createdId) {
         setEventId(createdId);
-        setActiveStep(4); 
+
+        setActiveStep(4);
+
       } else {
         console.error("No event ID returned from server");
         alert("Event created but could not navigate to details page");
       }
     } catch (error) {
-
       console.error("Error creating event:", error.response?.data || error.message);
       alert("Failed to create event. Please try again.");
-
     }
   };
 
@@ -139,10 +140,7 @@ const AddEvent = () => {
   return (
     <ThemeProvider theme={poppinsTheme}>
       <Box sx={{ paddingTop: 15, width: "75vw" }}>
-        <Box
-          color="#5AA3E0"
-          sx={{ fontFamily: "inherit", fontWeight: 900, fontSize: 35, mb: 3 }}
-        >
+        <Box color="#5AA3E0" sx={{ fontWeight: 900, fontSize: 35, mb: 3 }}>
           Create An Event
         </Box>
 
@@ -157,20 +155,19 @@ const AddEvent = () => {
           component="form"
           noValidate
           autoComplete="off"
-          sx={{ position: "relative", minHeight: "33vw",  }}
+          sx={{ position: "relative", minHeight: "33vw" }}
         >
           <Box>
             {activeStep === 0 && (
               <Box sx={{ fontSize: "1.6vw", textAlign: "left", margin: "1vw" }}>
                 Select the Invitation Picture You Would Like Your Event To Have & Name Your Event . . .
-
               </Box>
             )}
 
             {activeStep === 1 && (
               <Box>
                 <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw" }}>
-                  What Kind Of Event Would You Like To Create ?
+                  What Kind Of Event Would You Like To Create?
                 </Box>
                 <EventPrivacyAndType
                   isPublic={isPublic}
@@ -185,15 +182,8 @@ const AddEvent = () => {
 
             {activeStep === 2 && (
               <Box display="flex" justifyContent="center" flexDirection="column">
-                <Box
-                  sx={{
-                    fontSize: "1.8vw",
-                    textAlign: "left",
-                    margin: "1vw",
-                    paddingBottom: "1vw",
-                  }}
-                >
-                  When And Where Would You Like Your Event To be ?
+                <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
+                  When And Where Would You Like Your Event To Be?
                 </Box>
                 <PickDateLocation
                   date={date}
@@ -207,15 +197,8 @@ const AddEvent = () => {
 
             {activeStep === 3 && (
               <Box display="flex" justifyContent="center" flexDirection="column">
-                <Box
-                  sx={{
-                    fontSize: "1.8vw",
-                    textAlign: "left",
-                    margin: "1vw",
-                    paddingBottom: "1vw",
-                  }}
-                >
-                  What Suppliers Would You Like to Contact ?
+                <Box sx={{ fontSize: "1.8vw", textAlign: "left", margin: "1vw", paddingBottom: "1vw" }}>
+                  What Suppliers Would You Like to Contact?
                 </Box>
                 <SupplierSelectorContainer
                   selectedSuppliers={suppliers}
@@ -225,13 +208,7 @@ const AddEvent = () => {
             )}
 
             {activeStep === 4 && (
-              <Box
-                display="flex"
-                flexDirection="column"
-                alignItems="center"
-                justifyContent="center"
-                sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}
-              >
+              <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" sx={{ marginTop: "5vw", textAlign: "center", gap: 2 }}>
                 <Box sx={{ fontSize: "1.8vw", fontWeight: 500 }}>
                   Your Event Was Created Successfully!
                 </Box>
@@ -240,7 +217,6 @@ const AddEvent = () => {
                   sx={{
                     background: "none",
                     color: "#5AA3E0",
-                    fontFamily: "inherit",
                     fontWeight: 900,
                     fontSize: 25,
                     textTransform: "none",
@@ -259,20 +235,12 @@ const AddEvent = () => {
             )}
 
             {activeStep < 4 && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  bottom: "2vw",
-                  left: "2vw",
-                  display: "flex",
-                  gap: "1vw",
-                }}
-              >
-                <Button sx={{fontSize: 20}} onClick={handleBack} disabled={activeStep === 0}>
+              <Box sx={{ position: "absolute", bottom: "2vw", left: "2vw", display: "flex", gap: "1vw" }}>
+                <Button sx={{ fontSize: 20 }} onClick={handleBack} disabled={activeStep === 0}>
                   BACK
                 </Button>
                 <Button
-                sx={{fontSize: 20}}
+                  sx={{ fontSize: 20 }}
                   onClick={() => {
                     handleComplete();
                     if (activeStep === 3) handleSubmit();
@@ -295,7 +263,6 @@ const AddEvent = () => {
         </FormBox>
       </Box>
     </ThemeProvider>
-
   );
 };
 

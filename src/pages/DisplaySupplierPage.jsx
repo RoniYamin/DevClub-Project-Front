@@ -2,35 +2,62 @@ import React, { useEffect, useState, useCallback } from "react";
 import {
   Container,
   Typography,
-  Button,
-  Paper,
+  ThemeProvider,
+  CssBaseline,
   Box,
+  Paper,
+  Button,
   Stack,
-  Grid,
   TextField,
+  Grid,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
+import { createTheme } from "@mui/material/styles";
+import male from "../assets/male.jpg";
 import getSupplier from "../service/getSupplier";
-import updateSupplier from "../service/updateSupplier";
 import getReviewsBySupplierId from "../service/getReviewsBySupplierId";
+import updateSupplier from "../service/updateSupplier";
 import { addReview, deleteReview } from "../service/reviewService";
-import { useAuth } from "../context/AuthContext"; 
+import { useAuth } from "../context/AuthContext";
+
+// If these components exist, great. If not, fall back to internal layout
+import SupplierHeader from "../components/DisplaySupplier/SupplierHeader";
+import SupplierDetails from "../components/DisplaySupplier/SupplierDetails";
+import SupplierDetailsEditMode from "../components/DisplaySupplier/SupplierDetailsEditMode";
+import ReviewsSection from "../components/DisplaySupplier/ReviewsSection";
+
+const poppinsTheme = createTheme({
+  typography: {
+    fontFamily: `'Poppins', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
+  },
+  components: {
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+        },
+      },
+    },
+  },
+});
 
 const DisplaySupplierPage = () => {
   const { supplierId } = useParams();
   const [supplier, setSupplier] = useState(null);
+  const [originalSupplier, setOriginalSupplier] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [isEditMode, setIsEditMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [newReview, setNewReview] = useState({ rank: "", description: "" });
-  const { currentUser } = useAuth(); 
+
+  const { currentUser } = useAuth();
 
   useEffect(() => {
     const fetchSupplier = async () => {
       try {
         const res = await getSupplier(supplierId);
-        console.log("supplier response:", res.data);
         setSupplier(res.data.supplier);
+        setOriginalSupplier(res.data.supplier);
       } catch (err) {
         console.error("Failed to load supplier", err);
       }
@@ -39,7 +66,6 @@ const DisplaySupplierPage = () => {
     const fetchReviews = async () => {
       try {
         const res = await getReviewsBySupplierId(supplierId);
-        console.log("Review response:", res.data);
         setReviews(res.data.reviews);
       } catch (err) {
         console.error("Failed to load reviews", err);
@@ -49,47 +75,6 @@ const DisplaySupplierPage = () => {
     fetchSupplier();
     fetchReviews();
   }, [supplierId]);
-
-  const handleAddReview = async () => {
-    if (!currentUser) return;
-
-    try {
-      const idToken = await currentUser.getIdToken();
-
-      const reviewToSend = {
-        ...newReview,
-        user: currentUser.uid,
-        supplier: supplierId,
-      };
-
-      await addReview(supplierId, reviewToSend, idToken);
-
-      alert("Review added!");
-      setNewReview({ rank: "", description: "" });
-
-      const res = await getReviewsBySupplierId(supplierId);
-      setReviews(res.data.reviews);
-    } catch (err) {
-      console.error("Failed to add review", err);
-      alert("Add review failed.");
-    }
-  };
-
- const handleDeleteReview = async (reviewId) => {
-  if (!currentUser) {
-    console.error("No currentUser!");
-    return;
-  }
-  try {
-    const idToken = await currentUser.getIdToken();
-    await deleteReview(reviewId, idToken);
-    alert("Review deleted.");
-    setReviews(prev => prev.filter(r => r._id !== reviewId));
-  } catch (err) {
-    console.error("Failed to delete review", err);
-    alert("Delete review failed.");
-  }
-};
 
   const handleChange = useCallback(
     (field, value) => {
@@ -101,6 +86,11 @@ const DisplaySupplierPage = () => {
     },
     [isEditMode]
   );
+
+  const handleCancelEdit = () => {
+    setSupplier(originalSupplier);
+    setIsEditMode(false);
+  };
 
   const handleSave = async () => {
     if (!supplier) return;
@@ -118,183 +108,82 @@ const DisplaySupplierPage = () => {
     }
   };
 
+  const handleAddReview = async () => {
+    if (!currentUser) return;
+    try {
+      const idToken = await currentUser.getIdToken();
+      const reviewToSend = {
+        ...newReview,
+        user: currentUser.uid,
+        supplier: supplierId,
+      };
+      await addReview(supplierId, reviewToSend, idToken);
+      alert("Review added!");
+      setNewReview({ rank: "", description: "" });
+
+      const res = await getReviewsBySupplierId(supplierId);
+      setReviews(res.data.reviews);
+    } catch (err) {
+      console.error("Failed to add review", err);
+      alert("Add review failed.");
+    }
+  };
+
+  const handleDeleteReview = async (reviewId) => {
+    if (!currentUser) return;
+    try {
+      const idToken = await currentUser.getIdToken();
+      await deleteReview(reviewId, idToken);
+      alert("Review deleted.");
+      setReviews((prev) => prev.filter((r) => r._id !== reviewId));
+    } catch (err) {
+      console.error("Failed to delete review", err);
+      alert("Delete review failed.");
+    }
+  };
+
   if (!supplier) return <Typography>Loading...</Typography>;
 
   return (
-    <Container maxWidth="md" sx={{ mt: 10, mb: 4 }}>
-      <Paper elevation={6} sx={{ p: 4 }}>
-          <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="center"
-          mb={4}
-        >
-          <Typography variant="h4" fontWeight="bold" color="#5AA3E0">
-            Supplier Details
-          </Typography>
-          {currentUser && supplier.host === currentUser.uid && (
-            <Button
-              variant={isEditMode ? "outlined" : "contained"}
-              color={isEditMode ? "secondary" : "primary"}
-              onClick={() => setIsEditMode((prev) => !prev)}
-            >
-              {isEditMode ? "Cancel" : "Edit"}
-            </Button>
-          )}
-        </Stack>
+    <ThemeProvider theme={poppinsTheme}>
+      <CssBaseline />
+      <Container sx={{ pt: 15, mb: 4, pb: 10 }}>
+        <SupplierHeader
+          isEditMode={isEditMode}
+          setIsEditMode={setIsEditMode}
+          onCancel={handleCancelEdit}
+        />
 
-        <Box textAlign="center" mb={4}>
-          <img
-            src={supplier.image}
-            alt={supplier.name}
-            style={{ width: "200px", borderRadius: "8px" }}
-            onError={(e) => (e.target.style.display = "none")}
-          />
-        </Box>
+        <SupplierDetails
+          supplier={supplier}
+          setSupplier={setSupplier}
+          isEditMode={isEditMode}
+          handleChange={handleChange}
+          male={male}
+        />
 
-        <Grid container spacing={2}>
-          <Grid item xs={12}>
-            {isEditMode ? (
-              <TextField
-                label="Name"
-                value={supplier.name}
-                onChange={(e) => handleChange("name", e.target.value)}
-                fullWidth
-              />
-            ) : (
-              <Typography variant="h6">Name: {supplier.name}</Typography>
-            )}
-          </Grid>
+        <SupplierDetailsEditMode
+          isEditMode={isEditMode}
+          isSaving={isSaving}
+          supplierId={supplierId}
+          supplier={supplier}
+          setIsSaving={setIsSaving}
+          setIsEditMode={setIsEditMode}
+          handleSave={handleSave}
+        />
 
-          <Grid item xs={12}>
-            <Typography variant="h6">Type: {supplier.supplierType}</Typography>
-          </Grid>
-
-          <Grid item xs={12}>
-            {isEditMode ? (
-              <TextField
-                label="Description"
-                value={supplier.description}
-                onChange={(e) => handleChange("description", e.target.value)}
-                fullWidth
-                multiline
-              />
-            ) : (
-              <Typography>Description: {supplier.description}</Typography>
-            )}
-          </Grid>
-
-          <Grid item xs={12}>
-            <Typography>Rank: {supplier.rank}</Typography>
-          </Grid>
-        </Grid>
-
-       {currentUser && supplier.host === currentUser.uid && isEditMode && (
-         <Box mt={4} textAlign="center">
-           <Button
-             variant="contained"
-             color="primary"
-             onClick={handleSave}
-             disabled={isSaving}
-           >
-             {isSaving ? "Saving..." : "Save Changes"}
-           </Button>
-         </Box>
-       )}
-
-
-        <Box mt={6}>
-          <Typography variant="h5" mb={2}>
-            Reviews
-          </Typography>
-
-          {reviews.length === 0 ? (
-            <Typography>No reviews yet.</Typography>
-          ) : (
-            reviews.map((review) => (
-              <Paper
-                key={review._id}
-                sx={{
-                  p: 2,
-                  mb: 2,
-                  borderRadius: 2,
-                  backgroundColor: "#f5f5f5",
-                  boxShadow: 3,
-                }}
-              >
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                >
-                  <Box>
-                    <Typography variant="subtitle1" fontWeight="bold">
-                      Rank: {review.rank}
-                    </Typography>
-                    <Typography>{review.description}</Typography>
-                  </Box>
-
-                  {currentUser && supplier.host === currentUser.uid && (
-                    <Button
-                      variant="outlined"
-                      color="error"
-                      size="small"
-                      onClick={() => handleDeleteReview(review._id)}
-                    >
-                      remove
-                    </Button>
-                  )}
-                </Stack>
-              </Paper>
-            ))
-          )}
-
-          {currentUser && (
-            <Box mt={4}>
-              <Typography variant="h6" mb={1}>
-                Add a comment
-              </Typography>
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={4}>
-                  <TextField
-                    label="Rank"
-                    value={newReview.rank}
-                    onChange={(e) =>
-                      setNewReview({ ...newReview, rank: e.target.value })
-                    }
-                    fullWidth
-                  />
-                </Grid>
-                <Grid item xs={12} sm={8}>
-                  <TextField
-                    label="Description"
-                    value={newReview.description}
-                    onChange={(e) =>
-                      setNewReview({
-                        ...newReview,
-                        description: e.target.value,
-                      })
-                    }
-                    fullWidth
-                    multiline
-                  />
-                </Grid>
-              </Grid>
-              <Box mt={2} textAlign="right">
-                <Button
-                  variant="contained"
-                  color="primary"
-                  onClick={handleAddReview}
-                  disabled={!newReview.rank || !newReview.description}
-                >
-                  Add a comment
-                </Button>
-              </Box>
-            </Box>
-          )}
-        </Box>
-      </Paper>
-    </Container>
+        <ReviewsSection
+          reviews={reviews}
+          setReviews={setReviews}
+          newReview={newReview}
+          setNewReview={setNewReview}
+          supplierName={supplier.name}
+          supplierId={supplierId}
+          handleAddReview={handleAddReview}
+          handleDeleteReview={handleDeleteReview}
+        />
+      </Container>
+    </ThemeProvider>
   );
 };
 

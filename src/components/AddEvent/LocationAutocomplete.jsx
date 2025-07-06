@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
-import { TextField } from "@mui/material";
-import { loadGoogleMapsApi } from "../../utils/loadGoogleMapsApi.js";
 import { StyledTextField } from "../../Style/AddEvent";
+import { loadGoogleMapsApi } from "../../utils/loadGoogleMapsApi.js";
 
-const LocationAutocomplete = (props) => {
+const LocationAutocomplete = ({
+  location,
+  setLocation,
+  error,
+  helperText,
+  sx,
+  setValidLocation,
+}) => {
   const inputRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -13,14 +19,17 @@ const LocationAutocomplete = (props) => {
         const google = await loadGoogleMapsApi();
         const autocomplete = new google.maps.places.Autocomplete(
           inputRef.current,
-          {
-            types: ["geocode"],
-          }
+          { types: ["geocode"] }
         );
 
         autocomplete.addListener("place_changed", () => {
           const place = autocomplete.getPlace();
-          props.setLocation(place.formatted_address || "");
+          if (place.formatted_address) {
+            setLocation(place.formatted_address);
+            setValidLocation && setValidLocation(place.formatted_address);
+          } else {
+            setValidLocation && setValidLocation("");
+          }
         });
 
         setLoaded(true);
@@ -30,18 +39,25 @@ const LocationAutocomplete = (props) => {
     };
 
     initAutocomplete();
-  }, []);
+  }, [setLocation, setValidLocation]);
+
+  const onChange = (e) => {
+    setLocation(e.target.value);
+    // Invalidate valid location until a place is selected from suggestions
+    setValidLocation && setValidLocation("");
+  };
 
   return (
     <StyledTextField
       label="Location"
       inputRef={inputRef}
-      value={props.location}
-      onChange={(e) => props.setLocation(e.target.value)}
+      value={location}
+      onChange={onChange}
       fullWidth
       disabled={!loaded}
-      error={props.error}
-      helperText={props.helperText}
+      error={error}
+      helperText={helperText}
+      sx={sx}
     />
   );
 };

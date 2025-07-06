@@ -1,5 +1,7 @@
-import React from "react";
-import { Box, Button, Stack } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
+import party from "../../assets/party.jpg"
+
 
 const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
   const handleFileChange = (e) => {
@@ -14,43 +16,55 @@ const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
   };
 
   return (
-    <Box mb={5} textAlign="center">
-      {isEditMode ? (
-        <Stack direction="column" alignItems="center" spacing={2}>
-          <Box
-            component="img"
-            src={currentImage}
-            alt="Invitation"
-            sx={{
-              width: "100%",
-              maxHeight: 400,
-              borderRadius: 12,
-              objectFit: "contain",
-            }}
-          />
-          <Button variant="contained" component="label">
-            Upload Image
-            <input
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={handleFileChange}
-            />
-          </Button>
-        </Stack>
-      ) : (
-        <Box
-          component="img"
-          src={currentImage}
-          alt="Invitation"
+    <Box
+      sx={{
+        position: "relative",
+        width: 600,
+        height: 330,
+        maxWidth: "100%",
+        borderRadius: 3,
+        overflow: "hidden",
+      }}
+    >
+      <Box
+        component="img"
+        src={currentImage || party}
+        alt="Invitation"
+        sx={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          display: "block",
+        }}
+        onError={(e) => (e.target.style.display = "none")}
+      />
+
+      {isEditMode && (
+        <Button
+          variant="contained"
+          component="label"
           sx={{
-            width: "100%",
-            maxHeight: 200,
-            borderRadius: 12,
-            objectFit: "contain",
+            position: "absolute",
+            bottom: 0,
+            right: 0,
+            width: 48,
+            height: 48,
+            minWidth: 0,
+            padding: 0,
+            borderRadius: "12px 0 0 0",
+            bgcolor: "#5AA3E0",
+            color: "white",
+            ":hover": { bgcolor: "#4896d8" },
           }}
-          onError={(e) => (e.target.style.display = "none")}
-        />
+        >
+          <UploadFileIcon />
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={handleFileChange}
+          />
+        </Button>
       )}
     </Box>
   );

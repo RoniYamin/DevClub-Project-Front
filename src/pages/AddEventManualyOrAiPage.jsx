@@ -15,7 +15,7 @@ const AddEventManualyOrAiPage = () => {
   return (
     <Fade in={visible} timeout={600}>
       <Box>
-        <Title marginTop={20} fontSize={35}>
+        <Title paddingTop={20} fontSize={35}>
           Create New Event
         </Title>
         <Typography
@@ -32,7 +32,7 @@ const AddEventManualyOrAiPage = () => {
         </Typography>
 
         <Stack gap={3} display="flex" flexDirection="row" marginTop={1}>
-          <StyledButton onClick={() => navigate("/eventAssistant")}>
+          <StyledButton onClick={() => navigate("/eventAssistant")} >
             Create Using AI
           </StyledButton>
           <StyledButton onClick={() => navigate("/createEvent")}>

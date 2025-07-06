@@ -1,7 +1,7 @@
 // src/components/MainNavigation/MainNavigation.jsx
 
 import * as React from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -28,6 +28,7 @@ export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentUser } = useAuth();
 
   const handleOpenNavMenu = (event) => setAnchorElNav(event.currentTarget);
@@ -67,8 +68,8 @@ export default function MainNavigation() {
               <IconButton onClick={() => navigate("/")} sx={{ p: 0 }}>
                 <HomeIcon
                   sx={{
-                    color: "white",
                     fontSize: 30,
+                    color: location.pathname === "/" ? "#1565c0" : "white",
                     "&:hover": { color: "#1565c0" },
                   }}
                 />
@@ -82,11 +83,9 @@ export default function MainNavigation() {
               size="large"
               aria-label="open nav menu"
               onClick={handleOpenNavMenu}
-              color="white"
+              color="inherit"
             >
-              <MenuIcon
-                sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
-              />
+              <MenuIcon sx={{ color: "white", "&:hover": { color: "#1565c0" } }} />
             </IconButton>
             <Menu
               id="menu-appbar"
@@ -99,16 +98,17 @@ export default function MainNavigation() {
               sx={{ display: { xs: "block", md: "none" } }}
             >
               {pages.map((page) => (
-                <MenuItem
-                  key={page.label}
-                  onClick={() => handleNavigate(page.path)}
-                >
-                  <Typography textAlign="center">{page.label}</Typography>
+                <MenuItem key={page.label} onClick={() => handleNavigate(page.path)}>
+                  <Typography fontFamily="Poppins" textAlign="center">
+                    {page.label}
+                  </Typography>
                 </MenuItem>
               ))}
               {currentUser && (
                 <MenuItem onClick={() => handleNavigate("/my-events")}>
-                  <Typography textAlign="center">My Events</Typography>
+                  <Typography fontFamily="Poppins" textAlign="center">
+                    My Events
+                  </Typography>
                 </MenuItem>
               )}
             </Menu>
@@ -116,39 +116,41 @@ export default function MainNavigation() {
 
           {/* Desktop Nav Buttons */}
           <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
-            {pages.map((page) => (
-              <Button
-                key={page.label}
-                onClick={() => handleNavigate(page.path)}
-                sx={{
-                  my: 2,
-                  color: "white",
-                  display: "block",
-                  fontFamily: "Poppins",
-                  fontWeight: "700",
-                  textTransform: "none",
-                  fontSize: "1.5rem",
-                  margin: 1.3,
-                  "&:hover": { color: "#1565c0" },
-                }}
-              >
-                {page.label}
-              </Button>
-            ))}
-
+            {pages.map((page) => {
+              const isActive = location.pathname === page.path;
+              return (
+                <Button
+                  key={page.label}
+                  onClick={() => handleNavigate(page.path)}
+                  sx={{
+                    my: 2,
+                    fontFamily: "Poppins",
+                    fontWeight: 700,
+                    textTransform: "none",
+                    fontSize: "1.5rem",
+                    margin: 1.3,
+                    color: isActive ? "#1565c0" : "white",
+                    borderRadius: 0,
+                    "&:hover": { color: "#1565c0" },
+                  }}
+                >
+                  {page.label}
+                </Button>
+              );
+            })}
             {currentUser && (
               <Button
                 component={Link}
                 to="/my-events"
                 sx={{
                   my: 2,
-                  color: "white",
-                  display: "block",
                   fontFamily: "Poppins",
-                  fontWeight: "700",
+                  fontWeight: 700,
                   textTransform: "none",
                   fontSize: "1.5rem",
                   margin: 1.3,
+                  color: location.pathname === "/my-events" ? "#1565c0" : "white",
+                  borderRadius: 0,
                   "&:hover": { color: "#1565c0" },
                 }}
               >
@@ -161,9 +163,7 @@ export default function MainNavigation() {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="User menu">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <PersonIcon
-                  sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
-                />
+                <PersonIcon sx={{ color: "white", "&:hover": { color: "#1565c0" } }} />
               </IconButton>
             </Tooltip>
             <Menu
@@ -179,12 +179,14 @@ export default function MainNavigation() {
               {currentUser ? (
                 <>
                   <MenuItem disabled>
-                    <Typography textAlign="center">
+                    <Typography fontFamily="Poppins" textAlign="center">
                       {currentUser.email}
                     </Typography>
                   </MenuItem>
                   <MenuItem onClick={handleLogout}>
-                    <Typography textAlign="center">Logout</Typography>
+                    <Typography fontFamily="Poppins" textAlign="center">
+                      Logout
+                    </Typography>
                   </MenuItem>
                 </>
               ) : (
@@ -195,7 +197,9 @@ export default function MainNavigation() {
                       navigate("/login");
                     }}
                   >
-                    <Typography textAlign="center">Login</Typography>
+                    <Typography fontFamily="Poppins" textAlign="center">
+                      Login
+                    </Typography>
                   </MenuItem>
                   <MenuItem
                     onClick={() => {
@@ -203,7 +207,9 @@ export default function MainNavigation() {
                       navigate("/register");
                     }}
                   >
-                    <Typography textAlign="center">Register</Typography>
+                    <Typography fontFamily="Poppins" textAlign="center">
+                      Register
+                    </Typography>
                   </MenuItem>
                 </>
               )}

@@ -1,6 +1,16 @@
 import React from "react";
-import { Box, TextField, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { StyledTextField } from "../../Style/AddEvent";
+
+const textStyle = {
+  fontFamily: "Poppins",
+  fontSize: {
+    xs: "0.95rem",
+    sm: "1.05rem",
+    md: "1.2rem",
+  },
+  color: "#4A4A4A",
+};
 
 const EditableField = ({
   label,
@@ -21,7 +31,7 @@ const EditableField = ({
         onChange={(e) => onChange(fieldName, e.target.value)}
         multiline={multiline}
         rows={multiline ? 4 : undefined}
-        sx={{ mb: 2 }}
+        sx={{ ...textStyle, mb: 2, maxWidth: 500 }}
         variant="outlined"
         size="small"
         inputProps={{ "aria-label": label }}
@@ -29,12 +39,23 @@ const EditableField = ({
     );
   }
   return (
-    <Box sx={{ mb: 2 }}>
-      <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
-        {label}
-      </Typography>
-      <Typography variant="body1" color="text.primary" fontWeight={500}>
-        {value || "-"}
+    <Box
+      sx={{
+        mb: 2,
+        maxWidth: "100%",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+      }}
+    >
+      <Typography
+        sx={{
+          ...textStyle,
+          whiteSpace: "normal",
+          wordBreak: "break-word",
+          maxWidth: "100%",
+        }}
+      >
+        {value || ""}
       </Typography>
     </Box>
   );

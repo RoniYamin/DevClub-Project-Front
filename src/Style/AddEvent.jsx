@@ -27,9 +27,6 @@ export const StyledTextField = styled(TextField)(({ theme }) => ({
   width:'32vw',
   '& .MuiOutlinedInput-root': {
     borderRadius: 12,
-    '& fieldset': {
-      // borderColor: '#5AA3E0',
-    },
     '&:hover fieldset': {
       borderColor: '#1565c0', 
     },
@@ -48,6 +45,12 @@ export const StyledTextField = styled(TextField)(({ theme }) => ({
   },
   '& input::placeholder': {
     fontFamily: 'Poppins',
+  },
+   "& label": {
+    fontFamily: "Poppins",
+  },
+  "& .MuiInputBase-input": {
+    fontFamily: "Poppins",
   },
 }));
 

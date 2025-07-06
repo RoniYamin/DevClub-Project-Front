@@ -1,21 +1,47 @@
-import * as React from "react";
-import { Card, CardHeader, CardMedia, Typography } from "@mui/material";
+import React from "react";
+import {
+  Card,
+  CardHeader,
+  CardMedia,
+  Typography,
+  Button,
+  Box,
+} from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import party from "../../assets/party.jpg";
+import { useAuth } from "../../context/AuthContext";
+import { joinEvent } from "../../service/joinEvent";
 
 const EventCard = ({ _id, title, date, invitationPicture }) => {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
+
+  const handleJoin = async (e) => {
+    e.stopPropagation();
+    try {
+      await joinEvent(_id, currentUser.uid, currentUser.email);
+      alert("Joined the event successfully!");
+    } catch (err) {
+      if (err.response && err.response.status === 409) {
+        alert("You are already registered for this event!");
+      } else {
+        alert("Failed to join the event.");
+      }
+    }
+  };
 
   return (
     <Card
       sx={{
         width: {
+
           xs: "90vw",
           sm: "40vw",
           md: "30vw",
           lg: "22vw",
           xl: "18vw",
+
         },
         maxWidth: 550,
         minWidth: 250,
@@ -70,6 +96,18 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
           },
         }}
       />
+
+      {currentUser && (
+        <Box textAlign="center" mb={2}>
+          <Button
+            variant="contained"
+            onClick={handleJoin}
+            sx={{ borderRadius: 10 }}
+          >
+            Join Event
+          </Button>
+        </Box>
+      )}
     </Card>
   );
 };

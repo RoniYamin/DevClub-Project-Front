@@ -1,31 +1,75 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useParams } from "react-router-dom";
+import {
+  Container,
+  Box,
+  CircularProgress,
+  Fade,
+  Typography,
+  Stack,
+  Button,
+} from "@mui/material";
+import dayjs from "dayjs";
+
 import party from "../assets/party.jpg";
 
-import { Container, Box, CircularProgress, Fade } from "@mui/material";
+import getEvent from "../service/getEvent";
+import updateEvent from "../service/updateEvent";
+import { joinEvent } from "../service/joinEvent.js";
 
-import { invitationImageStyle } from "../Style/displayEvent/displayEvent";
+import {
+  invitationImageStyle,
+  paperStyle,
+  editCancelButtonStyle,
+} from "../Style/displayEvent/displayEvent";
+
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
-import ImageUploader from "../components/DisplayEventPage/ImageUploader";
 import EventDescription from "../components/DisplayEventPage/EventDescription";
+import ImageUploader from "../components/DisplayEventPage/ImageUploader";
 import TitleAndButtons from "../components/DisplayEventPage/TitleAndButtons";
 
 import {
-  useFetchEvent,
   useHandleChange,
   handleSaveEvent,
 } from "../components/DisplayEventPage/functions.js";
-import {validateEvent} from "../components/DisplayEventPage/validations.js";
+import { validateEvent } from "../components/DisplayEventPage/validations.js";
+
+import { useAuth } from "../context/AuthContext.jsx";
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();
+  const { currentUser } = useAuth();
+
   const [event, setEvent] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [validLocation, setValidLocation] = useState("");
   const [errors, setErrors] = useState({});
 
-  useFetchEvent(eventId, setEvent);
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchEvent = async () => {
+      try {
+        const res = await getEvent(eventId);
+        if (isMounted) {
+          setEvent({
+            ...res.data,
+            date: dayjs(res.data.date),
+          });
+        }
+      } catch (err) {
+        console.error("Failed to load event", err);
+      }
+    };
+
+    fetchEvent();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [eventId]);
+
   const handleChange = useHandleChange(isEditMode, setEvent);
 
   const imageUrl =
@@ -45,6 +89,8 @@ const DisplayEventPage = () => {
       </Box>
     );
   }
+
+  const isOwner = currentUser && event.host === currentUser.uid;
 
   return (
     <Fade in={!!event} timeout={500}>
@@ -89,8 +135,6 @@ const DisplayEventPage = () => {
                 currentImage={event.invitationPicture}
                 onImageChange={(img) => handleChange("invitationPicture", img)}
                 isEditMode={isEditMode}
-                description={event.description}
-                handleChange={handleChange}
               />
             ) : (
               <Box
@@ -109,6 +153,35 @@ const DisplayEventPage = () => {
             )}
           </Box>
         </Box>
+
+        {currentUser && !isOwner && (
+          <Box mt={5} textAlign="center">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={async () => {
+                try {
+                  await joinEvent(eventId, currentUser.uid, currentUser.email);
+                  alert("You have successfully joined the event!");
+                } catch (err) {
+                  if (err.response && err.response.status === 409) {
+                    alert("You are already registered for this event!");
+                  } else {
+                    alert("Failed to join the event.");
+                  }
+                }
+              }}
+              sx={{
+                fontFamily: "inherit",
+                fontWeight: 900,
+                fontSize: "1.2rem",
+                borderRadius: 12,
+              }}
+            >
+              Join Event
+            </Button>
+          </Box>
+        )}
       </Container>
     </Fade>
   );

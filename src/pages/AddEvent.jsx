@@ -8,7 +8,11 @@ import CreateEventStepper from "../components/AddEvent/CreateEventStepper";
 import EventPrivacyAndType from "../components/AddEvent/EventPrivacyAndType";
 import PickDateLocation from "../components/AddEvent/PickDateLocation";
 import SupplierSelectorContainer from "../components/AddEvent/SupplierSelectorContainer";
-import { useAuth } from "../context/AuthContext";
+
+import { useAuth } from "../context/AuthContext"; 
+
+
+
 
 const poppinsTheme = createTheme({
   typography: {
@@ -72,6 +76,7 @@ const AddEvent = () => {
         return;
       }
 
+
       const token = await currentUser.getIdToken();
 
       const newEvent = {
@@ -89,14 +94,18 @@ const AddEvent = () => {
       };
 
       const response = await axios.post("http://localhost:3000/event", newEvent, {
+
         headers: { Authorization: `Bearer ${token}` },
+
       });
 
       const createdId = response.data?.event?._id || response.data._id;
 
       if (createdId) {
         setEventId(createdId);
+
         setActiveStep(4);
+
       } else {
         console.error("No event ID returned from server");
         alert("Event created but could not navigate to details page");

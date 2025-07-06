@@ -11,6 +11,8 @@ import { useNavigate } from "react-router-dom";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import party from "../../assets/party.jpg";
 import { useAuth } from "../../context/AuthContext";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+
 import { joinEvent } from "../../service/joinEvent";
 
 const EventCard = ({ _id, title, date, invitationPicture }) => {
@@ -35,13 +37,11 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
     <Card
       sx={{
         width: {
-
           xs: "90vw",
           sm: "40vw",
           md: "30vw",
           lg: "22vw",
           xl: "18vw",
-
         },
         maxWidth: 550,
         minWidth: 250,
@@ -98,13 +98,19 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
       />
 
       {currentUser && (
-        <Box textAlign="center" mb={2}>
+        <Box textAlign="center" pb={2} mt={-2}>
           <Button
-            variant="contained"
             onClick={handleJoin}
-            sx={{ borderRadius: 10 }}
+            startIcon={<PersonAddIcon />}
+            sx={{
+              fontFamily: "Poppins",
+              textTransform: "none",
+              color: "#1565c0",
+              boxShadow: "none",
+              background: "none",
+            }}
           >
-            Join Event
+            Join
           </Button>
         </Box>
       )}

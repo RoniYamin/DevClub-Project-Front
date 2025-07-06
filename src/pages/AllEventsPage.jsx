@@ -1,13 +1,18 @@
 import React from "react";
 import Box from "@mui/material/Box";
+
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
+
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 import EventContainer from "../components/AllEventsPage/EventsContainer";
-import { Title, StyledButton } from "../Style/AddEvent";
+import { StyledButton } from "../Style/AddEvent";
+
 const AllEventsPage = () => {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
 
   return (
     <>
@@ -32,7 +37,9 @@ const AllEventsPage = () => {
         <EventContainer />
       </Box>
 
-      <Box
+
+      {currentUser && (
+          <Box
         sx={{
           position: "fixed",
           top: 100,
@@ -48,6 +55,7 @@ const AllEventsPage = () => {
           Create New Event
         </StyledButton>
       </Box>
+      )}
     </>
   );
 };

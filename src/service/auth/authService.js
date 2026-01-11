@@ -1,5 +1,5 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase/firebase.js";
+import { auth } from "../../firebase/firebase.jsx";
 
 export async function login(email, password) {
   try {

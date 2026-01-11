@@ -41,10 +41,6 @@ const InviteToEvent = () => {
     if (eventId) fetchEvent();
   }, [eventId]);
 
-  const handleJoinSubmit = (formData) => {
-    console.log("Joining with:", formData);
-  };
-
   return (
     <Box
       sx={{

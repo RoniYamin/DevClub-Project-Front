@@ -1,35 +1,35 @@
 import { useState } from "react";
-import { register } from "../auth/register.js";
-import { useNavigate } from "react-router-dom";
+import { login } from "../../auth/login.js";
 import { TextField, Button, Box } from "@mui/material";
-import { Title } from "../Style/AddSupplier.jsx";
-import { StyledTextField } from "../Style/AddEvent.jsx";
+import { Title } from "../../Style/AddSupplier.jsx";
+import { useNavigate } from "react-router-dom";
+import { StyledTextField } from "../../Style/AddEvent.jsx";
 
-export default function RegisterForm() {
+export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleRegister = async () => {
+  const handleLogin = async () => {
     try {
-      await register(email, password);
-      alert("ההרשמה הצליחה!");
+      await login(email, password);
+      alert("You've Successfully Logged in !");
       navigate("/");
     } catch (err) {
-      alert("שגיאה: " + err.message);
+      alert("An Error Occured During Logging In : " + err.message);
     }
   };
 
   return (
     <Box
       style={{ paddingTop: "150px" }}
-      sx={{ display: "flex", flexDirection: "column" }}
+      sx={{ display: "flex", flexDirection: "column", alignItems:'center', mb:30}}
     >
       <Title
         color="#5AA3E0"
         sx={{ fontFamily: "inherit", fontWeight: 900, fontSize: 35, mb: 3 }}
       >
-        Register
+        Log In
       </Title>
       <StyledTextField
         label="Email"
@@ -47,9 +47,8 @@ export default function RegisterForm() {
         margin="normal"
       />
       <Button
-        onClick={handleRegister}
+        onClick={handleLogin}
         variant="contained"
-        fullWidth
         sx={{
           fontFamily: "Poppins",
           mt: 3,
@@ -57,13 +56,15 @@ export default function RegisterForm() {
           fontSize: 18,
           backgroundColor: "#5AA3E0",
           boxShadow: "none",
+          width: "32vw",
+
           "&:hover": {
             boxShadow: "none",
             backgroundColor: "#4794D6",
           },
         }}
       >
-        Register
+        Log In
       </Button>
     </Box>
   );

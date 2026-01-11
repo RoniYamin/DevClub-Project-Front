@@ -1,8 +1,5 @@
 import axios from 'axios';
-
-const eventApi = axios.create({
-  baseURL: 'http://localhost:3000',
-});
+import eventApi from './eventApi';
 
 const updateEvent = (eventId, eventData) => {
   return eventApi.put(`/event/${eventId}`, eventData);

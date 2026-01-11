@@ -1,7 +1,6 @@
 import { Box, Button } from "@mui/material";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
-import party from "../../assets/party.jpg"
-
+import party from "../../assets/party.jpg";
 
 const ImageUploader = ({ currentImage, onImageChange, isEditMode }) => {
   const handleFileChange = (e) => {

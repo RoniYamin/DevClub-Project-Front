@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Card,
   CardHeader,
@@ -13,7 +12,7 @@ import party from "../../assets/party.jpg";
 import { useAuth } from "../../context/AuthContext";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 
-import { joinEvent } from "../../service/joinEvent";
+import { joinEvent } from "../../service/event/joinEvent.js";
 
 const EventCard = ({ _id, title, date, invitationPicture }) => {
   const navigate = useNavigate();
@@ -97,7 +96,7 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
         }}
       />
 
-      {currentUser && (
+      {/* {currentUser && (
         <Box textAlign="center" pb={2} mt={-2}>
           <Button
             onClick={handleJoin}
@@ -113,7 +112,7 @@ const EventCard = ({ _id, title, date, invitationPicture }) => {
             Join
           </Button>
         </Box>
-      )}
+      )} */}
     </Card>
   );
 };

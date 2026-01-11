@@ -35,22 +35,22 @@ const SupplierDetailsRight = ({
           onChange={(e) => setSupplierType(e.target.value)}
           label="Supplier Type"
         >
-          <MenuItem value="DJ">DJ</MenuItem>
-          <MenuItem value="Lecturer">Lecturer</MenuItem>
-          <MenuItem value="Alcohol products">Alcohol products</MenuItem>
-          <MenuItem value="Catering">Catering</MenuItem>
-          <MenuItem value="Photographer">Photographer</MenuItem>
-          <MenuItem value="Live Band">Live Band</MenuItem>
-          <MenuItem value="Stand-up Comedian">Stand-up Comedian</MenuItem>
-          <MenuItem value="Dancers">Dancers</MenuItem>
-          <MenuItem value="Private Chef">Private Chef</MenuItem>
-          <MenuItem value="Cocktail Bar">Cocktail Bar</MenuItem>
-          <MenuItem value="Coffee Barista">Coffee Barista</MenuItem>
-          <MenuItem value="Magnet Photos">Magnet Photos</MenuItem>
-          <MenuItem value="Balloon Artist">Balloon Artist</MenuItem>
-          <MenuItem value="Table Styling">Table Styling</MenuItem>
-          <MenuItem value="Security Guard">Alcohol products</MenuItem>
-          <MenuItem value="Cleaning Service">Cleaning Service</MenuItem>
+    <MenuItem value="Photographer">Photographer</MenuItem>
+<MenuItem value="Magnet Photographer">Magnet Photographer</MenuItem>
+<MenuItem value="Catering Service">Catering Service</MenuItem>
+<MenuItem value="DJ">DJ</MenuItem>
+<MenuItem value="Security">Security</MenuItem>
+<MenuItem value="Lighting Setup">Lighting Setup</MenuItem>
+<MenuItem value="Bar Services">Bar Services</MenuItem>
+<MenuItem value="Florist">Florist</MenuItem>
+<MenuItem value="Furniture Rental">Furniture Rental</MenuItem>
+<MenuItem value="Balloon Artist">Balloon Artist</MenuItem>
+<MenuItem value="Live Musicians">Live Musicians</MenuItem>
+<MenuItem value="Private Chef">Private Chef</MenuItem>
+<MenuItem value="Makeup Artist">Makeup Artist</MenuItem>
+<MenuItem value="Transportation Services">Transportation Services</MenuItem>
+<MenuItem value="Graphic Designer">Graphic Designer</MenuItem>
+
         </Select>
         {errors?.supplierType && (
           <FormHelperText>{errors.supplierType}</FormHelperText>

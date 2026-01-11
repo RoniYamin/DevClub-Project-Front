@@ -31,11 +31,15 @@ const steps = [
   "Event Title & Invitation Picture",
   "Event Type And Privacy",
   "Date & Location",
-  "Contact Suppliers"
+  "Contact Suppliers",
 ];
 
-const CreateEventStepper = ({ activeStep, setActiveStep, completed, setCompleted }) => {
-
+const CreateEventStepper = ({
+  activeStep,
+  setActiveStep,
+  completed,
+  setCompleted,
+}) => {
   const handleStep = (step) => () => {
     setActiveStep(step);
   };

@@ -37,13 +37,12 @@ const SupplierCard = ({
   return (
     <Card
       sx={{
-        maxWidth: 550,
-        width: 550,
+        width: 400,
+        maxWidth:400,
         display: "flex",
         flexDirection: "column",
         borderRadius: 5,
         boxShadow: "0.2px 0.2px 20px #ddd",
-        minHeight: 500,
         transition:
           "background-color 0.3s ease, width 0.3s ease, max-width 0.3s ease",
         "&:hover": {
@@ -57,7 +56,8 @@ const SupplierCard = ({
       <CardMedia
         component="img"
         alt={name}
-        height="410"
+        height="270"
+        maxHeight="270"
         image={imageUrl || male}
         sx={{ cursor: "pointer", mb: 2}}
         onClick={(e) => {
@@ -68,7 +68,6 @@ const SupplierCard = ({
       <CardContent
         sx={{
           paddingTop: 0,
-          paddingBottom: 1,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",

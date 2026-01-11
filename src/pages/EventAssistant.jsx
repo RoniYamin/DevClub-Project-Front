@@ -81,28 +81,42 @@ const EventAssistant = () => {
 
   return (
     <Container maxWidth="sm" sx={{ mt: 5 }}>
-      <Typography variant="h4" gutterBottom>
+      <Typography variant="h4" gutterBottom sx={{ fontFamily: "Poppins" }}>
         Event Assistant
       </Typography>
 
       <FormControl fullWidth sx={{ mt: 2 }}>
-        <InputLabel id="services-label">Select Services</InputLabel>
+        <InputLabel id="services-label" sx={{ fontFamily: "Poppins" }}>
+          Select Services
+        </InputLabel>
         <Select
           labelId="services-label"
           multiple
           value={selectedServices}
           onChange={handleServiceChange}
-          input={<OutlinedInput label="Select Services" />}
+          input={
+            <OutlinedInput
+              label="Select Services"
+              sx={{
+                "& .MuiOutlinedInput-notchedOutline": { borderRadius: "12px" },
+                fontFamily: "Poppins",
+              }}
+            />
+          }
           renderValue={(selected) => (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
               {selected.map((value) => (
-                <Chip key={value} label={value} />
+                <Chip
+                  key={value}
+                  label={value}
+                  sx={{ fontFamily: "Poppins", borderRadius: "12px" }}
+                />
               ))}
             </Box>
           )}
         >
           {servicesOptions.map((name) => (
-            <MenuItem key={name} value={name}>
+            <MenuItem key={name} value={name} sx={{ fontFamily: "Poppins" }}>
               {name}
             </MenuItem>
           ))}
@@ -116,14 +130,36 @@ const EventAssistant = () => {
         value={budget}
         onChange={(e) => setBudget(e.target.value)}
         sx={{ mt: 3 }}
-        inputProps={{ min: 0 }}
+        inputProps={{
+          min: 0,
+          style: { fontFamily: "Poppins" },
+        }}
+        InputProps={{
+          sx: {
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderRadius: "12px",
+            },
+            fontFamily: "Poppins",
+          },
+        }}
       />
 
       <Button
+        fullWidth
         variant="contained"
-        color="primary"
         onClick={handleSubmit}
-        sx={{ mt: 3 }}
+        sx={{
+          fontFamily: "Poppins",
+          mt: 3,
+          borderRadius: "12px",
+          fontSize: 18,
+          backgroundColor: "#5AA3E0",
+          boxShadow: "none",
+          "&:hover": {
+            boxShadow: "none",
+            backgroundColor: "#4794D6",
+          },
+        }}
         disabled={loading || !budget || selectedServices.length === 0}
       >
         {loading ? (
@@ -134,26 +170,57 @@ const EventAssistant = () => {
       </Button>
 
       {aiResponse && (
-        <Paper elevation={3} sx={{ mt: 4, p: 3 }}>
-          <Typography variant="h6" gutterBottom>
+        <Paper
+          elevation={0}
+          fullWidth
+          sx={{ mt: 4, fontFamily: "Poppins", boxShadow: "none", textAlign: 'left' }}
+        >
+          <Typography variant="h6" sx={{ fontFamily: "Poppins" }} gutterBottom>
             {aiResponse.message}
           </Typography>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              fontFamily: "Poppins",
+            }}
+          >
             {aiResponse.recommendations.map((rec, idx) => (
-              <Card key={idx} variant="outlined">
+              <Card
+                key={idx}
+                variant="outlined"
+                sx={{ borderRadius: "12px", boxShadow: "none" }}
+              >
                 <CardContent>
-                  <Typography variant="h6" color="primary">
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      fontFamily: "Poppins",
+                      color: "#5AA3E0",
+                      fontWeight: 800,
+                    }}
+                  >
                     {rec.supplierType}
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ mt: 1 }}>
-                    <strong>Name:</strong> {rec.name}
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ mt: 1, fontFamily: "Poppins" }}
+                  >
+                    <strong style={{ color: "#5AA3E0" }}>Name:</strong> {rec.name}
                   </Typography>
-                  <Typography variant="subtitle2" sx={{ mt: 1 }}>
-                    <strong>Description:</strong> {rec.description}
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ mt: 1, fontFamily: "Poppins" }}
+                  >
+                    <strong  style={{ color: "#5AA3E0" }}>Description:</strong> {rec.description}
                   </Typography>
-                  <Typography variant="subtitle2" sx={{ mt: 1 }}>
-                    <strong>Price Range:</strong> {rec.priceRange}
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ mt: 1, fontFamily: "Poppins" }}
+                  >
+                    <strong style={{ color: "#5AA3E0" }}>Price Range:</strong> {rec.priceRange}
                   </Typography>
                 </CardContent>
               </Card>

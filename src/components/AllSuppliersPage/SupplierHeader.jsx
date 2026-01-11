@@ -12,33 +12,33 @@ const SupplierHeader = () => {
   const [hasSupplier, setHasSupplier] = useState(false);
 
   useEffect(() => {
-    const checkSupplier = async () => {
-      if (!currentUser) return; // מונע בקשה מיותרת
+  const checkSupplier = async () => {
+    if (!currentUser) return;
 
-      try {
-        const idToken = await currentUser.getIdToken();
-        const response = await axios.get(
-          `http://localhost:3000/supplier/mine`,
-          { headers: { Authorization: `Bearer ${idToken}` } }
-        );
+    try {
+      const idToken = await currentUser.getIdToken();
+      const response = await axios.get(
+        `http://localhost:3000/supplier/my`, 
+        { headers: { Authorization: `Bearer ${idToken}` } }
+      );
 
-        setHasSupplier(!!response.data.supplier);
-      } catch (err) {
-        if (err.response?.status === 404) {
-          setHasSupplier(false);
-        } else if (err.response?.status === 401) {
-          console.warn("Unauthorized - resetting supplier status");
-          setHasSupplier(false);
-        } else {
-          console.error("Failed to check user supplier:", err);
-          // אפשר לשים כאן setHasSupplier(true) כדי להסתיר את הכפתור במקרה של שגיאה לא צפויה
-          setHasSupplier(true);
-        }
+      setHasSupplier(!!response.data.supplier);
+    } catch (err) {
+      if (err.response?.status === 404) {
+        setHasSupplier(false);
+      } else if (err.response?.status === 401) {
+        console.warn("Unauthorized - resetting supplier status");
+        setHasSupplier(false);
+      } else {
+        console.error("Failed to check user supplier:", err);
+        setHasSupplier(false);
       }
-    };
+    }
+  };
 
-    checkSupplier();
-  }, [currentUser]);
+  checkSupplier();
+}, [currentUser]);
+
 
   const handleClick = () => {
     navigate("/addSupplier");

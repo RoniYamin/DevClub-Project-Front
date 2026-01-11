@@ -1,35 +1,35 @@
 import { useState } from "react";
-import { login } from "../auth/login.js";
-import { TextField, Button, Box } from "@mui/material";
-import { Title } from "../Style/AddSupplier.jsx";
+import { register } from "../../auth/register.js";
 import { useNavigate } from "react-router-dom";
-import { StyledTextField } from "../Style/AddEvent.jsx";
+import { TextField, Button, Box } from "@mui/material";
+import { Title } from "../../Style/AddSupplier.jsx";
+import { StyledTextField } from "../../Style/AddEvent.jsx";
 
-export default function LoginForm() {
+export default function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
+  const handleRegister = async () => {
     try {
-      await login(email, password);
-      alert("התחברת בהצלחה!");
+      await register(email, password);
+      alert(" Registerition was completed successfully!");
       navigate("/");
     } catch (err) {
-      alert("שגיאה בהתחברות: " + err.message);
+      alert("ERROR: " + err.message);
     }
   };
 
   return (
     <Box
-      style={{ paddingTop: "150px" }}
-      sx={{ display: "flex", flexDirection: "column" }}
+      style={{ paddingTop: "150px", }}
+      sx={{ display: "flex", flexDirection: "column" , alignItems:'center', mb: 30}}
     >
       <Title
         color="#5AA3E0"
         sx={{ fontFamily: "inherit", fontWeight: 900, fontSize: 35, mb: 3 }}
       >
-        Log In
+        Register
       </Title>
       <StyledTextField
         label="Email"
@@ -47,24 +47,23 @@ export default function LoginForm() {
         margin="normal"
       />
       <Button
-        onClick={handleLogin}
+        onClick={handleRegister}
         variant="contained"
-        fullWidth
         sx={{
           fontFamily: "Poppins",
           mt: 3,
           borderRadius: "12px",
           fontSize: 18,
+          width: '32vw',
           backgroundColor: "#5AA3E0",
           boxShadow: "none",
-
           "&:hover": {
             boxShadow: "none",
             backgroundColor: "#4794D6",
           },
         }}
       >
-        Log In
+        Register
       </Button>
     </Box>
   );

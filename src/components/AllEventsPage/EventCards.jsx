@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import EventCard from "../Event/EventCard.jsx";
 import EventContainer from "./common.styles.jsx";
 import axios from "axios";
 import BasicPagination from "./Pagination.jsx";
 
-const CARDS_PER_PAGE = 6;
+const CARDS_PER_PAGE = 8;
 
 const EventCards = () => {
   const [events, setEvents] = useState([]);

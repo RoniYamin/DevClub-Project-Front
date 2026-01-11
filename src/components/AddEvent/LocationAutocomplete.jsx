@@ -43,7 +43,6 @@ const LocationAutocomplete = ({
 
   const onChange = (e) => {
     setLocation(e.target.value);
-    // Invalidate valid location until a place is selected from suggestions
     setValidLocation && setValidLocation("");
   };
 

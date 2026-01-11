@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import getSupplier from "../../service/getSupplier";
-import getReviewsBySupplierId from "../../service/getReviewsBySupplierId";
+import getSupplier from "../../service/supplier/getSupplier";
+import getReviewsBySupplierId from "../../service/supplier/reviews/getReviewsBySupplierId";
 
 const useSupplierData = ({ supplierId, setSupplier, setReviews }) => {
   useEffect(() => {

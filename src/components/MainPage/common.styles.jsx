@@ -10,7 +10,7 @@ const EventContainer = styled(Box)(({ theme }) => ({
 
   alignItems: "flex-start",
   width: "100%",
-  padding: theme.spacing(2),
+  paddingTop: '30px'
 }));
 
 

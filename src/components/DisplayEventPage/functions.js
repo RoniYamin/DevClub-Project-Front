@@ -1,7 +1,7 @@
 import { useEffect, useCallback } from "react";
 import dayjs from "dayjs";
-import getEvent from "../../service/getEvent";
-import updateEvent from "../../service/updateEvent";
+import getEvent from "../../service/event/getEvent.jsx";
+import updateEvent from "../../service/event/updateEvent.jsx";
 import { validateEvent } from "../DisplayEventPage/validations.js";
 import axios from "axios";
 

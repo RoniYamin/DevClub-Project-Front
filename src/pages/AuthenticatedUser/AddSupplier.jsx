@@ -14,12 +14,12 @@ import {
   Title,
   StyledButton,
   ColumnBox,
-} from "../Style/AddSupplier.jsx";
-import SupplierDetailsLeft from "../components/AddSupplier/SupplierDetailsLeft.jsx";
-import SupplierDetailsRight from "../components/AddSupplier/SupplierDetailsRight.jsx";
+} from "../../Style/AddSupplier.jsx";
+import SupplierDetailsLeft from "../../components/AddSupplier/SupplierDetailsLeft.jsx";
+import SupplierDetailsRight from "../../components/AddSupplier/SupplierDetailsRight.jsx";
 import { createTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; 
+import { useAuth } from "../../context/AuthContext.jsx"; 
 
 const poppinsTheme = createTheme({
   typography: {

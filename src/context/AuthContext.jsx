@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         currentUser,
         hasSupplierChanged,
-        setHasSupplierChanged, // expose setter
+        setHasSupplierChanged,
       }}
     >
       {children}

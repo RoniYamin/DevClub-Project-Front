@@ -4,9 +4,9 @@ import { Container, Box, CircularProgress, Fade, Button } from "@mui/material";
 import dayjs from "dayjs";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 
-import party from "../assets/party.jpg";
-import getEvent from "../service/getEvent";
-import { joinEvent } from "../service/joinEvent.js";
+import party from "../../assets/party.jpg";
+import getEvent from "../../service/event/getEvent.jsx";
+import { joinEvent } from "../../service/event/joinEvent.js";
 
 import {
   containerStyles,
@@ -16,17 +16,17 @@ import {
   descriptionBoxStyles,
   joinButtonStyles,
   loaderBoxStyles,
-} from "../Style/displayEvent/DisplayEventPage.styles.js";
+} from "../../Style/displayEvent/DisplayEventPage.styles.js";
 
-import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
-import EventDescription from "../components/DisplayEventPage/EventDescription";
-import ImageUploader from "../components/DisplayEventPage/ImageUploader";
-import TitleAndButtons from "../components/DisplayEventPage/TitleAndButtons";
+import EventDetailsGrid from "../../components/DisplayEventPage/EventDetailsGrid.jsx";
+import EventDescription from "../../components/DisplayEventPage/EventDescription.jsx";
+import ImageUploader from "../../components/DisplayEventPage/ImageUploader.jsx";
+import TitleAndButtons from "../../components/DisplayEventPage/TitleAndButtons.jsx";
 
-import { useHandleChange, handleSaveEvent } from "../components/DisplayEventPage/functions.js";
-import { validateEvent } from "../components/DisplayEventPage/validations.js";
+import { useHandleChange, handleSaveEvent } from "../../components/DisplayEventPage/functions.js";
+import { validateEvent } from "../../components/DisplayEventPage/validations.js";
 
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const DisplayEventPage = () => {
   const { eventId } = useParams();

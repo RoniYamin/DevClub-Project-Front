@@ -57,6 +57,7 @@ const SupplierCard = ({
         component="img"
         alt={name}
         height="270"
+        maxHeight="270"
         image={imageUrl || male}
         sx={{ cursor: "pointer", mb: 2}}
         onClick={(e) => {

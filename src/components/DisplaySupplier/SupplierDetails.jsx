@@ -1,4 +1,16 @@
-import { Box, Grid, Stack, Typography, Tooltip, Rating, TextField, MenuItem, Select, FormControl, InputLabel } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Stack,
+  Typography,
+  Tooltip,
+  Rating,
+  TextField,
+  MenuItem,
+  Select,
+  FormControl,
+  InputLabel,
+} from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
 import CelebrationIcon from "@mui/icons-material/Celebration";
 import male from "../../assets/male.jpg";
@@ -100,7 +112,9 @@ const SupplierDetails = ({ supplier, isEditMode, handleChange }) => {
                 variant="outlined"
               />
             ) : (
-              <Typography sx={styles.descriptionText}>{supplier.description}</Typography>
+              <Typography sx={styles.descriptionText}>
+                {supplier.description}
+              </Typography>
             )}
           </Stack>
         </Grid>

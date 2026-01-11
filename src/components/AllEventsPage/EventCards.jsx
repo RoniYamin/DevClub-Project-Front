@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import EventCard from "../Event/EventCard.jsx";
 import EventContainer from "./common.styles.jsx";

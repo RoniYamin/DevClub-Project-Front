@@ -1,9 +1,9 @@
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import axios from 'axios';
 import SupplierCard from './SupplierCard.jsx';
-import BasicPagination from './Pagination.jsx';
+import BasicPagination from '../AllEventsPage/Pagination.jsx';
 
 const CARDS_PER_PAGE = 6;
 

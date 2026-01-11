@@ -16,7 +16,7 @@ import HomeIcon from "@mui/icons-material/Home";
 
 import { useAuth } from "../../context/AuthContext.jsx";
 import { logout } from "../../auth/logout.js";
-import getMySupplier from "../../service/getMySupplier.js";
+import getMySupplier from "../../service/supplier/getMySupplier.js";
 
 const pages = [
   { label: "Events", path: "/all-events" },

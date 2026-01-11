@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { auth } from '../firebase/firebase'; 
+import { auth } from '../../firebase/firebase.jsx'; 
 
 export const joinEvent = async (eventId) => {
   const currentUser = auth.currentUser;

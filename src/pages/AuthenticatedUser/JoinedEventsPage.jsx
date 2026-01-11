@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Container, Typography, Box } from "@mui/material"; 
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
 import axios from "axios";
-import EventCard from "../components/Event/EventCard.jsx";
+import EventCard from "../../components/Event/EventCard.jsx";
 
 export default function JoinedEvents() {
   const { currentUser } = useAuth();
@@ -27,18 +27,24 @@ export default function JoinedEvents() {
         setEvents([]);
       } finally {
         setLoading(false);
-        setTimeout(() => setFadeIn(true), 100); 
+        setTimeout(() => setFadeIn(true), 50);
       }
     };
 
     fetch();
   }, [currentUser]);
 
+  const fadeStyles = {
+    opacity: fadeIn ? 1 : 0,
+    transform: fadeIn ? "translateY(0)" : "translateY(20px)",
+    transition: "opacity 0.8s ease-in-out, transform 0.8s ease-in-out",
+  };
+
   return (
-    <Container sx={{ mt: 14.5, mb: 4 }}>
+    <Container sx={{ mt: 14.5, mb: 10 }}>
       <Typography
         variant="h4"
-        sx={{ fontFamily: "Poppins", color: '#1565c0', fontWeight: 700, mb: 3 }}
+        sx={{ fontFamily: "Poppins", color: '#1565c0', fontWeight: 700, mb: 8 }}
       >
         Joined Events
       </Typography>
@@ -51,8 +57,7 @@ export default function JoinedEvents() {
             color: "#888",
             fontSize: 20,
             mt: 3,
-            opacity: fadeIn ? 1 : 0,
-            transition: "opacity 0.8s ease-in-out",
+            ...fadeStyles,
           }}
         >
           Loading…
@@ -63,8 +68,7 @@ export default function JoinedEvents() {
             display: "flex",
             justifyContent: "center",
             mt: 3,
-            opacity: fadeIn ? 1 : 0,
-            transition: "opacity 0.8s ease-in-out",
+            ...fadeStyles,
           }}
         >
           <Typography
@@ -87,9 +91,7 @@ export default function JoinedEvents() {
             justifyContent: "center",
             gap: 4, 
             mt: 0,
-            opacity: fadeIn ? 1 : 0,
-            transform: fadeIn ? "translateY(0)" : "translateY(20px)", 
-            transition: "opacity 0.8s ease-in-out, transform 0.8s ease-in-out",
+            ...fadeStyles,
           }}
         >
           {events.map((event) => (

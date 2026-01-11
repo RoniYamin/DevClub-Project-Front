@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import axios from "axios";
-
 import {
   Stepper,
   Step,
@@ -19,6 +18,8 @@ import {
 import SupplierDetailsLeft from "../components/AddSupplier/SupplierDetailsLeft.jsx";
 import SupplierDetailsRight from "../components/AddSupplier/SupplierDetailsRight.jsx";
 import { createTheme } from "@mui/material/styles";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; 
 
 const poppinsTheme = createTheme({
   typography: {
@@ -30,12 +31,8 @@ const poppinsTheme = createTheme({
       styleOverrides: {
         root: {
           color: "#90caf9",
-          "&.Mui-active": {
-            color: "#5AA3E0",
-          },
-          "&.Mui-completed": {
-            color: "#2196f3",
-          },
+          "&.Mui-active": { color: "#5AA3E0" },
+          "&.Mui-completed": { color: "#2196f3" },
         },
       },
     },
@@ -44,13 +41,9 @@ const poppinsTheme = createTheme({
 
 const steps = ["Name & Profile Picture", "Type And Description"];
 
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; 
-
-
 const AddSupplier = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth(); 
+  const { currentUser, setHasSupplierChanged } = useAuth(); // ✅ get context setter
   const [activeStep, setActiveStep] = useState(0);
   const [name, setName] = useState("");
   const [image, setImage] = useState(null);
@@ -76,20 +69,10 @@ const AddSupplier = () => {
     setActiveStep((prev) => prev + 1);
   };
 
-  const handleBack = () => {
-    setActiveStep((prev) => prev - 1);
-  };
+  const handleBack = () => setActiveStep((prev) => prev - 1);
 
   const handleSubmit = async () => {
     if (!validate()) return;
-
-    const newSupplier = {
-      supplierType: Type,
-      name,
-      rank: 0,
-      description,
-      history: [],
-    };
     if (!currentUser) {
       alert("You must be logged in to create a supplier");
       return;
@@ -99,8 +82,7 @@ const AddSupplier = () => {
 
     try {
       const idToken = await currentUser.getIdToken();
-
-      const newSupplier = {
+      const newSupplierData = {
         supplierType: Type,
         name,
         rank: 0,
@@ -111,20 +93,18 @@ const AddSupplier = () => {
 
       const response = await axios.post(
         "http://localhost:3000/supplier",
-        newSupplier,
-        {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        }
+        newSupplierData,
+        { headers: { Authorization: `Bearer ${idToken}` } }
       );
-
-      console.log("Supplier created:", response.data);
 
       const newSupplierId = response.data.supplier?._id || response.data._id;
 
       if (newSupplierId) {
-        navigate(`/supplier/${newSupplierId}`);
+        // ✅ Notify navbar that supplier changed
+        setHasSupplierChanged((prev) => !prev);
+
+        // ✅ Refresh the page
+        window.location.href = `/supplier/${newSupplierId}`;
       } else {
         console.error("No supplier ID returned from server");
         alert("Supplier created but could not navigate to details page");
@@ -194,7 +174,6 @@ const AddSupplier = () => {
         ) : (
           <>
             <Box sx={{ mb: 2 }}>{getStepContent(activeStep)}</Box>
-
             <Box
               sx={{
                 display: "flex",
@@ -207,7 +186,6 @@ const AddSupplier = () => {
               <StyledButton disabled={activeStep === 0} onClick={handleBack}>
                 Back
               </StyledButton>
-
               {activeStep === steps.length - 1 ? (
                 <StyledButton onClick={handleSubmit} variant="outlined">
                   Create
@@ -220,7 +198,6 @@ const AddSupplier = () => {
         )}
       </Box>
     </ThemeProvider>
-
   );
 };
 

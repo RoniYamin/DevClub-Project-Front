@@ -18,12 +18,6 @@ export const invitationImageStyle = {
   objectFit: "cover",
 };
 
-export const saveButtonStyle = {
- 
-};
-
-
-
 export const styledCalendar = styled(TextField)(({ theme }) => ({
 width: 300,
   fontSize: 3,
@@ -55,3 +49,44 @@ width: 300,
     fontFamily: "Poppins",
   },
 }));
+
+
+export const titleAndButtonsStyles = {
+  titleText: {
+    fontFamily: "Poppins",
+    fontWeight: 700,
+    letterSpacing: ".0.001px",
+    color: "#5AA3E0",
+    fontSize: { xs: "1.5rem", sm: "2.5rem" },
+  },
+  textField: {
+    width: 332,
+    fontFamily: "Poppins",
+    "& .MuiInputBase-input": {
+      fontWeight: 700,
+      fontFamily: "Poppins",
+      color: "#5AA3E0",
+      fontSize: 35,
+    },
+    "& .MuiOutlinedInput-root": {
+      borderRadius: "12px",
+    },
+    "& .MuiInputLabel-root": {
+      fontFamily: "Poppins",
+    },
+  },
+  iconButton: {
+    color: "#5AA3E0",
+    backgroundColor: "transparent",
+    "&:hover": {
+      backgroundColor: "rgba(90,163,224,0.1)",
+    },
+  },
+  saveButton: {
+    color: "#5AA3E0",
+    backgroundColor: "transparent",
+    "&:hover": {
+      backgroundColor: "rgba(76, 17, 52, 0.1)",
+    },
+  },
+};

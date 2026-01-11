@@ -1,7 +1,5 @@
-// src/components/MainNavigation/MainNavigation.jsx
-
 import * as React from "react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -18,6 +16,7 @@ import HomeIcon from "@mui/icons-material/Home";
 
 import { useAuth } from "../../context/AuthContext.jsx";
 import { logout } from "../../auth/logout.js";
+import getMySupplier from "../../service/getMySupplier.js";
 
 const pages = [
   { label: "Events", path: "/all-events" },
@@ -27,6 +26,8 @@ const pages = [
 export default function MainNavigation() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const [mySupplierId, setMySupplierId] = React.useState(null);
+
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser } = useAuth();
@@ -35,7 +36,6 @@ export default function MainNavigation() {
   const handleOpenUserMenu = (event) => setAnchorElUser(event.currentTarget);
   const handleCloseNavMenu = () => setAnchorElNav(null);
   const handleCloseUserMenu = () => setAnchorElUser(null);
-
   const handleNavigate = (path) => {
     handleCloseNavMenu();
     navigate(path);
@@ -52,17 +52,37 @@ export default function MainNavigation() {
     }
   };
 
+  React.useEffect(() => {
+    const fetchMySupplier = async () => {
+      if (!currentUser) {
+        setMySupplierId(null);
+        return;
+      }
+
+      try {
+        const idToken = await currentUser.getIdToken();
+        const supplier = await getMySupplier(idToken);
+
+        if (supplier && supplier._id) {
+          setMySupplierId(supplier._id);
+        } else {
+          setMySupplierId(null);
+        }
+      } catch (err) {
+        console.error("Failed to fetch my supplier", err);
+        setMySupplierId(null);
+      }
+    };
+
+    fetchMySupplier();
+  }, [currentUser]);
+
   return (
     <AppBar
-      sx={{
-        backgroundColor: "#B3D8F5",
-        color: "white",
-        boxShadow: "none",
-      }}
+      sx={{ backgroundColor: "#B3D8F5", color: "white", boxShadow: "none" }}
     >
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          {/* Home Icon */}
           <Box sx={{ flexGrow: 0, marginRight: 2 }}>
             <Tooltip title="Home">
               <IconButton onClick={() => navigate("/")} sx={{ p: 0 }}>
@@ -77,7 +97,6 @@ export default function MainNavigation() {
             </Tooltip>
           </Box>
 
-          {/* Mobile Nav Menu */}
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
             <IconButton
               size="large"
@@ -85,7 +104,9 @@ export default function MainNavigation() {
               onClick={handleOpenNavMenu}
               color="inherit"
             >
-              <MenuIcon sx={{ color: "white", "&:hover": { color: "#1565c0" } }} />
+              <MenuIcon
+                sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
+              />
             </IconButton>
             <Menu
               id="menu-appbar"
@@ -98,23 +119,45 @@ export default function MainNavigation() {
               sx={{ display: { xs: "block", md: "none" } }}
             >
               {pages.map((page) => (
-                <MenuItem key={page.label} onClick={() => handleNavigate(page.path)}>
+                <MenuItem
+                  key={page.label}
+                  onClick={() => handleNavigate(page.path)}
+                >
                   <Typography fontFamily="Poppins" textAlign="center">
                     {page.label}
                   </Typography>
                 </MenuItem>
               ))}
+
               {currentUser && (
-                <MenuItem onClick={() => handleNavigate("/my-events")}>
-                  <Typography fontFamily="Poppins" textAlign="center">
-                    My Events
-                  </Typography>
-                </MenuItem>
+                <>
+                  <MenuItem onClick={() => handleNavigate("/createdEvents")}>
+                    <Typography fontFamily="Poppins" textAlign="center">
+                      My Events
+                    </Typography>
+                  </MenuItem>
+                  <MenuItem onClick={() => handleNavigate("/joinedEvents")}>
+                    <Typography fontFamily="Poppins" textAlign="center">
+                      Joined Events
+                    </Typography>
+                  </MenuItem>
+
+                  {mySupplierId && (
+                    <MenuItem
+                      onClick={() =>
+                        handleNavigate(`/supplier/${mySupplierId}`)
+                      }
+                    >
+                      <Typography fontFamily="Poppins" textAlign="center">
+                        Manage Supplier
+                      </Typography>
+                    </MenuItem>
+                  )}
+                </>
               )}
             </Menu>
           </Box>
 
-          {/* Desktop Nav Buttons */}
           <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
             {pages.map((page) => {
               const isActive = location.pathname === page.path;
@@ -138,32 +181,80 @@ export default function MainNavigation() {
                 </Button>
               );
             })}
+
             {currentUser && (
-              <Button
-                component={Link}
-                to="/my-events"
-                sx={{
-                  my: 2,
-                  fontFamily: "Poppins",
-                  fontWeight: 700,
-                  textTransform: "none",
-                  fontSize: "1.5rem",
-                  margin: 1.3,
-                  color: location.pathname === "/my-events" ? "#1565c0" : "white",
-                  borderRadius: 0,
-                  "&:hover": { color: "#1565c0" },
-                }}
-              >
-                My Events
-              </Button>
+              <>
+                <Button
+                  onClick={() => navigate("/createdEvents")}
+                  sx={{
+                    my: 2,
+                    fontFamily: "Poppins",
+                    fontWeight: 700,
+                    textTransform: "none",
+                    fontSize: "1.5rem",
+                    margin: 1.3,
+                    color:
+                      location.pathname === "/createdEvents"
+                        ? "#1565c0"
+                        : "white",
+                    borderRadius: 0,
+                    "&:hover": { color: "#1565c0" },
+                  }}
+                >
+                  My Events
+                </Button>
+
+                <Button
+                  onClick={() => navigate("/joinedEvents")}
+                  sx={{
+                    my: 2,
+                    fontFamily: "Poppins",
+                    fontWeight: 700,
+                    textTransform: "none",
+                    fontSize: "1.5rem",
+                    margin: 1.3,
+                    color:
+                      location.pathname === "/joinedEvents"
+                        ? "#1565c0"
+                        : "white",
+                    borderRadius: 0,
+                    "&:hover": { color: "#1565c0" },
+                  }}
+                >
+                  Joined Events
+                </Button>
+
+                {mySupplierId && (
+                  <Button
+                    onClick={() => navigate(`/supplier/${mySupplierId}`)}
+                    sx={{
+                      my: 2,
+                      fontFamily: "Poppins",
+                      fontWeight: 700,
+                      textTransform: "none",
+                      fontSize: "1.5rem",
+                      margin: 1.3,
+                      color:
+                        location.pathname === `/supplier/${mySupplierId}`
+                          ? "#1565c0"
+                          : "white",
+                      borderRadius: 0,
+                      "&:hover": { color: "#1565c0" },
+                    }}
+                  >
+                    Manage Supplier
+                  </Button>
+                )}
+              </>
             )}
           </Box>
 
-          {/* User Menu */}
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="User menu">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <PersonIcon sx={{ color: "white", "&:hover": { color: "#1565c0" } }} />
+                <PersonIcon
+                  sx={{ color: "white", "&:hover": { color: "#1565c0" } }}
+                />
               </IconButton>
             </Tooltip>
             <Menu

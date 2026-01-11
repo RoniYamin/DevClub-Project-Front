@@ -1,25 +1,29 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Container, Box, CircularProgress, Fade, Button } from "@mui/material";
 import dayjs from "dayjs";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
 
 import party from "../assets/party.jpg";
 import getEvent from "../service/getEvent";
-import updateEvent from "../service/updateEvent";
 import { joinEvent } from "../service/joinEvent.js";
 
-import { invitationImageStyle } from "../Style/displayEvent/displayEvent";
+import {
+  containerStyles,
+  eventBoxStyles,
+  emptyBoxStyles,
+  imageStyles,
+  descriptionBoxStyles,
+  joinButtonStyles,
+  loaderBoxStyles,
+} from "../Style/displayEvent/DisplayEventPage.styles.js";
 
 import EventDetailsGrid from "../components/DisplayEventPage/EventDetailsGrid";
 import EventDescription from "../components/DisplayEventPage/EventDescription";
 import ImageUploader from "../components/DisplayEventPage/ImageUploader";
 import TitleAndButtons from "../components/DisplayEventPage/TitleAndButtons";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
 
-import {
-  useHandleChange,
-  handleSaveEvent,
-} from "../components/DisplayEventPage/functions.js";
+import { useHandleChange, handleSaveEvent } from "../components/DisplayEventPage/functions.js";
 import { validateEvent } from "../components/DisplayEventPage/validations.js";
 
 import { useAuth } from "../context/AuthContext.jsx";
@@ -34,8 +38,11 @@ const DisplayEventPage = () => {
   const [validLocation, setValidLocation] = useState("");
   const [errors, setErrors] = useState({});
 
+  const handleChange = useHandleChange(isEditMode, setEvent);
+
   useEffect(() => {
     let isMounted = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
     const fetchEvent = async () => {
       try {
@@ -58,38 +65,25 @@ const DisplayEventPage = () => {
     };
   }, [eventId]);
 
-  const handleChange = useHandleChange(isEditMode, setEvent);
-
-  const imageUrl =
-    event?.invitationPicture && event.invitationPicture.trim() !== ""
-      ? event.invitationPicture
-      : party;
-
   if (!event) {
     return (
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="60vh"
-      >
+      <Box sx={loaderBoxStyles}>
         <CircularProgress size={48} thickness={4} sx={{ color: "#5AA3E0" }} />
       </Box>
     );
   }
 
+  const imageUrl = event?.invitationPicture?.trim() ? event.invitationPicture : party;
   const isOwner = currentUser && event.host === currentUser.uid;
 
   return (
     <Fade in={!!event} timeout={500}>
-      <Container maxWidth="lg" sx={{ pt: 14.5, pb: 4, mb: 4 }}>
+      <Container maxWidth="lg" sx={containerStyles}>
         <TitleAndButtons
           title={event.title}
           isEditMode={isEditMode}
           isSaving={isSaving}
-          handleSave={(...args) =>
-            handleSaveEvent(...args, setErrors, validLocation)
-          }
+          handleSave={(...args) => handleSaveEvent(...args, setErrors, validLocation)}
           setIsEditMode={setIsEditMode}
           event={event}
           eventId={eventId}
@@ -97,9 +91,10 @@ const DisplayEventPage = () => {
           handleChange={handleChange}
           validations={validateEvent}
           errors={errors}
+          currentUser={currentUser}
         />
 
-        <Box display="flex" flexDirection={{ xs: "column", md: "row" }} gap={4}>
+        <Box sx={eventBoxStyles}>
           <Box textAlign={"left"}>
             <EventDetailsGrid
               event={event}
@@ -111,7 +106,7 @@ const DisplayEventPage = () => {
             />
           </Box>
 
-          <Box sx={{ padding: 10 }}></Box>
+          <Box sx={emptyBoxStyles}></Box>
 
           <Box flex={1}>
             {isEditMode ? (
@@ -125,11 +120,7 @@ const DisplayEventPage = () => {
                 component="img"
                 src={imageUrl}
                 alt="Invitation"
-                sx={{
-                  ...invitationImageStyle,
-                  width: "100%",
-                  borderRadius: 3,
-                }}
+                sx={{ ...imageStyles }}
                 onError={(e) => {
                   e.target.src = party;
                 }}
@@ -138,7 +129,7 @@ const DisplayEventPage = () => {
           </Box>
         </Box>
 
-        <Box sx={{ pt: 15 }}>
+        <Box sx={descriptionBoxStyles}>
           <EventDescription
             description={event.description}
             isEditMode={isEditMode}
@@ -146,7 +137,7 @@ const DisplayEventPage = () => {
           />
         </Box>
 
-        {currentUser && !isOwner && (
+        {currentUser && !isOwner && !event.participants.includes(currentUser.uid) && (
           <Box mt={5} textAlign="center">
             <Button
               variant="contained"
@@ -155,8 +146,12 @@ const DisplayEventPage = () => {
                 try {
                   await joinEvent(eventId, currentUser.uid, currentUser.email);
                   alert("You have successfully joined the event!");
+                  setEvent((prev) => ({
+                    ...prev,
+                    participants: [...prev.participants, currentUser.uid],
+                  }));
                 } catch (err) {
-                  if (err.response && err.response.status === 409) {
+                  if (err.response?.status === 409) {
                     alert("You are already registered for this event!");
                   } else {
                     alert("Failed to join the event.");
@@ -164,21 +159,7 @@ const DisplayEventPage = () => {
                 }
               }}
               startIcon={<PersonAddIcon />}
-              sx={{
-                fontFamily: "Poppins",
-                textTransform: "none",
-                color: "#1565c0",
-                boxShadow: "none",
-                background: "none",
-                fontSize: "1.2rem",
-                transition: "color 0.2s ease",
-
-                "&:hover": {
-                  color: "#4d94e0",
-                  background: "none",
-                  boxShadow: "none",
-                },
-              }}
+              sx={joinButtonStyles}
             >
               Join Event
             </Button>

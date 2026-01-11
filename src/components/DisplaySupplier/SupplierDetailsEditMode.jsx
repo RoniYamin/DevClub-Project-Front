@@ -1,5 +1,5 @@
-import React from "react";
 import { Box, Button } from "@mui/material";
+import { supplierDetailsStyles as styles } from "../../Style/displaySupplier/supplierDetailsEditMode.js";
 
 const SupplierDetailsEditMode = ({
   isEditMode,
@@ -13,25 +13,14 @@ const SupplierDetailsEditMode = ({
   if (!isEditMode) return null;
 
   return (
-    <Box mt={4} textAlign="center">
+    <Box sx={styles.editButtonBox}>
       <Button
         variant="outlined"
         onClick={() =>
           handleSave({ supplierId, supplier, setIsSaving, setIsEditMode })
         }
         disabled={isSaving}
-        sx={{
-          color: "#5AA3E0",
-          borderColor: "#5AA3E0",
-          backgroundColor: "transparent",
-          boxShadow: "none",
-          "&:hover": {
-            backgroundColor: "#5AA3E0",
-            color: "#fff",
-            borderColor: "#5AA3E0",
-            boxShadow: "none",
-          },
-        }}
+        sx={styles.editButton}
       >
         {isSaving ? "Saving..." : "Save Changes"}
       </Button>

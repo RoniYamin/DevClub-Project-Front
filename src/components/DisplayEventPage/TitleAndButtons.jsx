@@ -15,7 +15,10 @@ const TitleAndButtons = ({
   setIsSaving,
   handleChange,
   errors,
+  currentUser,
 }) => {
+  const isHost = currentUser?.uid === event?.host;
+
   return (
     <Stack
       direction="row"
@@ -98,18 +101,20 @@ const TitleAndButtons = ({
             </IconButton>
           </>
         ) : (
-          <IconButton
-            onClick={() => setIsEditMode(true)}
-            sx={{
-              color: "#5AA3E0",
-              backgroundColor: "transparent",
-              "&:hover": {
-                backgroundColor: "rgba(90,163,224,0.1)",
-              },
-            }}
-          >
-            <EditIcon />
-          </IconButton>
+          isHost && (
+            <IconButton
+              onClick={() => setIsEditMode(true)}
+              sx={{
+                color: "#5AA3E0",
+                backgroundColor: "transparent",
+                "&:hover": {
+                  backgroundColor: "rgba(90,163,224,0.1)",
+                },
+              }}
+            >
+              <EditIcon />
+            </IconButton>
+          )
         )}
       </Stack>
     </Stack>

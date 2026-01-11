@@ -37,7 +37,7 @@ const EventDetailsGrid = ({
   errors = {},
   setErrors,
   setValidLocation,
-  setIsLocationEdited, 
+  setIsLocationEdited,
 }) => {
   return (
     <ThemeProvider theme={theme}>
@@ -88,7 +88,7 @@ const EventDetailsGrid = ({
                 else setErrors((prev) => ({ ...prev, location: "" }));
                 setValidLocation(validLoc);
               }}
-              setIsLocationEdited={setIsLocationEdited} 
+              setIsLocationEdited={setIsLocationEdited}
             />
           ) : (
             <Typography sx={{ ...textStyle }}>{event.location}</Typography>

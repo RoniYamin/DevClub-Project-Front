@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import SupplierCard from "./SupplierCard.jsx";
+import SupplierCard from "../AllSuppliersPage/SupplierCard.jsx";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import axios from "axios";
@@ -7,7 +7,6 @@ import { ThemeProvider, CssBaseline, createTheme } from "@mui/material";
 
 const CARDS_PER_PAGE = 4;
 
-// Define the theme with Poppins font
 const poppinsTheme = createTheme({
   typography: {
     fontFamily: "Poppins, sans-serif",
@@ -54,7 +53,6 @@ const SupplierCards = () => {
             display: "flex",
             gap: 3,
             justifyContent: "center",
-            px: { xs: 2, md: 4 },
           }}
         >
           {paginatedSuppliers.map((supplier, index) => (

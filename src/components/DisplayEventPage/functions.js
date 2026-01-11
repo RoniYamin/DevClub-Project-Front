@@ -31,7 +31,7 @@ export function useFetchEvent(eventId, onEventLoaded) {
             ...res.data,
             date: dayjs(res.data.date),
           };
-          onEventLoaded(eventWithParsedDate); 
+          onEventLoaded(eventWithParsedDate);
         }
       } catch (err) {
         console.error("Failed to load event", err);
@@ -67,7 +67,10 @@ export async function handleSaveEvent(
   const locationUnchanged = event.location === originalLocation;
   const locationSelectedFromAutocomplete = event.location === validLocation;
 
-  if (!event.location || (!locationUnchanged && !locationSelectedFromAutocomplete)) {
+  if (
+    !event.location ||
+    (!locationUnchanged && !locationSelectedFromAutocomplete)
+  ) {
     newErrors.location = "Please select a valid location from the list.";
   }
 
@@ -86,11 +89,11 @@ export async function handleSaveEvent(
       ...event,
       date: event.date.toISOString(),
     });
-    alert("Event updated successfully!");
+    console.log("Event updated successfully!");
     setIsEditMode(false);
   } catch (err) {
     console.error("Save failed", err);
-    alert("Failed to save changes.");
+    alert("Failed to save changes. (Not Your Event)");
   } finally {
     setIsSaving(false);
   }

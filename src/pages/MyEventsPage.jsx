@@ -1,59 +1,68 @@
-import React, { useEffect, useState } from "react";
-import { Container, Typography, Box } from "@mui/material"; // הוספתי Box פה
-import { useAuth } from "../context/AuthContext.jsx";
-import axios from "axios";
+import React, { useState, useEffect } from "react";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import EventCard from "../components/Event/EventCard.jsx";
-// הסרתי את הייבוא של EventContainer
+import EventContainer from "../components/AllEventsPage/common.styles.jsx";
+import eventApi from "../service/eventApi.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
-export default function MyEventsPage() {
+const MyCreatedEventsPage = () => {
   const { currentUser } = useAuth();
   const [events, setEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [fadeIn, setFadeIn] = useState(false);
 
   useEffect(() => {
-    if (!currentUser) return;
-    const fetch = async () => {
-      try {
-        const token = await currentUser.getIdToken();
-        const res = await axios.get(
-          "http://localhost:3000/event/participant/me",
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
-        setEvents(res.data);
-      } catch (err) {
-        console.error("Failed to fetch my events", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetch();
+    if (!currentUser) return; 
+    fetchCreatedEvents();
   }, [currentUser]);
 
+  const fetchCreatedEvents = async () => {
+    try {
+      const res = await eventApi.get('/event/host/me'); 
+      setEvents(res.data.events);
+    } catch (err) {
+      console.error('Failed to fetch created events:', err);
+    } finally {
+      setTimeout(() => setFadeIn(true), 50); 
+    }
+  };
+
   return (
-    <Container sx={{ mt: 14.5, mb: 4 }}>
-      <Typography variant="h4" gutterBottom>
-        My Events
+    <Box sx={{ textAlign: "center", pt: 15 }}>
+      <Typography
+        variant="h4"
+        sx={{ fontFamily: "Poppins", color:'#1565c0', fontWeight: 700, mb: 3 }}
+      >
+        Created Events
       </Typography>
 
-      {loading ? (
-        <Typography>Loading…</Typography>
-      ) : events.length === 0 ? (
-        <Typography>You haven’t joined any events yet.</Typography>
-      ) : (
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: 4,
-            mt: 0,
-          }}
-        >
-          {events.map((event) => (
-            <EventCard key={event._id} {...event} />
-          ))}
-        </Box>
-      )}
-    </Container>
+      <EventContainer
+        sx={{
+          mt: 0,
+          opacity: fadeIn ? 1 : 0,
+          transition: "opacity 0.6s ease-in-out",
+        }}
+      >
+        {events.length > 0 ? (
+          events.map((event) => <EventCard key={event._id} {...event} />)
+        ) : (
+          <Typography
+            variant="body1"
+            sx={{
+              fontFamily: "Poppins",
+              color: "#888",
+              fontSize: 20,
+              fontStyle: 'italic',
+              opacity: fadeIn ? 1 : 0,
+              transition: "opacity 0.6s ease-in-out",
+            }}
+          >
+            No events yet.
+          </Typography>
+        )}
+      </EventContainer>
+    </Box>
   );
-}
+};
+
+export default MyCreatedEventsPage;

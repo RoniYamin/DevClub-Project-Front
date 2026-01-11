@@ -1,48 +1,32 @@
-import React, { useEffect, useState, useCallback } from "react";
-import {
-  Container,
-  Typography,
-  ThemeProvider,
-  CssBaseline,
-  Box,
-  Paper,
-  Button,
-  Stack,
-  TextField,
-  Grid,
-} from "@mui/material";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
+import { Container, ThemeProvider, CssBaseline, Box, Fade } from "@mui/material";
 import { useParams } from "react-router-dom";
-import { createTheme } from "@mui/material/styles";
 import male from "../assets/male.jpg";
+
+import { useAuth } from "../context/AuthContext";
 import getSupplier from "../service/getSupplier";
 import getReviewsBySupplierId from "../service/getReviewsBySupplierId";
-import updateSupplier from "../service/updateSupplier";
-import { addReview, deleteReview } from "../service/reviewService";
-import { useAuth } from "../context/AuthContext";
 
-// If these components exist, great. If not, fall back to internal layout
 import SupplierHeader from "../components/DisplaySupplier/SupplierHeader";
 import SupplierDetails from "../components/DisplaySupplier/SupplierDetails";
 import SupplierDetailsEditMode from "../components/DisplaySupplier/SupplierDetailsEditMode";
 import ReviewsSection from "../components/DisplaySupplier/ReviewsSection";
 
-const poppinsTheme = createTheme({
-  typography: {
-    fontFamily: `'Poppins', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
-  },
-  components: {
-    MuiOutlinedInput: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12,
-        },
-      },
-    },
-  },
-});
+import {
+  handleSupplierChange,
+  handleCancelEdit,
+  handleSaveSupplier,
+  handleAddReview,
+  handleDeleteReview
+} from "../components/DisplaySupplier/functions.js";
+
+import poppinsTheme from "../Style/Fonts/PoppinsTheme.jsx"
+
 
 const DisplaySupplierPage = () => {
   const { supplierId } = useParams();
+  const { currentUser } = useAuth();
+
   const [supplier, setSupplier] = useState(null);
   const [originalSupplier, setOriginalSupplier] = useState(null);
   const [reviews, setReviews] = useState([]);
@@ -50,7 +34,7 @@ const DisplaySupplierPage = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [newReview, setNewReview] = useState({ rank: "", description: "" });
 
-  const { currentUser } = useAuth();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [supplierId]);
 
   useEffect(() => {
     const fetchSupplier = async () => {
@@ -58,130 +42,72 @@ const DisplaySupplierPage = () => {
         const res = await getSupplier(supplierId);
         setSupplier(res.data.supplier);
         setOriginalSupplier(res.data.supplier);
-      } catch (err) {
-        console.error("Failed to load supplier", err);
-      }
+      } catch (err) { console.error("Failed to load supplier", err); }
     };
 
     const fetchReviews = async () => {
       try {
         const res = await getReviewsBySupplierId(supplierId);
         setReviews(res.data.reviews);
-      } catch (err) {
-        console.error("Failed to load reviews", err);
-      }
+      } catch (err) { console.error("Failed to load reviews", err); }
     };
 
     fetchSupplier();
     fetchReviews();
   }, [supplierId]);
 
-  const handleChange = useCallback(
-    (field, value) => {
-      if (!isEditMode) return;
-      setSupplier((prev) => ({
-        ...prev,
-        [field]: value,
-      }));
-    },
-    [isEditMode]
-  );
+  const isOwner = useMemo(() => currentUser && supplier && supplier.host === currentUser.uid, [currentUser, supplier]);
 
-  const handleCancelEdit = () => {
-    setSupplier(originalSupplier);
-    setIsEditMode(false);
-  };
+  const handleChange = useCallback(handleSupplierChange(isEditMode, isOwner, setSupplier), [isEditMode, isOwner]);
 
-  const handleSave = async () => {
-    if (!supplier) return;
-    setIsSaving(true);
-    try {
-      const idToken = await currentUser.getIdToken();
-      await updateSupplier(supplierId, supplier, idToken);
-      alert("Supplier updated successfully!");
-      setIsEditMode(false);
-    } catch (err) {
-      console.error("Save failed", err);
-      alert("Failed to save changes.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handleAddReview = async () => {
-    if (!currentUser) return;
-    try {
-      const idToken = await currentUser.getIdToken();
-      const reviewToSend = {
-        ...newReview,
-        user: currentUser.uid,
-        supplier: supplierId,
-      };
-      await addReview(supplierId, reviewToSend, idToken);
-      alert("Review added!");
-      setNewReview({ rank: "", description: "" });
-
-      const res = await getReviewsBySupplierId(supplierId);
-      setReviews(res.data.reviews);
-    } catch (err) {
-      console.error("Failed to add review", err);
-      alert("Add review failed.");
-    }
-  };
-
-  const handleDeleteReview = async (reviewId) => {
-    if (!currentUser) return;
-    try {
-      const idToken = await currentUser.getIdToken();
-      await deleteReview(reviewId, idToken);
-      alert("Review deleted.");
-      setReviews((prev) => prev.filter((r) => r._id !== reviewId));
-    } catch (err) {
-      console.error("Failed to delete review", err);
-      alert("Delete review failed.");
-    }
-  };
-
-  if (!supplier) return <Typography>Loading...</Typography>;
+  if (!supplier) {
+    return (
+      <Container sx={{ pt: 15, mb: 4, pb: 10 }}>
+        <Fade in timeout={500}><Box><h3>Loading supplier...</h3></Box></Fade>
+      </Container>
+    );
+  }
 
   return (
     <ThemeProvider theme={poppinsTheme}>
       <CssBaseline />
       <Container sx={{ pt: 15, mb: 4, pb: 10 }}>
-        <SupplierHeader
-          isEditMode={isEditMode}
-          setIsEditMode={setIsEditMode}
-          onCancel={handleCancelEdit}
-        />
+        <Fade in timeout={1000}>
+          <Box>
+            <SupplierHeader
+              isEditMode={isEditMode}
+              setIsEditMode={setIsEditMode}
+              onCancel={() => handleCancelEdit(setSupplier, originalSupplier, setIsEditMode)}
+              isOwner={isOwner}
+            />
 
-        <SupplierDetails
-          supplier={supplier}
-          setSupplier={setSupplier}
-          isEditMode={isEditMode}
-          handleChange={handleChange}
-          male={male}
-        />
+            <SupplierDetails
+              supplier={supplier}
+              isEditMode={isEditMode}
+              handleChange={handleChange}
+              male={male}
+            />
 
-        <SupplierDetailsEditMode
-          isEditMode={isEditMode}
-          isSaving={isSaving}
-          supplierId={supplierId}
-          supplier={supplier}
-          setIsSaving={setIsSaving}
-          setIsEditMode={setIsEditMode}
-          handleSave={handleSave}
-        />
+            {isOwner && (
+              <SupplierDetailsEditMode
+                isEditMode={isEditMode}
+                isSaving={isSaving}
+                handleSave={() => handleSaveSupplier(supplier, supplierId, isOwner, currentUser, setIsSaving, setIsEditMode, setOriginalSupplier)}
+              />
+            )}
 
-        <ReviewsSection
-          reviews={reviews}
-          setReviews={setReviews}
-          newReview={newReview}
-          setNewReview={setNewReview}
-          supplierName={supplier.name}
-          supplierId={supplierId}
-          handleAddReview={handleAddReview}
-          handleDeleteReview={handleDeleteReview}
-        />
+            <ReviewsSection
+              reviews={reviews}
+              setReviews={setReviews}
+              newReview={newReview}
+              setNewReview={setNewReview}
+              supplierName={supplier.name}
+              supplierId={supplierId}
+              handleAddReview={() => handleAddReview(newReview, supplierId, currentUser, setNewReview, setReviews)}
+              handleDeleteReview={(reviewId) => handleDeleteReview(reviewId, currentUser, setReviews)}
+            />
+          </Box>
+        </Fade>
       </Container>
     </ThemeProvider>
   );

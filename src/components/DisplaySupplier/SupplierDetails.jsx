@@ -1,58 +1,70 @@
-import React from "react";
-import {
-  Box,
-  Grid,
-  Stack,
-  Typography,
-  TextField,
-  Tooltip,
-  Rating,
-} from "@mui/material";
+import { Box, Grid, Stack, Typography, Tooltip, Rating, TextField, MenuItem, Select, FormControl, InputLabel } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
 import CelebrationIcon from "@mui/icons-material/Celebration";
 import male from "../../assets/male.jpg";
+import { supplierDetailsStyles as styles } from "../../Style/displaySupplier/supplierDetails.js";
 
-const SupplierDetails = ({ supplier, isEditMode, setSupplier, handleChange }) => {
+const supplierTypes = [
+  "Photographer",
+  "Magnet Photographer",
+  "Catering Service",
+  "DJ",
+  "Security",
+  "Lighting Setup",
+  "Bar Services",
+  "Florist",
+  "Furniture Rental",
+  "Balloon Artist",
+  "Live Musicians",
+  "Private Chef",
+  "Makeup Artist",
+  "Transportation Services",
+  "Graphic Designer",
+];
+
+const SupplierDetails = ({ supplier, isEditMode, handleChange }) => {
   return (
-    <Box mb={4} sx={{ display: "flex", gap: 8 }}>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 3.5,
-          textAlign: "left",
-          flex: 1,
-        }}
-      >
+    <Box sx={styles.container}>
+      <Box sx={styles.leftColumn}>
         <Grid item xs={12}>
           <Stack direction="row" alignItems="center" gap={1}>
-            <PersonIcon sx={{ color: "#5AA3E0" }} />
+            <PersonIcon sx={styles.icon} />
             {isEditMode ? (
               <TextField
                 label="Name"
-                value={supplier.name}
-                onChange={(e) =>
-                  handleChange({
-                    field: "name",
-                    value: e.target.value,
-                    isEditMode,
-                    setSupplier,
-                  })
-                }
+                value={supplier.name || ""}
+                onChange={(e) => handleChange("name", e.target.value)}
                 fullWidth
+                size="small"
+                variant="outlined"
               />
             ) : (
-              <Typography sx={{ fontSize: "1.2rem", color: "#4A4A4A" }}>
-                {supplier.name}
-              </Typography>
+              <Typography sx={styles.text}>{supplier.name}</Typography>
             )}
           </Stack>
         </Grid>
 
         <Grid item xs={12}>
           <Stack direction="row" alignItems="center" gap={1}>
-            <CelebrationIcon sx={{ color: "#5AA3E0" }} />
-            <Typography sx={{ fontSize: "1.2rem" }}>{supplier.supplierType}</Typography>
+            <CelebrationIcon sx={styles.icon} />
+            {isEditMode ? (
+              <FormControl fullWidth size="small">
+                <InputLabel>Supplier Type</InputLabel>
+                <Select
+                  value={supplier.supplierType || ""}
+                  onChange={(e) => handleChange("supplierType", e.target.value)}
+                  label="Supplier Type"
+                >
+                  {supplierTypes.map((type) => (
+                    <MenuItem key={type} value={type}>
+                      {type}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            ) : (
+              <Typography sx={styles.text}>{supplier.supplierType}</Typography>
+            )}
           </Stack>
         </Grid>
 
@@ -61,7 +73,7 @@ const SupplierDetails = ({ supplier, isEditMode, setSupplier, handleChange }) =>
             <Tooltip title={`Rating: ${parseFloat(supplier.rank).toFixed(1)}`}>
               <Box display="inline-block">
                 <Rating
-                  sx={{ color: "#1561C0" }}
+                  sx={styles.rating}
                   value={parseFloat(supplier.rank)}
                   precision={0.1}
                   readOnly
@@ -72,46 +84,35 @@ const SupplierDetails = ({ supplier, isEditMode, setSupplier, handleChange }) =>
         </Grid>
 
         <Grid item xs={12}>
-          <Typography
-            variant="h4"
-            fontWeight="bold"
-            color="#5AA3E0"
-            fontSize={30}
-            paddingBottom={2}
-            paddingTop={3}
-          >
+          <Typography variant="h4" sx={styles.aboutTitle}>
             About Me
           </Typography>
           <Stack direction="row" alignItems="center" gap={1}>
             {isEditMode ? (
               <TextField
                 label="Description"
-                value={supplier.description}
-                onChange={(e) =>
-                  handleChange({
-                    field: "description",
-                    value: e.target.value,
-                    isEditMode,
-                    setSupplier,
-                  })
-                }
+                value={supplier.description || ""}
+                onChange={(e) => handleChange("description", e.target.value)}
                 fullWidth
                 multiline
+                minRows={3}
+                size="small"
+                variant="outlined"
               />
             ) : (
-              <Typography sx={{ fontSize: "1.2rem" }}>{supplier.description}</Typography>
+              <Typography sx={styles.descriptionText}>{supplier.description}</Typography>
             )}
           </Stack>
         </Grid>
       </Box>
 
-      <Box sx={{ padding: 15 }}></Box>
+      <Box sx={styles.spacer}></Box>
 
       <Box flexShrink={0}>
         <img
           src={supplier.image || male}
           alt={supplier.name}
-          style={{ width: 400, borderRadius: "12px" }}
+          style={styles.image}
           onError={(e) => (e.target.style.display = "none")}
         />
       </Box>

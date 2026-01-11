@@ -51,7 +51,7 @@ const EventCards = () => {
 
   return (
     <ThemeProvider theme={poppinsTheme}>
-      <Box sx={{ textAlign: "center", py: 3 }}>
+      <Box sx={{ textAlign: "center", }}>
         <EventContainer>
           {paginatedEvents.map((event) => (
             <EventCard key={event._id} {...event} />

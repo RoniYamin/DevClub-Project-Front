@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Button } from "@mui/material";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -8,6 +8,12 @@ import { StyledButton } from "../Style/AddEvent";
 const AllEventsPage = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const [fadeIn, setFadeIn] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setFadeIn(true), 20); 
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleClick = () => {
     navigate("/createEventChoice");
@@ -21,6 +27,8 @@ const AllEventsPage = () => {
         justifyContent: "center",
         flexDirection: "column",
         alignItems: "center",
+        opacity: fadeIn ? 1 : 0,
+        transition: "opacity 0.6s ease-in-out",
       }}
     >
       {currentUser && (

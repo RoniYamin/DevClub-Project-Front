@@ -13,10 +13,10 @@ export default function LoginForm() {
   const handleLogin = async () => {
     try {
       await login(email, password);
-      alert("התחברת בהצלחה!");
+      alert("You've Successfully Logged in !");
       navigate("/");
     } catch (err) {
-      alert("שגיאה בהתחברות: " + err.message);
+      alert("An Error Occured During Logging In : " + err.message);
     }
   };
 

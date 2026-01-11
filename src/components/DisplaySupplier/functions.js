@@ -1,21 +1,64 @@
-import { addReview, deleteReview } from "../../service/reviewService";
 import updateSupplier from "../../service/updateSupplier";
+import { addReview, deleteReview } from "../../service/reviewService";
 import getReviewsBySupplierId from "../../service/getReviewsBySupplierId";
 
-export const handleAddReview = async ({
+export const handleSupplierChange = (isEditMode, isOwner, setSupplier) => {
+  return (field, value) => {
+    if (!isEditMode || !isOwner) return;
+    setSupplier((prev) => ({ ...prev, [field]: value }));
+  };
+};
+
+export const handleCancelEdit = (
+  setSupplier,
+  originalSupplier,
+  setIsEditMode
+) => {
+  setSupplier(originalSupplier);
+  setIsEditMode(false);
+};
+
+export const handleSaveSupplier = async (
+  supplier,
+  supplierId,
+  isOwner,
+  currentUser,
+  setIsSaving,
+  setIsEditMode,
+  setOriginalSupplier
+) => {
+  if (!supplier || !isOwner) return;
+  setIsSaving(true);
+  try {
+    const idToken = await currentUser.getIdToken();
+    await updateSupplier(supplierId, supplier, idToken);
+    alert("Supplier updated successfully!");
+    setIsEditMode(false);
+    setOriginalSupplier(supplier);
+  } catch (err) {
+    console.error("Save failed", err);
+    alert("Failed to save changes.");
+  } finally {
+    setIsSaving(false);
+  }
+};
+
+export const handleAddReview = async (
   newReview,
   supplierId,
+  currentUser,
   setNewReview,
-  setReviews,
-}) => {
+  setReviews
+) => {
+  if (!currentUser) return;
   try {
+    const idToken = await currentUser.getIdToken();
     const reviewToSend = {
       ...newReview,
-      userId: "6817b942bdec031463f32bcd", 
+      user: currentUser.uid,
       supplier: supplierId,
     };
-
-    await addReview(supplierId, reviewToSend);
+    await addReview(supplierId, reviewToSend, idToken);
     alert("Review added!");
     setNewReview({ rank: "", description: "" });
 
@@ -27,57 +70,15 @@ export const handleAddReview = async ({
   }
 };
 
-export const handleDeleteReview = async ({ reviewId, setReviews }) => {
+export const handleDeleteReview = async (reviewId, currentUser, setReviews) => {
+  if (!currentUser) return;
   try {
-    await deleteReview(reviewId);
+    const idToken = await currentUser.getIdToken();
+    await deleteReview(reviewId, idToken);
     alert("Review deleted.");
     setReviews((prev) => prev.filter((r) => r._id !== reviewId));
   } catch (err) {
     console.error("Failed to delete review", err);
     alert("Delete review failed.");
-  }
-};
-
-export const handleChange = ({ field, value, isEditMode, setSupplier }) => {
-  if (!isEditMode) return;
-  setSupplier((prev) => ({
-    ...prev,
-    [field]: value,
-  }));
-};
-
-export const handleSave = async ({
-  supplierId,
-  supplier,
-  setIsSaving,
-  setIsEditMode,
-}) => {
-  if (!supplier) return;
-  setIsSaving(true);
-  try {
-    const updatePayload = {
-      name: supplier.name,
-      supplierType: supplier.supplierType,
-      rank: supplier.rank,
-      description: supplier.description,
-      image: supplier.image,
-    };
-
-    console.log("Saving supplier data:", updatePayload);
-
-    const response = await updateSupplier(supplierId, updatePayload);
-
-    if (response.status >= 200 && response.status < 300) {
-      alert("Supplier updated successfully!");
-      setIsEditMode(false);
-    } else {
-      console.error("Unexpected response:", response);
-      alert("Failed to save changes.");
-    }
-  } catch (err) {
-    console.error("Save failed", err);
-    alert("Failed to save changes.");
-  } finally {
-    setIsSaving(false);
   }
 };

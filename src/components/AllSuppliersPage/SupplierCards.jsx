@@ -5,7 +5,7 @@ import axios from 'axios';
 import SupplierCard from './SupplierCard.jsx';
 import BasicPagination from './Pagination.jsx';
 
-const CARDS_PER_PAGE = 4;
+const CARDS_PER_PAGE = 6;
 
 const SupplierCards = () => {
   const [page, setPage] = useState(1);
@@ -40,13 +40,13 @@ const SupplierCards = () => {
           flexWrap: "wrap",
           gap: 3,
           justifyContent: "center",
-          px: { xs: 2, md: 4 },
+          alignItems: 'center',
         }}
       >
         {suppliers.map((supplier, index) => (
           <SupplierCard
-            key={supplier._id} // תמיד טוב לשים key ב־map
-            id={supplier._id}  // חשוב: זה מה שמשמש את ה־navigate
+            key={supplier._id} 
+            id={supplier._id}  
             {...supplier} />
         ))}
       </Box>
